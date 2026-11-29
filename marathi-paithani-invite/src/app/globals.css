@@ -1,0 +1,116 @@
+@import "tailwindcss";
+
+:root {
+  --halad-cream: #fbf4e4;
+  --kesari-mist: #f6e4c4;
+  --terracotta-blush: #f2d6be;
+  --kunkum: #a6241c;
+  --kunkum-deep: #741510;
+  --paithani-emerald: #17543e;
+  --paithani-deep: #0e3829;
+  --kesari: #d97118;
+  --zari-gold: #c68d28;
+  --wada-ink: #2c1810;
+  --wada-muted: #6c4d3c;
+}
+
+@theme inline {
+  --color-halad-cream: var(--halad-cream);
+  --color-kesari-mist: var(--kesari-mist);
+  --color-terracotta-blush: var(--terracotta-blush);
+  --color-kunkum: var(--kunkum);
+  --color-kunkum-deep: var(--kunkum-deep);
+  --color-paithani-emerald: var(--paithani-emerald);
+  --color-paithani-deep: var(--paithani-deep);
+  --color-kesari: var(--kesari);
+  --color-zari-gold: var(--zari-gold);
+  --color-wada-ink: var(--wada-ink);
+  --color-wada-muted: var(--wada-muted);
+  --font-display: var(--font-cormorant);
+  --font-script: var(--font-sacramento);
+  --font-sans: var(--font-jakarta);
+  --font-devanagari: var(--font-devanagari);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #f6e5c7;
+  color: var(--wada-ink);
+  font-family: var(--font-jakarta), sans-serif;
+  overflow-x: hidden;
+}
+
+/* Warm Sunlit Halad Silk, Kesari & Zari Brocade Ground */
+.bg-paithani-silk {
+  background-color: #f6e5c7;
+  background-image:
+    radial-gradient(circle at 16% 10%, rgba(251, 244, 228, 0.9) 0%, transparent 48%),
+    radial-gradient(circle at 86% 24%, rgba(242, 214, 190, 0.7) 0%, transparent 46%),
+    radial-gradient(circle at 48% 82%, rgba(235, 188, 128, 0.35) 0%, transparent 54%),
+    radial-gradient(rgba(198, 141, 40, 0.16) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 28px 28px;
+}
+
+/* Rich Paithani Peacock Emerald Satin Band */
+.bg-paithani-emerald-card {
+  background: radial-gradient(circle at 20% 16%, #1f6d51 0%, #16513c 55%, #0d3627 100%);
+}
+
+/* Warm Kunkum Velvet Surface */
+.bg-kunkum-velvet {
+  background: radial-gradient(circle at 25% 20%, #b82c22 0%, #8f1d16 58%, #68110c 100%);
+}
+
+.text-zari-shimmer {
+  background: linear-gradient(135deg, #986214 0%, #c68d28 38%, #f0be5e 56%, #9f6716 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@keyframes gentleGlow {
+  0%,
+  100% {
+    transform: translateY(0px) scale(1);
+    opacity: 0.92;
+  }
+  50% {
+    transform: translateY(-2px) scale(1.03);
+    opacity: 1;
+  }
+}
+
+@keyframes panelFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-gentle-glow {
+  animation: gentleGlow 4.5s ease-in-out infinite;
+}
+
+.animate-panel-fade {
+  animation: panelFadeUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f6e5c7;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #c68d28, #17543e);
+  border-radius: 999px;
+}
