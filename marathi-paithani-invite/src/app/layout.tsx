@@ -1,41 +1,35 @@
 import type { Metadata } from "next";
 import {
-  Cormorant_Garamond,
-  Noto_Serif_Devanagari,
-  Plus_Jakarta_Sans,
-  Sacramento,
+  Outfit,
+  Playfair_Display,
+  Tiro_Devanagari_Marathi,
 } from "next/font/google";
 import "./globals.css";
 
-const cormorant = Cormorant_Garamond({
-  variable: "--font-cormorant",
+const playfair = Playfair_Display({
+  variable: "--font-playfair",
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+  weight: ["500", "600", "700"],
   style: ["normal", "italic"],
 });
 
-const sacramento = Sacramento({
-  variable: "--font-sacramento",
-  subsets: ["latin"],
-  weight: ["400"],
-});
-
-const jakarta = Plus_Jakarta_Sans({
-  variable: "--font-jakarta",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-});
-
-const devanagari = Noto_Serif_Devanagari({
-  variable: "--font-devanagari",
+const tiroMarathi = Tiro_Devanagari_Marathi({
+  variable: "--font-tiro-marathi",
   subsets: ["devanagari", "latin"],
-  weight: ["400", "500", "600", "700"],
+  weight: ["400"],
+  style: ["normal", "italic"],
+});
+
+const outfit = Outfit({
+  variable: "--font-outfit",
+  subsets: ["latin"],
+  weight: ["300", "400", "500", "600", "700"],
 });
 
 export const metadata: Metadata = {
-  title: "Saee & Atharva • शुभमंगल निमंत्रण • Mulshi Heritage Wada, Pune",
+  title: "Saee & Atharva • शुभमंगल सोहळा • Mulshi, Pune",
   description:
-    "Sasneh Nimantran — Saee Deshpande & Atharva Kulkarni warmly invite you to celebrate their traditional Marathi Lagna Sohala in Mulshi, Pune (11–12 Dec 2027).",
+    "Sasneh Nimantran — Saee Deshpande & Atharva Kulkarni invite you to celebrate their traditional Marathi Lagna Sohala in Mulshi, Pune (11–12 Dec 2027).",
 };
 
 export default function RootLayout({
@@ -46,9 +40,9 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${cormorant.variable} ${sacramento.variable} ${jakarta.variable} ${devanagari.variable} antialiased`}
+      className={`${playfair.variable} ${tiroMarathi.variable} ${outfit.variable} antialiased`}
     >
-      <body className="min-h-screen bg-halad-cream text-wada-ink selection:bg-kunkum selection:text-halad-cream">
+      <body className="min-h-screen bg-honey-ivory text-espresso-ink selection:bg-rani-magenta selection:text-honey-ivory">
         {children}
       </body>
     </html>

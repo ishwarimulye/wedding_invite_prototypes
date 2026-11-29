@@ -1,8 +1,8 @@
 "use client";
 
 import React, { useState, useSyncExternalStore } from "react";
-import WadaPatrikaCover from "@/components/WadaPatrikaCover";
-import MarathiInviteView from "@/components/MarathiInviteView";
+import AntarpatCurtain from "@/components/AntarpatCurtain";
+import MarathiMagazineInvite from "@/components/MarathiMagazineInvite";
 
 const emptySubscribe = () => () => {};
 
@@ -18,7 +18,7 @@ function getGuestFromLocation(): string {
 }
 
 export default function Home() {
-  const [coverOpened, setCoverOpened] = useState(false);
+  const [curtainParted, setCurtainParted] = useState(false);
   const guestName = useSyncExternalStore(
     emptySubscribe,
     getGuestFromLocation,
@@ -27,12 +27,12 @@ export default function Home() {
 
   return (
     <main>
-      <WadaPatrikaCover
+      <AntarpatCurtain
         guestName={guestName}
-        isOpen={coverOpened}
-        onOpen={() => setCoverOpened(true)}
+        isParted={curtainParted}
+        onPart={() => setCurtainParted(true)}
       />
-      <MarathiInviteView guestName={guestName} />
+      <MarathiMagazineInvite guestName={guestName} />
     </main>
   );
 }

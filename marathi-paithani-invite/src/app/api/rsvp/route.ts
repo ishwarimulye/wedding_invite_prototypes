@@ -5,65 +5,43 @@ import { INITIAL_RSVPS, RsvpEntry } from "@/data/marathiWeddingData";
 
 const DATA_FILE = path.join(process.cwd(), "data", "rsvps.json");
 
-interface StoreState {
-  entries: RsvpEntry[];
-  akshataCount: number;
-}
+let memoryEntries: RsvpEntry[] = [...INITIAL_RSVPS];
 
-let memoryStore: StoreState = {
-  entries: [...INITIAL_RSVPS],
-  akshataCount: 151,
-};
-
-async function readStore(): Promise<StoreState> {
+async function readEntries(): Promise<RsvpEntry[]> {
   try {
     const raw = await fs.readFile(DATA_FILE, "utf8");
     const parsed = JSON.parse(raw);
+    if (Array.isArray(parsed)) {
+      memoryEntries = parsed;
+      return parsed;
+    }
     if (parsed && Array.isArray(parsed.entries)) {
-      memoryStore = {
-        entries: parsed.entries,
-        akshataCount:
-          typeof parsed.akshataCount === "number" ? parsed.akshataCount : 151,
-      };
-      return memoryStore;
+      memoryEntries = parsed.entries;
+      return parsed.entries;
     }
   } catch {
     try {
       await fs.mkdir(path.dirname(DATA_FILE), { recursive: true });
-      await fs.writeFile(DATA_FILE, JSON.stringify(memoryStore, null, 2), "utf8");
+      await fs.writeFile(
+        DATA_FILE,
+        JSON.stringify(memoryEntries, null, 2),
+        "utf8"
+      );
     } catch {
-      // Read-only serverless fallback
+      // Read-only serverless filesystem fallback
     }
   }
-  return memoryStore;
-}
-
-async function writeStore(nextState: StoreState) {
-  memoryStore = nextState;
-  try {
-    await fs.mkdir(path.dirname(DATA_FILE), { recursive: true });
-    await fs.writeFile(DATA_FILE, JSON.stringify(nextState, null, 2), "utf8");
-  } catch {
-    // In-memory fallback on read-only hosts
-  }
+  return memoryEntries;
 }
 
 export async function GET() {
-  const state = await readStore();
-  return NextResponse.json(state);
+  const entries = await readEntries();
+  return NextResponse.json({ entries });
 }
 
 export async function POST(request: Request) {
   try {
     const body = await request.json();
-    const state = await readStore();
-
-    if (body?.action === "akshata") {
-      const updated = { ...state, akshataCount: state.akshataCount + 1 };
-      await writeStore(updated);
-      return NextResponse.json(updated, { status: 201 });
-    }
-
     const name = String(body?.name ?? "").trim();
     const attending = body?.attending === "no" ? "no" : "yes";
     const guests = Math.max(1, Math.min(12, Number(body?.guests ?? 2) || 2));
@@ -83,18 +61,26 @@ export async function POST(request: Request) {
       note:
         note ||
         (attending === "yes"
-          ? "Sending heartfelt blessings for Saee & Atharva's Shubhmangal."
+          ? "Looking forward to celebrating Saee & Atharva in Mulshi."
           : "Sending warm blessings from afar."),
     };
 
-    const updated: StoreState = {
-      ...state,
-      entries: [entry, ...state.entries].slice(0, 30),
-    };
-    await writeStore(updated);
+    const current = await readEntries();
+    const updated = [entry, ...current].slice(0, 30);
+    memoryEntries = updated;
 
-    return NextResponse.json({ entry, ...updated }, { status: 201 });
+    try {
+      await fs.mkdir(path.dirname(DATA_FILE), { recursive: true });
+      await fs.writeFile(DATA_FILE, JSON.stringify(updated, null, 2), "utf8");
+    } catch {
+      // In-memory fallback on read-only hosts
+    }
+
+    return NextResponse.json({ entry, entries: updated }, { status: 201 });
   } catch {
-    return NextResponse.json({ error: "Unable to save response." }, { status: 400 });
+    return NextResponse.json(
+      { error: "Unable to save response." },
+      { status: 400 }
+    );
   }
 }

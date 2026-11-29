@@ -1,35 +1,34 @@
 @import "tailwindcss";
 
 :root {
-  --halad-cream: #fbf4e4;
-  --kesari-mist: #f6e4c4;
-  --terracotta-blush: #f2d6be;
-  --kunkum: #a6241c;
-  --kunkum-deep: #741510;
-  --paithani-emerald: #17543e;
-  --paithani-deep: #0e3829;
-  --kesari: #d97118;
-  --zari-gold: #c68d28;
-  --wada-ink: #2c1810;
-  --wada-muted: #6c4d3c;
+  --honey-ivory: #fff7ea;
+  --mango-mist: #fcead0;
+  --warm-apricot: #f7d5b2;
+  --rani-magenta: #981d4d;
+  --rani-deep: #6b0f33;
+  --tangerine: #d95d24;
+  --halad-gold: #eca427;
+  --zari-amber: #c78b1e;
+  --peacock-teal: #155d63;
+  --espresso-ink: #321618;
+  --tamarind-muted: #724943;
 }
 
 @theme inline {
-  --color-halad-cream: var(--halad-cream);
-  --color-kesari-mist: var(--kesari-mist);
-  --color-terracotta-blush: var(--terracotta-blush);
-  --color-kunkum: var(--kunkum);
-  --color-kunkum-deep: var(--kunkum-deep);
-  --color-paithani-emerald: var(--paithani-emerald);
-  --color-paithani-deep: var(--paithani-deep);
-  --color-kesari: var(--kesari);
-  --color-zari-gold: var(--zari-gold);
-  --color-wada-ink: var(--wada-ink);
-  --color-wada-muted: var(--wada-muted);
-  --font-display: var(--font-cormorant);
-  --font-script: var(--font-sacramento);
-  --font-sans: var(--font-jakarta);
-  --font-devanagari: var(--font-devanagari);
+  --color-honey-ivory: var(--honey-ivory);
+  --color-mango-mist: var(--mango-mist);
+  --color-warm-apricot: var(--warm-apricot);
+  --color-rani-magenta: var(--rani-magenta);
+  --color-rani-deep: var(--rani-deep);
+  --color-tangerine: var(--tangerine);
+  --color-halad-gold: var(--halad-gold);
+  --color-zari-amber: var(--zari-amber);
+  --color-peacock-teal: var(--peacock-teal);
+  --color-espresso-ink: var(--espresso-ink);
+  --color-tamarind-muted: var(--tamarind-muted);
+  --font-serif: var(--font-playfair);
+  --font-marathi: var(--font-tiro-marathi);
+  --font-sans: var(--font-outfit);
 }
 
 html {
@@ -37,69 +36,66 @@ html {
 }
 
 body {
-  background-color: #f6e5c7;
-  color: var(--wada-ink);
-  font-family: var(--font-jakarta), sans-serif;
+  background-color: #fff7ea;
+  color: var(--espresso-ink);
+  font-family: var(--font-outfit), sans-serif;
   overflow-x: hidden;
 }
 
-/* Warm Sunlit Halad Silk, Kesari & Zari Brocade Ground */
-.bg-paithani-silk {
-  background-color: #f6e5c7;
+/* Sun-drenched Mango, Apricot & Silk Glow */
+.bg-kesari-sun {
+  background-color: #fff7ea;
   background-image:
-    radial-gradient(circle at 16% 10%, rgba(251, 244, 228, 0.9) 0%, transparent 48%),
-    radial-gradient(circle at 86% 24%, rgba(242, 214, 190, 0.7) 0%, transparent 46%),
-    radial-gradient(circle at 48% 82%, rgba(235, 188, 128, 0.35) 0%, transparent 54%),
-    radial-gradient(rgba(198, 141, 40, 0.16) 1px, transparent 1px);
-  background-size: 100% 100%, 100% 100%, 100% 100%, 28px 28px;
+    radial-gradient(circle at 10% 8%, rgba(252, 234, 208, 0.95) 0%, transparent 44%),
+    radial-gradient(circle at 88% 18%, rgba(247, 213, 178, 0.72) 0%, transparent 45%),
+    radial-gradient(circle at 46% 78%, rgba(236, 164, 39, 0.16) 0%, transparent 55%);
 }
 
-/* Rich Paithani Peacock Emerald Satin Band */
-.bg-paithani-emerald-card {
-  background: radial-gradient(circle at 20% 16%, #1f6d51 0%, #16513c 55%, #0d3627 100%);
+/* Vibrant Yeola Paithani Lotus-Magenta Silk */
+.bg-paithani-rani {
+  background: radial-gradient(circle at 18% 18%, #b3265d 0%, #8b1744 55%, #5c0b2b 100%);
 }
 
-/* Warm Kunkum Velvet Surface */
-.bg-kunkum-velvet {
-  background: radial-gradient(circle at 25% 20%, #b82c22 0%, #8f1d16 58%, #68110c 100%);
+/* Subtle Woven Handloom Zari Texture */
+.bg-zari-weave {
+  background-image: repeating-linear-gradient(
+    45deg,
+    rgba(199, 139, 30, 0.06) 0px,
+    rgba(199, 139, 30, 0.06) 1px,
+    transparent 1px,
+    transparent 14px
+  );
 }
 
-.text-zari-shimmer {
-  background: linear-gradient(135deg, #986214 0%, #c68d28 38%, #f0be5e 56%, #9f6716 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
-@keyframes gentleGlow {
-  0%,
-  100% {
-    transform: translateY(0px) scale(1);
-    opacity: 0.92;
-  }
-  50% {
-    transform: translateY(-2px) scale(1.03);
-    opacity: 1;
-  }
-}
-
-@keyframes panelFadeUp {
-  from {
-    opacity: 0;
-    transform: translateY(10px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.animate-gentle-glow {
-  animation: gentleGlow 4.5s ease-in-out infinite;
-}
-
-.animate-panel-fade {
-  animation: panelFadeUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+/* Organic Lotus / Scalloped Flower Mask for Editorial Hero Visuals */
+.scallop-medallion {
+  clip-path: polygon(
+    50% 0%,
+    63% 4%,
+    75% 2%,
+    84% 12%,
+    95% 16%,
+    97% 29%,
+    100% 42%,
+    95% 54%,
+    98% 67%,
+    89% 78%,
+    84% 90%,
+    71% 94%,
+    60% 100%,
+    46% 97%,
+    33% 100%,
+    22% 91%,
+    10% 86%,
+    7% 73%,
+    0% 60%,
+    5% 47%,
+    2% 33%,
+    11% 22%,
+    16% 10%,
+    29% 7%,
+    39% 1%
+  );
 }
 
 ::-webkit-scrollbar {
@@ -107,10 +103,10 @@ body {
 }
 
 ::-webkit-scrollbar-track {
-  background: #f6e5c7;
+  background: #fff7ea;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: linear-gradient(180deg, #c68d28, #17543e);
+  background: linear-gradient(180deg, #d95d24, #981d4d);
   border-radius: 999px;
 }
