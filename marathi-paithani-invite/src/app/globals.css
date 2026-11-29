@@ -26,9 +26,10 @@
   --color-peacock-teal: var(--peacock-teal);
   --color-espresso-ink: var(--espresso-ink);
   --color-tamarind-muted: var(--tamarind-muted);
-  --font-serif: var(--font-playfair);
-  --font-marathi: var(--font-tiro-marathi);
-  --font-sans: var(--font-outfit);
+  --font-serif: var(--font-bodoni);
+  --font-script: var(--font-great-vibes);
+  --font-marathi: var(--font-rozha);
+  --font-sans: var(--font-jost);
 }
 
 html {
@@ -38,7 +39,7 @@ html {
 body {
   background-color: #fff7ea;
   color: var(--espresso-ink);
-  font-family: var(--font-outfit), sans-serif;
+  font-family: var(--font-jost), sans-serif;
   overflow-x: hidden;
 }
 
@@ -56,6 +57,37 @@ body {
   background: radial-gradient(circle at 18% 18%, #b3265d 0%, #8b1744 55%, #5c0b2b 100%);
 }
 
+/* Realistic Draped Velvet Silk Curtain Pleats */
+.curtain-drapery-left {
+  background-color: #7c143c;
+  background-image:
+    linear-gradient(180deg, rgba(40, 4, 18, 0.55) 0%, rgba(0, 0, 0, 0) 24%, rgba(35, 3, 15, 0.42) 100%),
+    repeating-linear-gradient(
+      90deg,
+      rgba(48, 5, 22, 0.65) 0px,
+      rgba(166, 36, 86, 0.95) 22px,
+      rgba(232, 130, 146, 0.25) 38px,
+      rgba(140, 22, 68, 0.92) 58px,
+      rgba(36, 3, 16, 0.72) 82px
+    );
+  box-shadow: inset -14px 0 36px rgba(24, 2, 10, 0.55);
+}
+
+.curtain-drapery-right {
+  background-color: #7c143c;
+  background-image:
+    linear-gradient(180deg, rgba(40, 4, 18, 0.55) 0%, rgba(0, 0, 0, 0) 24%, rgba(35, 3, 15, 0.42) 100%),
+    repeating-linear-gradient(
+      -90deg,
+      rgba(48, 5, 22, 0.65) 0px,
+      rgba(166, 36, 86, 0.95) 22px,
+      rgba(232, 130, 146, 0.25) 38px,
+      rgba(140, 22, 68, 0.92) 58px,
+      rgba(36, 3, 16, 0.72) 82px
+    );
+  box-shadow: inset 14px 0 36px rgba(24, 2, 10, 0.55);
+}
+
 /* Subtle Woven Handloom Zari Texture */
 .bg-zari-weave {
   background-image: repeating-linear-gradient(
@@ -65,6 +97,13 @@ body {
     transparent 1px,
     transparent 14px
   );
+}
+
+.text-gold-couture {
+  background: linear-gradient(135deg, #986214 0%, #c78b1e 35%, #f5cb6e 56%, #9f6716 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
 /* Organic Lotus / Scalloped Flower Mask for Editorial Hero Visuals */

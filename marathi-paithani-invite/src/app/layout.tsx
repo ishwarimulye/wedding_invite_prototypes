@@ -1,27 +1,33 @@
 import type { Metadata } from "next";
 import {
-  Outfit,
-  Playfair_Display,
-  Tiro_Devanagari_Marathi,
+  Bodoni_Moda,
+  Great_Vibes,
+  Jost,
+  Rozha_One,
 } from "next/font/google";
 import "./globals.css";
 
-const playfair = Playfair_Display({
-  variable: "--font-playfair",
+const bodoni = Bodoni_Moda({
+  variable: "--font-bodoni",
   subsets: ["latin"],
-  weight: ["500", "600", "700"],
+  weight: ["400", "500", "600", "700"],
   style: ["normal", "italic"],
 });
 
-const tiroMarathi = Tiro_Devanagari_Marathi({
-  variable: "--font-tiro-marathi",
+const greatVibes = Great_Vibes({
+  variable: "--font-great-vibes",
+  subsets: ["latin"],
+  weight: ["400"],
+});
+
+const rozha = Rozha_One({
+  variable: "--font-rozha",
   subsets: ["devanagari", "latin"],
   weight: ["400"],
-  style: ["normal", "italic"],
 });
 
-const outfit = Outfit({
-  variable: "--font-outfit",
+const jost = Jost({
+  variable: "--font-jost",
   subsets: ["latin"],
   weight: ["300", "400", "500", "600", "700"],
 });
@@ -40,7 +46,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${playfair.variable} ${tiroMarathi.variable} ${outfit.variable} antialiased`}
+      className={`${bodoni.variable} ${greatVibes.variable} ${rozha.variable} ${jost.variable} antialiased`}
     >
       <body className="min-h-screen bg-honey-ivory text-espresso-ink selection:bg-rani-magenta selection:text-honey-ivory">
         {children}

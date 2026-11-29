@@ -206,38 +206,40 @@ export default function MarathiMagazineInvite({
 
       {/* Editorial Sunlit Centerpiece Hero (Scalloped Medallion + Overlapping Couple Portrait) */}
       <section className="relative overflow-hidden px-4 sm:px-8 pt-10 pb-14">
-        <div className="mx-auto max-w-5xl text-center">
-          <p className="font-marathi text-sm sm:text-base font-medium text-tangerine">
+        <div className="mx-auto max-w-6xl text-center">
+          <p className="font-marathi text-lg sm:text-xl text-tangerine tracking-wide">
             सस्नेह निमंत्रण · Dear {guestName}
           </p>
 
-          <h1 className="mt-3 font-serif text-5xl sm:text-7xl lg:text-8xl font-semibold tracking-tight text-rani-magenta leading-none">
+          <h1 className="mt-3 font-serif text-7xl sm:text-9xl lg:text-[9.25rem] font-semibold tracking-tight text-rani-magenta leading-[0.9]">
             {MARATHI_INVITE.brideFirst}{" "}
-            <span className="italic font-normal text-halad-gold">&amp;</span>{" "}
+            <span className="font-script text-7xl sm:text-9xl font-normal text-gold-couture align-middle">
+              &amp;
+            </span>{" "}
             {MARATHI_INVITE.groomFirst}
           </h1>
 
           {/* Crystal-Clear Parent Lineage Side-by-Side Ribbon */}
-          <div className="mt-6 mx-auto grid max-w-3xl gap-3 sm:grid-cols-2">
-            <div className="rounded-full border border-zari-amber/55 bg-mango-mist/85 px-5 py-2.5 text-center shadow-sm">
-              <p className="text-[11px] uppercase tracking-[0.2em] text-tangerine font-semibold">
+          <div className="mt-7 mx-auto grid max-w-3xl gap-3 sm:grid-cols-2">
+            <div className="rounded-full border border-zari-amber/55 bg-mango-mist/85 px-6 py-3 text-center shadow-sm">
+              <p className="font-serif text-base font-semibold tracking-wide text-tangerine">
                 {MARATHI_INVITE.brideFull}
               </p>
-              <p className="text-xs font-medium text-peacock-teal mt-0.5">
+              <p className="text-xs sm:text-sm font-medium text-peacock-teal mt-0.5">
                 {MARATHI_INVITE.brideParents}
               </p>
             </div>
-            <div className="rounded-full border border-zari-amber/55 bg-mango-mist/85 px-5 py-2.5 text-center shadow-sm">
-              <p className="text-[11px] uppercase tracking-[0.2em] text-tangerine font-semibold">
+            <div className="rounded-full border border-zari-amber/55 bg-mango-mist/85 px-6 py-3 text-center shadow-sm">
+              <p className="font-serif text-base font-semibold tracking-wide text-tangerine">
                 {MARATHI_INVITE.groomFull}
               </p>
-              <p className="text-xs font-medium text-peacock-teal mt-0.5">
+              <p className="text-xs sm:text-sm font-medium text-peacock-teal mt-0.5">
                 {MARATHI_INVITE.groomParents}
               </p>
             </div>
           </div>
 
-          <p className="mt-5 mx-auto max-w-xl text-sm leading-relaxed text-tamarind-muted">
+          <p className="mt-6 mx-auto max-w-xl text-base leading-relaxed text-tamarind-muted">
             {MARATHI_INVITE.invitationNote}
           </p>
 
@@ -309,13 +311,13 @@ export default function MarathiMagazineInvite({
       >
         <div className="mx-auto max-w-5xl">
           <div className="text-center">
-            <p className="font-marathi text-base text-halad-gold">
+            <p className="font-marathi text-xl text-halad-gold">
               साखरपुडा ते सप्तपदी
             </p>
-            <h2 className="mt-1 font-serif text-4xl sm:text-5xl font-semibold">
-              The Wedding Loom Timeline
+            <h2 className="mt-1 font-serif text-5xl sm:text-7xl font-semibold tracking-tight">
+              The Wedding Loom
             </h2>
-            <p className="mt-2 text-sm text-mango-mist/85">
+            <p className="mt-2 text-base text-mango-mist/85">
               Five sunlit &amp; starlit gatherings woven across{" "}
               {MARATHI_INVITE.venue}, {MARATHI_INVITE.city}
             </p>
@@ -422,11 +424,11 @@ export default function MarathiMagazineInvite({
       {/* Section 3: Interactive Marathi Traditions (Ukhane Deck + Banana-Leaf Pangat Platter) */}
       <section id="traditions" className="px-4 sm:px-8 py-14">
         <div className="mx-auto max-w-6xl">
-          <div className="text-center max-w-2xl mx-auto">
-            <p className="font-marathi text-sm font-medium text-tangerine">
+          <div className="text-center max-w-3xl mx-auto">
+            <p className="font-marathi text-lg text-tangerine">
               मराठी संस्कृती व मेजवानी
             </p>
-            <h2 className="mt-1 font-serif text-4xl sm:text-5xl font-semibold text-rani-magenta">
+            <h2 className="mt-1 font-serif text-5xl sm:text-6xl font-semibold tracking-tight text-rani-magenta">
               Verses &amp; Feast on a Banana Leaf
             </h2>
           </div>
@@ -448,9 +450,9 @@ export default function MarathiMagazineInvite({
                 <p className="text-xs font-semibold uppercase tracking-[0.24em] text-peacock-teal">
                   Wedding Palette Guide
                 </p>
-                <h2 className="mt-1 font-serif text-3xl sm:text-4xl font-semibold text-espresso-ink">
-                  Silk &amp; Zari Wardrobe Notes
-                </h2>
+            <h2 className="mt-1 font-serif text-4xl sm:text-5xl font-semibold tracking-tight text-espresso-ink">
+              Silk &amp; Zari Wardrobe
+            </h2>
               </div>
               <p className="font-marathi text-sm text-rani-magenta">
                 पैठणी, नऊवारी, हिरवा चुडा व पुणेरी फेटा
@@ -536,7 +538,7 @@ export default function MarathiMagazineInvite({
                   <p className="font-marathi text-base text-halad-gold">
                     आपल्या उपस्थितीची विनंती
                   </p>
-                  <h2 className="mt-2 font-serif text-4xl sm:text-5xl font-semibold">
+                  <h2 className="mt-2 font-serif text-5xl sm:text-6xl font-semibold tracking-tight">
                     RSVP &amp; Ashirwad
                   </h2>
                   <p className="mt-3 text-sm leading-relaxed text-mango-mist/85">
