@@ -42,9 +42,10 @@ body {
   overflow-x: hidden;
 }
 
-/* Festive Marigold & Champagne Bridal Ribbon Border */
-.wedding-ribbon-trim {
-  background: linear-gradient(90deg, #961e22 0%, #c42f33 30%, #e6a825 50%, #1d635d 75%, #421223 100%);
+/* Crisp Double Gold Edge Rule */
+.stationery-edge {
+  border-top: 2px solid #e6a825;
+  box-shadow: inset 0 3px 0 #fbf4e6, inset 0 4px 0 rgba(196, 47, 51, 0.35);
 }
 
 /* Warm Sunlit Ivory, Marigold & Rose Watercolor Backdrop */

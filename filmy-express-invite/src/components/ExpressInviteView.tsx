@@ -7,10 +7,6 @@ import TrainRouteTimeline from "./TrainRouteTimeline";
 import VinylJukebox from "./VinylJukebox";
 import CinemaTicketPass from "./CinemaTicketPass";
 import {
-  MarigoldFestoonTrim,
-  WeddingFlourishDivider,
-} from "./WeddingGarlands";
-import {
   EXPRESS_INFO,
   FILM_CREDITS,
   INITIAL_RSVPS,
@@ -42,7 +38,7 @@ export default function ExpressInviteView({
 
   const [entries, setEntries] = useState<RsvpEntry[]>(INITIAL_RSVPS);
   const [name, setName] = useState(
-    guestName === "Honored Passenger" ? "" : guestName
+    guestName === "Honored Guest" ? "" : guestName
   );
   const [attending, setAttending] = useState<"yes" | "no">("yes");
   const [guests, setGuests] = useState(2);
@@ -126,9 +122,8 @@ export default function ExpressInviteView({
 
   return (
     <div className="bg-ticket-paper text-reel-ink">
-      {/* Top Wedding Garland Color Ribbon & Soft Velvet Navigation */}
-      <div className="wedding-ribbon-trim h-2 w-full" />
-      <header className="sticky top-0 z-30 border-b border-marquee-gold/45 bg-velvet-plum/95 px-4 sm:px-8 py-3 text-cinema-cream backdrop-blur-md">
+      {/* Solid High-Contrast Navigation Header */}
+      <header className="sticky top-0 z-30 border-b-2 border-marquee-gold/70 bg-midnight-reel px-4 sm:px-8 py-3.5 text-cinema-cream shadow-md">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-2">
             <Heart className="h-4 w-4 text-marquee-gold fill-marquee-gold/25" />
@@ -136,7 +131,7 @@ export default function ExpressInviteView({
               {EXPRESS_INFO.routeHeader}
             </span>
           </div>
-          <nav className="flex flex-wrap items-center gap-4 text-[11px] font-semibold uppercase tracking-wider">
+          <nav className="flex flex-wrap items-center gap-5 text-[11px] font-semibold uppercase tracking-wider text-cinema-cream">
             <a href="#route" className="hover:text-marquee-gold transition">
               Celebrations
             </a>
@@ -156,129 +151,139 @@ export default function ExpressInviteView({
         </div>
       </header>
 
-      {/* Section 1: Wedding Invitation Centerpiece + Train Storybook Visual */}
-      <section className="px-4 sm:px-8 py-10 sm:py-14">
-        <div className="mx-auto max-w-6xl rounded-[36px] border-2 border-marquee-gold/80 bg-cinema-cream px-6 pb-10 pt-4 sm:px-11 sm:pb-12 lg:px-14 lg:pb-14 poster-card-shadow">
-          {/* Festive Marigold Garland Trim Across Top */}
-          <MarigoldFestoonTrim />
-
-          {/* Full-Width Top Wedding Title Block */}
-          <div className="mt-4 text-center max-w-4xl mx-auto">
-            <p className="text-xs font-semibold uppercase tracking-[0.26em] text-rail-mint">
-              {EXPRESS_INFO.invocation}
-            </p>
-
-            <p className="mt-3 font-script text-4xl sm:text-5xl text-poster-red">
-              With Joy We Invite You, {guestName}
-            </p>
-
-            <h1 className="mt-2 font-poster text-5xl sm:text-7xl lg:text-[5.5rem] leading-[1.02] text-midnight-reel">
-              {EXPRESS_INFO.brideFirst}{" "}
-              <span className="font-script text-6xl sm:text-8xl font-normal text-poster-red align-middle">
-                &amp;
-              </span>{" "}
-              {EXPRESS_INFO.groomFirst}
-            </h1>
-
-            <p className="mt-3 text-xs sm:text-sm font-semibold uppercase tracking-[0.24em] text-marquee-gold">
-              Save The Date · {EXPRESS_INFO.dates} · {EXPRESS_INFO.city}
-            </p>
-
-            {/* Symmetrical Two-Column Family Arrangement */}
-            <div className="mt-6 mx-auto max-w-3xl rounded-3xl border border-marquee-gold/55 bg-ticket-buff/85 px-5 py-5 sm:px-8">
-              <div className="grid gap-5 sm:grid-cols-2 sm:divide-x divide-marquee-gold/45">
-                <div className="sm:pr-4 text-center">
-                  <p className="font-poster text-xl text-poster-red">
-                    {EXPRESS_INFO.brideFull}
-                  </p>
-                  <p className="mt-1 text-sm sm:text-[15px] leading-relaxed text-midnight-reel">
-                    {EXPRESS_INFO.brideRelation}
-                  </p>
-                  <p className="mt-0.5 text-xs italic text-reel-muted">
-                    {EXPRESS_INFO.brideCity}
-                  </p>
-                </div>
-
-                <div className="border-t sm:border-t-0 border-marquee-gold/35 pt-4 sm:pt-0 sm:pl-4 text-center">
-                  <p className="font-poster text-xl text-rail-mint">
-                    {EXPRESS_INFO.groomFull}
-                  </p>
-                  <p className="mt-1 text-sm sm:text-[15px] leading-relaxed text-midnight-reel">
-                    {EXPRESS_INFO.groomRelation}
-                  </p>
-                  <p className="mt-0.5 text-xs italic text-reel-muted">
-                    {EXPRESS_INFO.groomCity}
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          {/* Lower 2-Column Spread: Invitation Note + Wedding Countdown | Illustrated Train */}
-          <div className="mt-10 grid items-center gap-10 lg:grid-cols-12 border-t border-marquee-gold/35 pt-10">
-            <div className="lg:col-span-6 space-y-6 text-center lg:text-left">
-              <p className="text-base sm:text-lg leading-relaxed text-reel-muted max-w-lg mx-auto lg:mx-0">
-                {EXPRESS_INFO.logline}
-              </p>
-
-              <div>
-                <p className="text-xs uppercase tracking-[0.22em] text-rail-mint font-semibold mb-2.5">
-                  Countdown to Baraat &amp; Varmala
-                </p>
-                <div className="grid grid-cols-4 gap-2.5 max-w-sm mx-auto lg:mx-0">
-                  {flaps.map((f) => (
-                    <div
-                      key={f.label}
-                      className="rounded-2xl border border-marquee-gold/70 bg-velvet-plum px-2 py-3 text-center text-marquee-gold shadow-sm"
-                    >
-                      <span className="block font-ticket text-2xl sm:text-3xl font-bold tabular-nums leading-none">
-                        {f.value}
-                      </span>
-                      <span className="mt-1 block font-ticket text-[9px] uppercase tracking-widest text-cinema-cream/85">
-                        {f.label}
-                      </span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              <div className="pt-1 flex flex-wrap items-center justify-center lg:justify-start gap-3">
-                <a
-                  href="#route"
-                  className="rounded-full bg-poster-red px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.18em] text-cinema-cream shadow-md transition hover:bg-poster-red-deep"
-                >
-                  Wedding Events
-                </a>
-                <a
-                  href="#ticket-booth"
-                  className="rounded-full border border-poster-red/60 bg-ticket-buff/60 px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.18em] text-midnight-reel transition hover:bg-poster-red hover:text-cinema-cream"
-                >
-                  RSVP &amp; Pass
-                </a>
-              </div>
-            </div>
-
-            <div className="lg:col-span-6 flex justify-center">
-              <div className="relative w-full max-w-md rounded-[30px] border-2 border-marquee-gold/85 bg-ticket-buff p-3 shadow-[0_24px_60px_rgba(66,18,35,0.18)]">
-                <div className="relative aspect-[3/4] w-full overflow-hidden rounded-2xl border border-marquee-gold/45">
+      {/* Section 1: Asymmetric Editorial Photo Collage + Open Typography Spread (No Outer Box, No Toran) */}
+      <section className="px-4 sm:px-8 py-12 sm:py-16">
+        <div className="mx-auto max-w-6xl grid items-center gap-12 lg:grid-cols-12">
+          {/* Left: Layered Wedding Express Collage (Train Poster + Tilted Couple Photo) */}
+          <div className="lg:col-span-5 flex justify-center">
+            <div className="relative w-full max-w-md pb-10 sm:pr-6">
+              {/* Primary Train Poster */}
+              <div className="relative aspect-[3/4] w-full overflow-hidden rounded-[32px] border-2 border-marquee-gold/80 bg-cinema-cream p-2.5 shadow-[0_24px_60px_rgba(66,18,35,0.2)]">
+                <div className="relative h-full w-full overflow-hidden rounded-[24px]">
                   <Image
                     src="/images/hero-train-poster.jpg"
-                    alt="Painterly illustration of Naina and Aditya on the Mohabbat Express wedding train at golden sunset"
+                    alt="Storybook illustration of Naina and Aditya on the Mohabbat Express train at sunset"
                     fill
                     priority
                     sizes="(max-width: 1024px) 100vw, 448px"
                     className="object-cover"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-midnight-reel/75 via-transparent to-transparent" />
-                  <div className="absolute bottom-4 inset-x-4 text-center text-cinema-cream">
+                  <div className="absolute inset-0 bg-gradient-to-t from-midnight-reel/65 via-transparent to-transparent" />
+                  <div className="absolute bottom-4 left-5 text-cinema-cream">
                     <p className="font-script text-3xl text-marquee-gold">
                       Mohabbat Express
                     </p>
-                    <p className="font-ticket text-[10px] uppercase tracking-[0.22em]">
-                      18–19 Dec 2027 · Udaipur
+                    <p className="font-ticket text-[10px] uppercase tracking-[0.2em]">
+                      18–19 Dec 2027
                     </p>
                   </div>
                 </div>
+              </div>
+
+              {/* Overlapping Mini Couple Inset Stamp */}
+              <div className="hidden sm:block absolute -bottom-2 right-0 w-44 rotate-3 rounded-2xl border-2 border-marquee-gold bg-cinema-cream p-1.5 shadow-[0_18px_40px_rgba(43,21,24,0.25)]">
+                <div className="relative aspect-[4/3] w-full overflow-hidden rounded-xl">
+                  <Image
+                    src="/images/couple-portrait.jpg"
+                    alt="Portrait of Naina and Aditya under marigold garlands"
+                    fill
+                    sizes="176px"
+                    className="object-cover"
+                  />
+                </div>
+                <p className="py-1 text-center font-script text-xl text-poster-red">
+                  Naina &amp; Aditya
+                </p>
+              </div>
+            </div>
+          </div>
+
+          {/* Right: Open Left-Aligned Wedding Editorial Typography (Distinct Asymmetric Layout) */}
+          <div className="lg:col-span-7 space-y-6 text-center lg:text-left">
+            <div className="flex flex-wrap items-center justify-center lg:justify-start gap-3">
+              <span className="rounded-full bg-poster-red px-4 py-1 text-[11px] font-semibold uppercase tracking-[0.2em] text-cinema-cream">
+                {EXPRESS_INFO.dates}
+              </span>
+              <span className="text-xs font-semibold uppercase tracking-[0.22em] text-rail-mint">
+                {EXPRESS_INFO.invocation}
+              </span>
+            </div>
+
+            <p className="font-script text-3xl sm:text-4xl text-poster-red">
+              With warm regards to {guestName},
+            </p>
+
+            {/* Stacked Vertical Typographic Billing — Zero Overlap, Clear Family Attribution */}
+            <div className="space-y-4">
+              <div>
+                <h1 className="font-poster text-6xl sm:text-7xl leading-none text-midnight-reel">
+                  {EXPRESS_INFO.brideFirst}{" "}
+                  <span className="text-poster-red">Kapoor</span>
+                </h1>
+                <p className="mt-1.5 text-sm sm:text-base text-rail-mint font-medium">
+                  {EXPRESS_INFO.brideRelation} ·{" "}
+                  <span className="italic text-reel-muted">
+                    {EXPRESS_INFO.brideCity}
+                  </span>
+                </p>
+              </div>
+
+              <div className="flex items-center justify-center lg:justify-start gap-4">
+                <span className="font-script text-4xl sm:text-5xl text-poster-red">
+                  ties the knot with
+                </span>
+                <span className="hidden sm:block h-[1px] w-28 bg-marquee-gold/75" />
+              </div>
+
+              <div>
+                <p className="font-poster text-6xl sm:text-7xl leading-none text-midnight-reel">
+                  {EXPRESS_INFO.groomFirst}{" "}
+                  <span className="text-rail-mint">Khurana</span>
+                </p>
+                <p className="mt-1.5 text-sm sm:text-base text-rail-mint font-medium">
+                  {EXPRESS_INFO.groomRelation} ·{" "}
+                  <span className="italic text-reel-muted">
+                    {EXPRESS_INFO.groomCity}
+                  </span>
+                </p>
+              </div>
+            </div>
+
+            <p className="text-base leading-relaxed text-reel-muted max-w-xl mx-auto lg:mx-0">
+              {EXPRESS_INFO.logline}
+            </p>
+
+            {/* Open Circular Countdown + Pill Action Buttons */}
+            <div className="pt-2 flex flex-wrap items-center justify-center lg:justify-start gap-5">
+              <div className="flex items-center gap-2.5">
+                {flaps.map((f) => (
+                  <div
+                    key={f.label}
+                    className="flex h-16 w-16 flex-col items-center justify-center rounded-full border-2 border-marquee-gold bg-cinema-cream shadow-sm"
+                  >
+                    <span className="font-ticket text-xl font-bold text-poster-red tabular-nums leading-none">
+                      {f.value}
+                    </span>
+                    <span className="mt-0.5 font-ticket text-[8px] uppercase tracking-widest text-rail-mint font-bold">
+                      {f.label}
+                    </span>
+                  </div>
+                ))}
+              </div>
+
+              <div className="flex flex-wrap items-center justify-center gap-3">
+                <a
+                  href="#route"
+                  className="rounded-full bg-poster-red px-6 py-3 text-xs font-semibold uppercase tracking-[0.18em] text-cinema-cream shadow-md transition hover:bg-poster-red-deep"
+                >
+                  Celebrations
+                </a>
+                <a
+                  href="#ticket-booth"
+                  className="rounded-full border border-midnight-reel px-6 py-3 text-xs font-semibold uppercase tracking-[0.18em] text-midnight-reel transition hover:bg-midnight-reel hover:text-cinema-cream"
+                >
+                  RSVP
+                </a>
               </div>
             </div>
           </div>
@@ -298,7 +303,6 @@ export default function ExpressInviteView({
             <h2 className="mt-1 font-poster text-4xl sm:text-6xl text-cinema-cream">
               The Wedding Celebrations
             </h2>
-            <WeddingFlourishDivider light />
           </div>
 
           <TrainRouteTimeline />
@@ -315,7 +319,6 @@ export default function ExpressInviteView({
       {/* Section 4: Couple Portrait + Destination Timetable & Family Hosts */}
       <section id="terminus" className="px-4 sm:px-8 pb-14">
         <div className="mx-auto max-w-6xl grid gap-8 lg:grid-cols-12 items-stretch">
-          {/* Couple Portrait Illustration */}
           <div className="lg:col-span-5 rounded-[32px] border border-marquee-gold/70 bg-cinema-cream p-4 sm:p-5 poster-card-shadow flex flex-col justify-between">
             <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl border border-marquee-gold/50">
               <Image
@@ -339,7 +342,6 @@ export default function ExpressInviteView({
             </div>
           </div>
 
-          {/* Venue Details */}
           <div className="lg:col-span-4 rounded-[32px] border border-marquee-gold/55 bg-cinema-cream p-6 sm:p-8 poster-card-shadow flex flex-col justify-between space-y-5">
             <div>
               <p className="text-xs font-semibold uppercase tracking-widest text-rail-mint">
@@ -379,7 +381,6 @@ export default function ExpressInviteView({
             </a>
           </div>
 
-          {/* Family Hosts */}
           <div className="lg:col-span-3 rounded-[32px] border border-marquee-gold/55 bg-velvet-plum p-6 sm:p-8 text-cinema-cream flex flex-col justify-between">
             <div>
               <p className="font-script text-3xl text-marquee-gold">
@@ -529,7 +530,7 @@ export default function ExpressInviteView({
                     type="text"
                     value={dialogue}
                     onChange={(e) => setDialogue(e.target.value)}
-                    placeholder="Share a favorite memory, song request note, or arrival details"
+                    placeholder="Share a favorite memory, song note, or arrival details"
                     className="mt-1.5 w-full rounded-xl border border-marquee-gold/55 bg-ticket-buff/45 px-4 py-2.5 text-sm outline-none focus:border-poster-red"
                   />
                 </div>
@@ -547,7 +548,6 @@ export default function ExpressInviteView({
             )}
           </div>
 
-          {/* Guest Blessings Cards */}
           <div className="grid gap-5 md:grid-cols-2">
             {entries.slice(0, 4).map((entry) => (
               <div
@@ -573,7 +573,7 @@ export default function ExpressInviteView({
         </div>
       </section>
 
-      {/* Velvet Wine & Marigold Wedding Footer */}
+      {/* Footer */}
       <footer className="bg-velvet-plum py-12 px-4 text-center text-cinema-cream">
         <p className="font-script text-4xl text-marquee-gold">
           With Warmth &amp; Love
@@ -602,7 +602,6 @@ export default function ExpressInviteView({
           {EXPRESS_INFO.dates} · {EXPRESS_INFO.city}
         </p>
       </footer>
-      <div className="wedding-ribbon-trim h-2 w-full" />
     </div>
   );
 }

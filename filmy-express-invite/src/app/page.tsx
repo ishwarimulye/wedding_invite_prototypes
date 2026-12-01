@@ -7,9 +7,9 @@ import ExpressInviteView from "@/components/ExpressInviteView";
 const emptySubscribe = () => () => {};
 
 function getGuestFromLocation(): string {
-  if (typeof window === "undefined") return "Honored Passenger";
+  if (typeof window === "undefined") return "Honored Guest";
   const raw = new URLSearchParams(window.location.search).get("guest");
-  if (!raw || !raw.trim()) return "Honored Passenger";
+  if (!raw || !raw.trim()) return "Honored Guest";
   return raw
     .trim()
     .split(/\s+/)
@@ -22,7 +22,7 @@ export default function Home() {
   const guestName = useSyncExternalStore(
     emptySubscribe,
     getGuestFromLocation,
-    () => "Honored Passenger"
+    () => "Honored Guest"
   );
 
   return (

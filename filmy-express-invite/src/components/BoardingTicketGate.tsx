@@ -3,10 +3,6 @@
 import React, { useState } from "react";
 import { Heart, Scissors } from "lucide-react";
 import { EXPRESS_INFO } from "@/data/filmyWeddingData";
-import {
-  MarigoldFestoonTrim,
-  WeddingFlourishDivider,
-} from "./WeddingGarlands";
 
 export default function BoardingTicketGate({
   guestName,
@@ -34,19 +30,14 @@ export default function BoardingTicketGate({
       }`}
       role="dialog"
       aria-modal="true"
-      aria-label="Shubh Vivah Wedding Invitation Pass"
+      aria-label="Shubh Vivah Wedding Invitation Ticket"
     >
-      <div className="wedding-ribbon-trim pointer-events-none fixed inset-x-0 top-0 h-2" />
-      <div className="wedding-ribbon-trim pointer-events-none fixed inset-x-0 bottom-0 h-2" />
-
       <div className="relative w-full max-w-4xl">
-        {/* Vintage Wedding Keepsake Invitation Ticket */}
-        <div className="relative grid overflow-hidden rounded-[32px] border-2 border-marquee-gold/85 bg-ticket-paper text-reel-ink poster-card-shadow-gold lg:grid-cols-12">
-          {/* Top Marigold Festoon Trim spanning main side */}
+        {/* Collectible Vintage Perforated Wedding Ticket */}
+        <div className="relative grid overflow-hidden rounded-[28px] border-2 border-marquee-gold/85 bg-ticket-paper text-reel-ink poster-card-shadow-gold lg:grid-cols-12">
+          {/* Left Main Ticket */}
           <div className="lg:col-span-8 p-6 sm:p-10 relative">
-            <MarigoldFestoonTrim />
-
-            <div className="mt-2 flex flex-wrap items-center justify-between gap-2 border-b border-marquee-gold/40 pb-3">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-marquee-gold/40 pb-3">
               <div className="flex items-center gap-2">
                 <Heart className="h-4 w-4 text-poster-red fill-poster-red/20" />
                 <span className="font-ticket text-[11px] font-bold uppercase tracking-[0.2em] text-rail-mint">
@@ -58,45 +49,41 @@ export default function BoardingTicketGate({
               </span>
             </div>
 
-            <p className="mt-4 font-script text-3xl text-poster-red">
+            <p className="mt-5 font-script text-3xl text-poster-red">
               You Are Invited, {guestName}
             </p>
 
-            {/* Couple & Highlighted Parent Lineage */}
-            <div className="mt-1">
-              <h1 className="font-poster text-5xl sm:text-6xl tracking-tight text-midnight-reel leading-none">
-                {EXPRESS_INFO.brideFirst}{" "}
-                <span className="font-script text-5xl sm:text-6xl text-poster-red font-normal">
-                  &amp;
-                </span>{" "}
-                {EXPRESS_INFO.groomFirst}
-              </h1>
-
-              <WeddingFlourishDivider />
-
-              <div className="mt-2 grid gap-3 sm:grid-cols-2 rounded-2xl border border-marquee-gold/50 bg-ticket-buff/80 p-4 text-left">
-                <div>
-                  <p className="font-ticket text-[10px] uppercase tracking-wider text-poster-red font-bold">
-                    BRIDE · {EXPRESS_INFO.brideFull}
-                  </p>
-                  <p className="mt-1 text-sm font-medium text-midnight-reel leading-snug">
-                    {EXPRESS_INFO.brideRelation}
-                  </p>
-                  <p className="mt-0.5 text-xs italic text-reel-muted">
+            {/* Asymmetric Stacked Bride & Groom + Lineages */}
+            <div className="mt-3 space-y-4 border-l-2 border-marquee-gold/70 pl-4 sm:pl-5">
+              <div>
+                <h1 className="font-poster text-4xl sm:text-5xl text-midnight-reel leading-none">
+                  {EXPRESS_INFO.brideFull}
+                </h1>
+                <p className="mt-1 text-sm text-rail-mint font-medium">
+                  {EXPRESS_INFO.brideRelation} ·{" "}
+                  <span className="italic text-reel-muted">
                     {EXPRESS_INFO.brideCity}
-                  </p>
-                </div>
-                <div className="sm:border-l sm:border-marquee-gold/40 sm:pl-4">
-                  <p className="font-ticket text-[10px] uppercase tracking-wider text-rail-mint font-bold">
-                    GROOM · {EXPRESS_INFO.groomFull}
-                  </p>
-                  <p className="mt-1 text-sm font-medium text-midnight-reel leading-snug">
-                    {EXPRESS_INFO.groomRelation}
-                  </p>
-                  <p className="mt-0.5 text-xs italic text-reel-muted">
+                  </span>
+                </p>
+              </div>
+
+              <div className="flex items-center gap-3">
+                <span className="font-script text-3xl text-poster-red">
+                  weds
+                </span>
+                <span className="h-[1px] flex-1 bg-marquee-gold/40" />
+              </div>
+
+              <div>
+                <p className="font-poster text-4xl sm:text-5xl text-midnight-reel leading-none">
+                  {EXPRESS_INFO.groomFull}
+                </p>
+                <p className="mt-1 text-sm text-rail-mint font-medium">
+                  {EXPRESS_INFO.groomRelation} ·{" "}
+                  <span className="italic text-reel-muted">
                     {EXPRESS_INFO.groomCity}
-                  </p>
-                </div>
+                  </span>
+                </p>
               </div>
             </div>
 
@@ -127,9 +114,9 @@ export default function BoardingTicketGate({
               </p>
             </div>
 
-            <div className="my-5 rounded-2xl border border-marquee-gold/50 bg-cinema-cream/80 px-5 py-3 w-full">
+            <div className="my-5 rounded-2xl border border-marquee-gold/50 bg-cinema-cream/85 px-5 py-3 w-full">
               <p className="font-ticket text-[10px] uppercase text-reel-muted">
-                CELEBRATION TRAIN
+                CELEBRATION THEME
               </p>
               <p className="font-poster text-xl text-midnight-reel mt-0.5">
                 Mohabbat Express
