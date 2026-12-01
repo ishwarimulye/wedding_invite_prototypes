@@ -40,10 +40,11 @@ export interface RsvpEntry {
 }
 
 export const EXPRESS_INFO = {
-  trainNo: "1402-SHADI",
-  routeHeader: "MUMBAI CENTRAL  ➜  UDAIPUR PALACE JUNCTION",
-  pnrCode: "PNR 1995-2027",
-  productionBanner: "A KAPOOR & KHURANA TALKIES PRODUCTION",
+  invocation: "|| श्री गणेशाय नमः || · शुभ विवाह",
+  trainNo: "SHUBH VIVAH EXPRESS",
+  routeHeader: "THE WEDDING OF NAINA & ADITYA · UDAIPUR",
+  pnrCode: "18–19 DEC 2027",
+  productionBanner: "WITH THE BLESSINGS OF BOTH FAMILIES",
   brideFirst: "Naina",
   brideFull: "Naina Kapoor",
   brideRelation: "Daughter of Smt. Rekha & Shri Harshvardhan Kapoor",
@@ -53,15 +54,15 @@ export const EXPRESS_INFO = {
   groomRelation: "Son of Smt. Sunita & Shri Rajeev Khurana",
   groomCity: "New Delhi",
   logline:
-    "Two chaotic commuters, one missed express train at Dadar, five classic Hindi playlists, and a lifetime together — now boarding for our wedding weekend.",
+    "Two joyful souls, one memorable train journey from Mumbai, and a celebration filled with flowers, music, and seven sacred vows by the lake.",
   dates: "18 – 19 December 2027",
   departureISO: "2027-12-19T16:30:00+05:30",
-  venue: "Suryakoti Palace Terminus",
+  venue: "Suryakoti Palace Gardens",
   city: "Udaipur, Rajasthan",
   address: "Fateh Sagar Ridge Road, Udaipur 313001",
-  stayWindow: "Platform Check-In: Fri, 17 Dec (3:00 PM) – Mon, 20 Dec (11:00 AM)",
+  stayWindow: "Check-In: Fri, 17 Dec (3:00 PM) – Mon, 20 Dec (11:00 AM)",
   transferNote:
-    "Vintage gypsy & coach transfers await every guest at Udaipur City Station & Dabok Airport.",
+    "Complimentary family cars greet every guest at Udaipur City Station & Dabok Airport.",
   mapsUrl: "https://maps.google.com/?q=Fateh+Sagar+Lake+Udaipur",
 };
 
@@ -185,20 +186,20 @@ export const VINYL_JUKEBOX: VinylTrack[] = [
 
 export const FILM_CREDITS: FilmCrewCredit[] = [
   {
-    role: "Executive Producers (Bride's Side)",
+    role: "Bride's Parents & Hosts",
     names: "Smt. Rekha & Shri Harshvardhan Kapoor",
   },
   {
-    role: "Executive Producers (Groom's Side)",
+    role: "Groom's Parents & Hosts",
     names: "Smt. Sunita & Shri Rajeev Khurana",
   },
   {
-    role: "Choreography & Baraat Mayhem",
-    names: "Team Ladkiwale & Team Ladkewale",
+    role: "With Warm Affection From",
+    names: "The Kapoor & Khurana Families",
   },
   {
-    role: "On-Set Chai & Pheras Catering",
-    names: "Suryakoti Palace Culinary Express",
+    role: "Wedding Hospitality",
+    names: "Suryakoti Palace Gardens, Udaipur",
   },
 ];
 

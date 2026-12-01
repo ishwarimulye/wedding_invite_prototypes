@@ -9,7 +9,7 @@ function downloadStationIcs(s: TrainStation) {
   const ics = [
     "BEGIN:VCALENDAR",
     "VERSION:2.0",
-    "PRODID:-//Mohabbat Express Naina & Aditya//EN",
+    "PRODID:-//Naina & Aditya Wedding//EN",
     "BEGIN:VEVENT",
     `UID:station-${s.stop}-naina-aditya@udaipur`,
     `DTSTART:${s.isoStart}`,
@@ -25,7 +25,7 @@ function downloadStationIcs(s: TrainStation) {
   const url = URL.createObjectURL(blob);
   const link = document.createElement("a");
   link.href = url;
-  link.download = `mohabbat-express-stop-${s.stop}.ics`;
+  link.download = `naina-aditya-ceremony-${s.stop}.ics`;
   link.click();
   URL.revokeObjectURL(url);
 }
@@ -36,14 +36,14 @@ export default function TrainRouteTimeline() {
 
   return (
     <div className="space-y-8">
-      {/* Interactive Railway Route Map */}
-      <div className="relative rounded-3xl border border-marquee-gold/45 bg-midnight-soft/85 p-5 sm:p-7">
+      {/* Interactive Wedding Celebrations Route Map */}
+      <div className="relative rounded-3xl border border-marquee-gold/45 bg-midnight-soft/75 p-5 sm:p-7">
         <div className="flex flex-wrap items-center justify-between gap-2 mb-5">
           <span className="font-ticket text-xs uppercase tracking-widest text-marquee-gold font-bold">
-            JOURNEY TIMETABLE · SELECT A CEREMONY STOP
+            WEDDING CELEBRATIONS ROUTE · SELECT A CHAPTER
           </span>
-          <span className="font-ticket text-xs text-cinema-cream/75">
-            Stop {station.stop} / 04
+          <span className="font-ticket text-xs text-cinema-cream/80">
+            Ceremony {station.stop} / 04
           </span>
         </div>
 
@@ -82,7 +82,7 @@ export default function TrainRouteTimeline() {
                   className={`rounded-2xl border p-4 text-left transition ${
                     active
                       ? "border-marquee-gold bg-cinema-cream text-midnight-reel shadow-lg"
-                      : "border-cinema-cream/20 bg-midnight-reel/55 text-cinema-cream hover:border-marquee-gold/65"
+                      : "border-cinema-cream/25 bg-midnight-reel/50 text-cinema-cream hover:border-marquee-gold/70"
                   }`}
                 >
                   <div className="flex items-center justify-between gap-2">
@@ -102,9 +102,7 @@ export default function TrainRouteTimeline() {
                   <p className="mt-2 font-poster text-xl leading-tight">
                     {s.stationName}
                   </p>
-                  <p className="mt-0.5 font-ticket text-[10px] opacity-75">
-                    {s.coach}
-                  </p>
+                  <p className="mt-0.5 text-xs italic opacity-80">{s.time}</p>
                 </button>
               );
             })}
@@ -130,7 +128,7 @@ export default function TrainRouteTimeline() {
               className="absolute top-3 left-3 rounded-full px-3.5 py-1 font-ticket text-[10px] font-bold uppercase shadow"
               style={{
                 backgroundColor: station.badgeHex,
-                color: station.badgeHex === "#F2B705" ? "#141824" : "#F5EFE2",
+                color: station.badgeHex === "#F2B705" ? "#2B1518" : "#FBF4E6",
               }}
             >
               {station.coach}
@@ -139,7 +137,7 @@ export default function TrainRouteTimeline() {
         </div>
 
         <div className="lg:col-span-6 space-y-4">
-          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-marquee-gold/30 pb-2 font-ticket text-xs font-bold text-rail-mint">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-marquee-gold/30 pb-2 text-xs font-semibold text-rail-mint">
             <span>
               {station.day} · {station.time}
             </span>
@@ -147,7 +145,7 @@ export default function TrainRouteTimeline() {
           </div>
 
           <div>
-            <p className="font-ticket text-xs font-bold text-poster-red">
+            <p className="text-sm italic font-medium text-poster-red">
               {station.songTagline}
             </p>
             <h3 className="mt-1 font-poster text-4xl sm:text-5xl text-midnight-reel">
@@ -155,20 +153,18 @@ export default function TrainRouteTimeline() {
             </h3>
           </div>
 
-          <p className="text-sm leading-relaxed text-reel-muted">
+          <p className="text-sm sm:text-[15px] leading-relaxed text-reel-muted">
             {station.dialogue}
           </p>
 
-          <div className="space-y-1.5 rounded-2xl bg-ticket-buff/85 p-4 text-xs border border-marquee-gold/35">
+          <div className="space-y-1.5 rounded-2xl bg-ticket-buff/85 p-4 text-xs sm:text-sm border border-marquee-gold/35">
             <p>
-              <span className="font-ticket font-bold text-rail-mint uppercase">
-                Attire:
-              </span>{" "}
+              <span className="font-semibold text-rail-mint">Attire:</span>{" "}
               {station.costumeCode}
             </p>
             <p>
-              <span className="font-ticket font-bold text-poster-red uppercase">
-                Hospitality:
+              <span className="font-semibold text-poster-red">
+                Festive Treats:
               </span>{" "}
               {station.snackStop}
             </p>
@@ -177,10 +173,10 @@ export default function TrainRouteTimeline() {
           <button
             type="button"
             onClick={() => downloadStationIcs(station)}
-            className="inline-flex items-center gap-2 rounded-full bg-marquee-gold px-5 py-2.5 font-ticket text-xs font-bold uppercase text-midnight-reel shadow-sm transition hover:bg-poster-red hover:text-cinema-cream"
+            className="inline-flex items-center gap-2 rounded-full bg-marquee-gold px-5 py-2.5 text-xs font-semibold uppercase tracking-wider text-midnight-reel shadow-sm transition hover:bg-poster-red hover:text-cinema-cream"
           >
             <CalendarPlus className="h-4 w-4" />
-            Save to Calendar
+            Save Celebration to Calendar
           </button>
         </div>
       </div>

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import {
   Abril_Fatface,
+  Great_Vibes,
   Lora,
   Space_Mono,
 } from "next/font/google";
@@ -8,6 +9,12 @@ import "./globals.css";
 
 const abril = Abril_Fatface({
   variable: "--font-abril",
+  subsets: ["latin"],
+  weight: ["400"],
+});
+
+const greatVibes = Great_Vibes({
+  variable: "--font-great-vibes",
   subsets: ["latin"],
   weight: ["400"],
 });
@@ -26,9 +33,9 @@ const spaceMono = Space_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Mohabbat Express • Naina & Aditya • Train No. 1402-SHADI",
+  title: "Naina & Aditya • Shubh Vivah • Mohabbat Express, Udaipur",
   description:
-    "Starring Naina Kapoor & Aditya Khurana — All aboard the Mohabbat Express from Mumbai to Udaipur Palace Junction (18–19 Dec 2027).",
+    "With blessings of both families — Naina Kapoor & Aditya Khurana invite you to celebrate their wedding weekend at Suryakoti Palace, Udaipur (18–19 Dec 2027).",
 };
 
 export default function RootLayout({
@@ -39,7 +46,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${abril.variable} ${lora.variable} ${spaceMono.variable} antialiased`}
+      className={`${abril.variable} ${greatVibes.variable} ${lora.variable} ${spaceMono.variable} antialiased`}
     >
       <body className="min-h-screen bg-cinema-cream text-reel-ink selection:bg-poster-red selection:text-cinema-cream">
         {children}

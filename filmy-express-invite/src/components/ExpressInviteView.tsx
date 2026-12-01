@@ -2,10 +2,14 @@
 
 import React, { useEffect, useState } from "react";
 import Image from "next/image";
-import { Check, Film, MapPin, Share2, Ticket } from "lucide-react";
+import { Check, Heart, MapPin, Share2 } from "lucide-react";
 import TrainRouteTimeline from "./TrainRouteTimeline";
 import VinylJukebox from "./VinylJukebox";
 import CinemaTicketPass from "./CinemaTicketPass";
+import {
+  MarigoldFestoonTrim,
+  WeddingFlourishDivider,
+} from "./WeddingGarlands";
 import {
   EXPRESS_INFO,
   FILM_CREDITS,
@@ -42,7 +46,7 @@ export default function ExpressInviteView({
   );
   const [attending, setAttending] = useState<"yes" | "no">("yes");
   const [guests, setGuests] = useState(2);
-  const [dietary, setDietary] = useState("Pure Veg Express");
+  const [dietary, setDietary] = useState("Pure Veg Feast");
   const [dialogue, setDialogue] = useState("");
   const [saving, setSaving] = useState(false);
   const [saved, setSaved] = useState(false);
@@ -122,29 +126,29 @@ export default function ExpressInviteView({
 
   return (
     <div className="bg-ticket-paper text-reel-ink">
-      {/* Top 35mm Film Strip & Marquee Bar */}
-      <div className="film-sprockets h-4 w-full opacity-90" />
-      <header className="sticky top-0 z-30 border-b border-marquee-gold/50 bg-midnight-reel/95 px-4 sm:px-8 py-3 text-cinema-cream backdrop-blur-md">
+      {/* Top Wedding Garland Color Ribbon & Soft Velvet Navigation */}
+      <div className="wedding-ribbon-trim h-2 w-full" />
+      <header className="sticky top-0 z-30 border-b border-marquee-gold/45 bg-velvet-plum/95 px-4 sm:px-8 py-3 text-cinema-cream backdrop-blur-md">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3">
-          <div className="flex items-center gap-2.5">
-            <Film className="h-4 w-4 text-marquee-gold" />
-            <span className="font-ticket text-xs font-bold tracking-wider text-marquee-gold">
+          <div className="flex items-center gap-2">
+            <Heart className="h-4 w-4 text-marquee-gold fill-marquee-gold/25" />
+            <span className="text-xs font-semibold uppercase tracking-[0.2em] text-marquee-gold">
               {EXPRESS_INFO.routeHeader}
             </span>
           </div>
-          <nav className="flex flex-wrap items-center gap-4 text-[11px] font-ticket uppercase">
+          <nav className="flex flex-wrap items-center gap-4 text-[11px] font-semibold uppercase tracking-wider">
             <a href="#route" className="hover:text-marquee-gold transition">
-              Stations
+              Celebrations
             </a>
             <a href="#soundtrack" className="hover:text-marquee-gold transition">
-              Vinyl
+              Soundtrack
             </a>
             <a href="#terminus" className="hover:text-marquee-gold transition">
               Venue
             </a>
             <a
               href="#ticket-booth"
-              className="rounded-full bg-marquee-gold px-4 py-1 font-bold text-midnight-reel hover:bg-poster-red hover:text-cinema-cream transition"
+              className="rounded-full bg-marquee-gold px-4 py-1 text-midnight-reel hover:bg-poster-red hover:text-cinema-cream transition"
             >
               RSVP
             </a>
@@ -152,28 +156,36 @@ export default function ExpressInviteView({
         </div>
       </header>
 
-      {/* Section 1: Centered Headline Lockup + Symmetrical Families + Split Poster */}
+      {/* Section 1: Wedding Invitation Centerpiece + Train Storybook Visual */}
       <section className="px-4 sm:px-8 py-10 sm:py-14">
-        <div className="mx-auto max-w-6xl rounded-[36px] border-2 border-marquee-gold/75 bg-cinema-cream p-6 sm:p-11 lg:p-14 poster-card-shadow">
-          {/* Full-Width Top Title Block (Zero Photo Overlap) */}
-          <div className="text-center max-w-4xl mx-auto">
-            <div className="inline-flex items-center gap-2 rounded-full border border-poster-red/40 bg-poster-red/10 px-4 py-1.5 font-ticket text-[11px] font-bold uppercase tracking-wider text-poster-red">
-              <Ticket className="h-3.5 w-3.5" />
-              Save The Date · {EXPRESS_INFO.dates}
-            </div>
+        <div className="mx-auto max-w-6xl rounded-[36px] border-2 border-marquee-gold/80 bg-cinema-cream px-6 pb-10 pt-4 sm:px-11 sm:pb-12 lg:px-14 lg:pb-14 poster-card-shadow">
+          {/* Festive Marigold Garland Trim Across Top */}
+          <MarigoldFestoonTrim />
 
-            <p className="mt-4 text-base sm:text-lg italic text-rail-mint font-medium">
-              Warmly welcoming {guestName} to the wedding of
+          {/* Full-Width Top Wedding Title Block */}
+          <div className="mt-4 text-center max-w-4xl mx-auto">
+            <p className="text-xs font-semibold uppercase tracking-[0.26em] text-rail-mint">
+              {EXPRESS_INFO.invocation}
+            </p>
+
+            <p className="mt-3 font-script text-4xl sm:text-5xl text-poster-red">
+              With Joy We Invite You, {guestName}
             </p>
 
             <h1 className="mt-2 font-poster text-5xl sm:text-7xl lg:text-[5.5rem] leading-[1.02] text-midnight-reel">
               {EXPRESS_INFO.brideFirst}{" "}
-              <span className="mx-1 sm:mx-2 text-poster-red">&amp;</span>{" "}
+              <span className="font-script text-6xl sm:text-8xl font-normal text-poster-red align-middle">
+                &amp;
+              </span>{" "}
               {EXPRESS_INFO.groomFirst}
             </h1>
 
-            {/* Clean Symmetrical Two-Column Family Arrangement */}
-            <div className="mt-7 mx-auto max-w-3xl rounded-3xl border border-marquee-gold/55 bg-ticket-buff/80 px-5 py-5 sm:px-8">
+            <p className="mt-3 text-xs sm:text-sm font-semibold uppercase tracking-[0.24em] text-marquee-gold">
+              Save The Date · {EXPRESS_INFO.dates} · {EXPRESS_INFO.city}
+            </p>
+
+            {/* Symmetrical Two-Column Family Arrangement */}
+            <div className="mt-6 mx-auto max-w-3xl rounded-3xl border border-marquee-gold/55 bg-ticket-buff/85 px-5 py-5 sm:px-8">
               <div className="grid gap-5 sm:grid-cols-2 sm:divide-x divide-marquee-gold/45">
                 <div className="sm:pr-4 text-center">
                   <p className="font-poster text-xl text-poster-red">
@@ -202,7 +214,7 @@ export default function ExpressInviteView({
             </div>
           </div>
 
-          {/* Lower 2-Column Spread: Invitation Note + Countdown | Train Illustration */}
+          {/* Lower 2-Column Spread: Invitation Note + Wedding Countdown | Illustrated Train */}
           <div className="mt-10 grid items-center gap-10 lg:grid-cols-12 border-t border-marquee-gold/35 pt-10">
             <div className="lg:col-span-6 space-y-6 text-center lg:text-left">
               <p className="text-base sm:text-lg leading-relaxed text-reel-muted max-w-lg mx-auto lg:mx-0">
@@ -210,19 +222,19 @@ export default function ExpressInviteView({
               </p>
 
               <div>
-                <p className="text-xs uppercase tracking-[0.2em] text-rail-mint font-semibold mb-2.5">
-                  Mohabbat Express Departs In
+                <p className="text-xs uppercase tracking-[0.22em] text-rail-mint font-semibold mb-2.5">
+                  Countdown to Baraat &amp; Varmala
                 </p>
                 <div className="grid grid-cols-4 gap-2.5 max-w-sm mx-auto lg:mx-0">
                   {flaps.map((f) => (
                     <div
                       key={f.label}
-                      className="rounded-xl bg-midnight-reel px-2 py-3 text-center text-marquee-gold shadow-sm"
+                      className="rounded-2xl border border-marquee-gold/70 bg-velvet-plum px-2 py-3 text-center text-marquee-gold shadow-sm"
                     >
                       <span className="block font-ticket text-2xl sm:text-3xl font-bold tabular-nums leading-none">
                         {f.value}
                       </span>
-                      <span className="mt-1 block font-ticket text-[9px] uppercase tracking-widest text-cinema-cream/75">
+                      <span className="mt-1 block font-ticket text-[9px] uppercase tracking-widest text-cinema-cream/85">
                         {f.label}
                       </span>
                     </div>
@@ -235,20 +247,20 @@ export default function ExpressInviteView({
                   href="#route"
                   className="rounded-full bg-poster-red px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.18em] text-cinema-cream shadow-md transition hover:bg-poster-red-deep"
                 >
-                  Explore Stations
+                  Wedding Events
                 </a>
                 <a
                   href="#ticket-booth"
-                  className="rounded-full border border-midnight-reel px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.18em] text-midnight-reel transition hover:bg-midnight-reel hover:text-marquee-gold"
+                  className="rounded-full border border-poster-red/60 bg-ticket-buff/60 px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.18em] text-midnight-reel transition hover:bg-poster-red hover:text-cinema-cream"
                 >
-                  Reserve Seat (RSVP)
+                  RSVP &amp; Pass
                 </a>
               </div>
             </div>
 
             <div className="lg:col-span-6 flex justify-center">
-              <div className="relative w-full max-w-md rounded-[28px] border-2 border-marquee-gold/80 bg-midnight-reel p-3 shadow-[0_26px_65px_rgba(20,24,36,0.22)]">
-                <div className="relative aspect-[3/4] w-full overflow-hidden rounded-2xl">
+              <div className="relative w-full max-w-md rounded-[30px] border-2 border-marquee-gold/85 bg-ticket-buff p-3 shadow-[0_24px_60px_rgba(66,18,35,0.18)]">
+                <div className="relative aspect-[3/4] w-full overflow-hidden rounded-2xl border border-marquee-gold/45">
                   <Image
                     src="/images/hero-train-poster.jpg"
                     alt="Painterly illustration of Naina and Aditya on the Mohabbat Express wedding train at golden sunset"
@@ -257,14 +269,14 @@ export default function ExpressInviteView({
                     sizes="(max-width: 1024px) 100vw, 448px"
                     className="object-cover"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-midnight-reel/80 via-transparent to-transparent" />
-                  <div className="absolute bottom-4 inset-x-4 flex items-center justify-between text-cinema-cream font-ticket text-[10px]">
-                    <span className="uppercase tracking-widest text-marquee-gold">
-                      18–19 DEC 2027
-                    </span>
-                    <span className="uppercase tracking-widest">
-                      UDAIPUR PALACE
-                    </span>
+                  <div className="absolute inset-0 bg-gradient-to-t from-midnight-reel/75 via-transparent to-transparent" />
+                  <div className="absolute bottom-4 inset-x-4 text-center text-cinema-cream">
+                    <p className="font-script text-3xl text-marquee-gold">
+                      Mohabbat Express
+                    </p>
+                    <p className="font-ticket text-[10px] uppercase tracking-[0.22em]">
+                      18–19 Dec 2027 · Udaipur
+                    </p>
                   </div>
                 </div>
               </div>
@@ -273,38 +285,39 @@ export default function ExpressInviteView({
         </div>
       </section>
 
-      {/* Section 2: Interactive Mohabbat Express Train Route Showcase */}
+      {/* Section 2: Interactive Celebration Route */}
       <section
         id="route"
-        className="bg-midnight-reel px-4 sm:px-8 py-14 text-cinema-cream"
+        className="bg-velvet-plum px-4 sm:px-8 py-14 text-cinema-cream"
       >
         <div className="mx-auto max-w-6xl space-y-8">
           <div className="text-center max-w-2xl mx-auto">
-            <p className="font-ticket text-xs font-bold uppercase tracking-[0.26em] text-marquee-gold">
-              FOUR STOPS ON THE WEDDING TRACK
+            <p className="font-script text-4xl text-marquee-gold">
+              Two Days of Love &amp; Festivities
             </p>
-            <h2 className="mt-2 font-poster text-4xl sm:text-6xl text-cinema-cream">
-              The Celebration Route
+            <h2 className="mt-1 font-poster text-4xl sm:text-6xl text-cinema-cream">
+              The Wedding Celebrations
             </h2>
+            <WeddingFlourishDivider light />
           </div>
 
           <TrainRouteTimeline />
         </div>
       </section>
 
-      {/* Section 3: Collector's Vinyl Soundtrack & Dialogues */}
+      {/* Section 3: Vinyl Wedding Songs & Stories */}
       <section id="soundtrack" className="px-4 sm:px-8 py-14">
         <div className="mx-auto max-w-6xl">
           <VinylJukebox />
         </div>
       </section>
 
-      {/* Section 4: Extra Couple Portrait + Destination Timetable & Family Credits */}
+      {/* Section 4: Couple Portrait + Destination Timetable & Family Hosts */}
       <section id="terminus" className="px-4 sm:px-8 pb-14">
         <div className="mx-auto max-w-6xl grid gap-8 lg:grid-cols-12 items-stretch">
           {/* Couple Portrait Illustration */}
-          <div className="lg:col-span-5 rounded-[32px] border border-marquee-gold/65 bg-cinema-cream p-4 sm:p-5 poster-card-shadow flex flex-col justify-between">
-            <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl border border-marquee-gold/45">
+          <div className="lg:col-span-5 rounded-[32px] border border-marquee-gold/70 bg-cinema-cream p-4 sm:p-5 poster-card-shadow flex flex-col justify-between">
+            <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl border border-marquee-gold/50">
               <Image
                 src="/images/couple-portrait.jpg"
                 alt="Naina and Aditya smiling together in traditional bridal attire under marigold garlands"
@@ -314,21 +327,23 @@ export default function ExpressInviteView({
               />
             </div>
             <div className="px-2 pt-4 pb-1 text-center">
+              <p className="font-script text-3xl text-poster-red">
+                Together Forever
+              </p>
               <p className="font-poster text-2xl text-midnight-reel">
-                Starring {EXPRESS_INFO.brideFirst} &amp;{" "}
-                {EXPRESS_INFO.groomFirst}
+                {EXPRESS_INFO.brideFirst} &amp; {EXPRESS_INFO.groomFirst}
               </p>
               <p className="mt-1 text-sm italic text-reel-muted">
-                From a chance train ride in Mumbai to a lifetime in Udaipur.
+                From a chance train journey to a lifetime by Lake Fateh Sagar.
               </p>
             </div>
           </div>
 
-          {/* Station Arrival & Venue Details */}
+          {/* Venue Details */}
           <div className="lg:col-span-4 rounded-[32px] border border-marquee-gold/55 bg-cinema-cream p-6 sm:p-8 poster-card-shadow flex flex-col justify-between space-y-5">
             <div>
               <p className="text-xs font-semibold uppercase tracking-widest text-rail-mint">
-                Terminus Arrival &amp; Stay
+                The Wedding Palace
               </p>
               <h2 className="mt-1 font-poster text-3xl text-midnight-reel">
                 {EXPRESS_INFO.venue}
@@ -340,13 +355,13 @@ export default function ExpressInviteView({
               <div className="mt-4 space-y-3 rounded-2xl bg-ticket-buff/80 p-4 text-sm leading-relaxed border border-marquee-gold/30">
                 <p>
                   <span className="font-semibold text-poster-red">
-                    Check-In:
+                    Hospitality:
                   </span>{" "}
                   {EXPRESS_INFO.stayWindow}
                 </p>
                 <p>
                   <span className="font-semibold text-rail-mint">
-                    Transfers:
+                    Arrivals:
                   </span>{" "}
                   {EXPRESS_INFO.transferNote}
                 </p>
@@ -360,22 +375,22 @@ export default function ExpressInviteView({
               className="inline-flex items-center justify-center gap-2 rounded-full bg-rail-mint px-6 py-3 text-xs font-semibold uppercase tracking-wider text-cinema-cream transition hover:bg-midnight-reel"
             >
               <MapPin className="h-4 w-4 text-marquee-gold" />
-              View Udaipur Map
+              View Palace Map
             </a>
           </div>
 
-          {/* Family & Cast Billing */}
-          <div className="lg:col-span-3 rounded-[32px] border border-marquee-gold/50 bg-midnight-reel p-6 sm:p-8 text-cinema-cream flex flex-col justify-between">
+          {/* Family Hosts */}
+          <div className="lg:col-span-3 rounded-[32px] border border-marquee-gold/55 bg-velvet-plum p-6 sm:p-8 text-cinema-cream flex flex-col justify-between">
             <div>
-              <p className="font-ticket text-[11px] font-bold uppercase tracking-[0.2em] text-marquee-gold">
-                TALKIES CREDITS
+              <p className="font-script text-3xl text-marquee-gold">
+                Warmly Welcoming You
               </p>
-              <h3 className="mt-2 font-poster text-3xl text-cinema-cream">
-                Presented By
+              <h3 className="mt-1 font-poster text-3xl text-cinema-cream">
+                Our Families
               </h3>
             </div>
 
-            <dl className="mt-5 space-y-4 border-t border-marquee-gold/25 pt-5">
+            <dl className="mt-5 space-y-4 border-t border-marquee-gold/30 pt-5">
               {FILM_CREDITS.map((credit) => (
                 <div key={credit.role}>
                   <dt className="text-[11px] font-semibold uppercase tracking-wider text-marquee-gold">
@@ -391,18 +406,18 @@ export default function ExpressInviteView({
         </div>
       </section>
 
-      {/* Section 5: Ticket Office RSVP + Guest Dialogue Ledger */}
+      {/* Section 5: RSVP & Keepsake Wedding Pass */}
       <section id="ticket-booth" className="px-4 sm:px-8 pb-16">
         <div className="mx-auto max-w-6xl space-y-10">
-          <div className="rounded-[34px] border-2 border-marquee-gold/70 bg-cinema-cream p-6 sm:p-11 poster-card-shadow">
+          <div className="rounded-[34px] border-2 border-marquee-gold/75 bg-cinema-cream p-6 sm:p-11 poster-card-shadow">
             {saved ? (
               <div className="py-4 text-center">
-                <p className="font-poster text-4xl text-poster-red">
-                  Seat Confirmed, {name}!
+                <p className="font-script text-5xl text-poster-red">
+                  With Gratitude, {name}
                 </p>
                 <p className="mt-1 text-base text-reel-muted">
-                  Your First-Class boarding pass for the Mohabbat Express is
-                  ready below.
+                  Your RSVP is saved. Download your personalized wedding pass
+                  below.
                 </p>
 
                 <CinemaTicketPass
@@ -417,7 +432,7 @@ export default function ExpressInviteView({
                   onClick={() => setSaved(false)}
                   className="mt-6 rounded-full border border-midnight-reel/40 px-6 py-2 text-xs font-semibold uppercase tracking-wider text-midnight-reel hover:bg-ticket-buff"
                 >
-                  Modify Reservation
+                  Edit Response
                 </button>
               </div>
             ) : (
@@ -430,14 +445,14 @@ export default function ExpressInviteView({
                     Kindly reply by 15 November 2027
                   </p>
                   <h2 className="mt-1 font-poster text-4xl sm:text-5xl text-midnight-reel">
-                    Ticket Counter &amp; RSVP
+                    RSVP &amp; Warm Wishes
                   </h2>
                 </div>
 
                 <div className="grid gap-5 sm:grid-cols-3">
                   <div>
                     <label className="block text-xs font-medium text-reel-muted">
-                      Passenger Name
+                      Guest / Family Name
                     </label>
                     <input
                       type="text"
@@ -445,36 +460,36 @@ export default function ExpressInviteView({
                       value={name}
                       onChange={(e) => setName(e.target.value)}
                       placeholder="Rohan & Simran Verma"
-                      className="mt-1.5 w-full rounded-xl border border-midnight-reel/25 bg-ticket-buff/45 px-4 py-2.5 text-sm outline-none focus:border-poster-red"
+                      className="mt-1.5 w-full rounded-xl border border-marquee-gold/55 bg-ticket-buff/45 px-4 py-2.5 text-sm outline-none focus:border-poster-red"
                     />
                   </div>
                   <div>
                     <label className="block text-xs font-medium text-reel-muted">
-                      Seats Needed
+                      Number of Guests
                     </label>
                     <select
                       value={guests}
                       onChange={(e) => setGuests(Number(e.target.value))}
-                      className="mt-1.5 w-full rounded-xl border border-midnight-reel/25 bg-ticket-buff/45 px-4 py-2.5 text-sm outline-none focus:border-poster-red"
+                      className="mt-1.5 w-full rounded-xl border border-marquee-gold/55 bg-ticket-buff/45 px-4 py-2.5 text-sm outline-none focus:border-poster-red"
                     >
                       <option value={1}>1 Guest</option>
                       <option value={2}>2 Guests</option>
                       <option value={3}>3 Guests</option>
                       <option value={4}>4 Guests</option>
-                      <option value={5}>5+ Family Berth</option>
+                      <option value={5}>5+ Family</option>
                     </select>
                   </div>
                   <div>
                     <label className="block text-xs font-medium text-reel-muted">
-                      Pantry Catering
+                      Feast Preference
                     </label>
                     <select
                       value={dietary}
                       onChange={(e) => setDietary(e.target.value)}
-                      className="mt-1.5 w-full rounded-xl border border-midnight-reel/25 bg-ticket-buff/45 px-4 py-2.5 text-sm outline-none focus:border-poster-red"
+                      className="mt-1.5 w-full rounded-xl border border-marquee-gold/55 bg-ticket-buff/45 px-4 py-2.5 text-sm outline-none focus:border-poster-red"
                     >
-                      <option>Pure Veg Express</option>
-                      <option>Jain / Veg</option>
+                      <option>Pure Veg Feast</option>
+                      <option>Jain / Sattvik</option>
                       <option>Standard Dining</option>
                       <option>Vegan / Gluten-Free</option>
                     </select>
@@ -488,10 +503,10 @@ export default function ExpressInviteView({
                     className={`rounded-full border py-3 text-xs font-semibold uppercase tracking-wider transition ${
                       attending === "yes"
                         ? "border-poster-red bg-poster-red text-cinema-cream"
-                        : "border-midnight-reel/30 text-midnight-reel hover:bg-ticket-buff"
+                        : "border-marquee-gold/60 text-midnight-reel hover:bg-ticket-buff"
                     }`}
                   >
-                    Boarding the Express (Attending)
+                    Joyfully Attending
                   </button>
                   <button
                     type="button"
@@ -499,23 +514,23 @@ export default function ExpressInviteView({
                     className={`rounded-full border py-3 text-xs font-semibold uppercase tracking-wider transition ${
                       attending === "no"
                         ? "border-rail-mint bg-rail-mint text-cinema-cream"
-                        : "border-midnight-reel/30 text-midnight-reel hover:bg-ticket-buff"
+                        : "border-marquee-gold/60 text-midnight-reel hover:bg-ticket-buff"
                     }`}
                   >
-                    Waving From Platform (Can&apos;t Make It)
+                    Sending Love From Afar
                   </button>
                 </div>
 
                 <div>
                   <label className="block text-xs font-medium text-reel-muted">
-                    Leave a Wish or Favorite Bollywood Line
+                    Arrival Timing or Blessing for the Couple
                   </label>
                   <input
                     type="text"
                     value={dialogue}
                     onChange={(e) => setDialogue(e.target.value)}
-                    placeholder="“Tussi ja rahe ho?” or arrival timing details"
-                    className="mt-1.5 w-full rounded-xl border border-midnight-reel/25 bg-ticket-buff/45 px-4 py-2.5 text-sm outline-none focus:border-poster-red"
+                    placeholder="Share a favorite memory, song request note, or arrival details"
+                    className="mt-1.5 w-full rounded-xl border border-marquee-gold/55 bg-ticket-buff/45 px-4 py-2.5 text-sm outline-none focus:border-poster-red"
                   />
                 </div>
 
@@ -523,30 +538,30 @@ export default function ExpressInviteView({
                   <button
                     type="submit"
                     disabled={saving}
-                    className="rounded-full bg-midnight-reel px-10 py-3.5 text-xs font-semibold uppercase tracking-widest text-marquee-gold shadow-md transition hover:bg-poster-red hover:text-cinema-cream disabled:opacity-60"
+                    className="rounded-full bg-poster-red px-10 py-3.5 text-xs font-semibold uppercase tracking-widest text-cinema-cream shadow-md transition hover:bg-midnight-reel hover:text-marquee-gold disabled:opacity-60"
                   >
-                    {saving ? "Printing Ticket..." : "Confirm & Print Ticket"}
+                    {saving ? "Saving..." : "Confirm RSVP & Get Keepsake Pass"}
                   </button>
                 </div>
               </form>
             )}
           </div>
 
-          {/* Passenger Dialogue Ledger */}
+          {/* Guest Blessings Cards */}
           <div className="grid gap-5 md:grid-cols-2">
             {entries.slice(0, 4).map((entry) => (
               <div
                 key={entry.id}
-                className="rounded-3xl border border-marquee-gold/45 bg-ticket-buff/75 p-6"
+                className="rounded-3xl border border-marquee-gold/50 bg-ticket-buff/80 p-6"
               >
                 <div className="flex items-center justify-between gap-2">
                   <span className="font-poster text-xl text-midnight-reel">
                     {entry.name}
                   </span>
-                  <span className="rounded-full bg-cinema-cream px-3 py-1 font-ticket text-[10px] font-bold uppercase text-rail-mint">
+                  <span className="rounded-full bg-cinema-cream px-3 py-1 text-[10px] font-semibold uppercase tracking-wider text-rail-mint">
                     {entry.attending === "yes"
-                      ? `${entry.guests} Boarded`
-                      : "Platform Wishes"}
+                      ? `${entry.guests} Attending`
+                      : "Blessings Sent"}
                   </span>
                 </div>
                 <p className="mt-2.5 text-sm italic text-reel-muted leading-relaxed">
@@ -558,12 +573,12 @@ export default function ExpressInviteView({
         </div>
       </section>
 
-      {/* Cinema Footer */}
-      <footer className="bg-midnight-reel py-12 px-4 text-center text-cinema-cream">
-        <p className="font-ticket text-xs uppercase tracking-[0.26em] text-marquee-gold">
-          ALL ABOARD THE MOHABBAT EXPRESS
+      {/* Velvet Wine & Marigold Wedding Footer */}
+      <footer className="bg-velvet-plum py-12 px-4 text-center text-cinema-cream">
+        <p className="font-script text-4xl text-marquee-gold">
+          With Warmth &amp; Love
         </p>
-        <p className="mt-2 font-poster text-3xl sm:text-4xl">
+        <p className="mt-1 font-poster text-3xl sm:text-4xl">
           The Kapoor &amp; Khurana Families
         </p>
 
@@ -571,23 +586,23 @@ export default function ExpressInviteView({
           <button
             type="button"
             onClick={handleCopyInvite}
-            className="inline-flex items-center gap-2 rounded-full border border-marquee-gold/70 bg-marquee-gold/10 px-6 py-2.5 text-xs font-semibold uppercase tracking-wider text-marquee-gold transition hover:bg-marquee-gold hover:text-midnight-reel"
+            className="inline-flex items-center gap-2 rounded-full border border-marquee-gold/75 bg-marquee-gold/10 px-6 py-2.5 text-xs font-semibold uppercase tracking-wider text-marquee-gold transition hover:bg-marquee-gold hover:text-midnight-reel"
           >
             {copiedShare ? (
               <Check className="h-4 w-4" />
             ) : (
               <Share2 className="h-4 w-4" />
             )}
-            {copiedShare ? "Ticket Link Copied" : "Share Wedding Ticket"}
+            {copiedShare ? "Invitation Link Copied" : "Share Invitation"}
           </button>
         </div>
 
-        <p className="mt-6 text-xs uppercase tracking-[0.22em] text-cinema-cream/70">
+        <p className="mt-6 text-xs uppercase tracking-[0.22em] text-cinema-cream/75">
           {EXPRESS_INFO.brideFirst} &amp; {EXPRESS_INFO.groomFirst} ·{" "}
           {EXPRESS_INFO.dates} · {EXPRESS_INFO.city}
         </p>
       </footer>
-      <div className="film-sprockets h-4 w-full opacity-90" />
+      <div className="wedding-ribbon-trim h-2 w-full" />
     </div>
   );
 }

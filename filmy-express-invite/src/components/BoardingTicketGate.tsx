@@ -1,8 +1,12 @@
 "use client";
 
 import React, { useState } from "react";
-import { Scissors, TrainFront } from "lucide-react";
+import { Heart, Scissors } from "lucide-react";
 import { EXPRESS_INFO } from "@/data/filmyWeddingData";
+import {
+  MarigoldFestoonTrim,
+  WeddingFlourishDivider,
+} from "./WeddingGarlands";
 
 export default function BoardingTicketGate({
   guestName,
@@ -25,47 +29,52 @@ export default function BoardingTicketGate({
 
   return (
     <div
-      className={`fixed inset-0 z-50 flex items-center justify-center bg-midnight-reel px-4 py-6 transition-all duration-700 ${
+      className={`fixed inset-0 z-50 flex items-center justify-center bg-velvet-plum px-4 py-6 transition-all duration-700 ${
         stamped ? "pointer-events-none opacity-0 scale-105" : "opacity-100"
       }`}
       role="dialog"
       aria-modal="true"
-      aria-label="Mohabbat Express Wedding Invitation Ticket"
+      aria-label="Shubh Vivah Wedding Invitation Pass"
     >
-      {/* Subtle 35mm Cinema Sprocket Border */}
-      <div className="film-sprockets pointer-events-none fixed inset-x-0 top-0 h-5 opacity-75" />
-      <div className="film-sprockets pointer-events-none fixed inset-x-0 bottom-0 h-5 opacity-75" />
+      <div className="wedding-ribbon-trim pointer-events-none fixed inset-x-0 top-0 h-2" />
+      <div className="wedding-ribbon-trim pointer-events-none fixed inset-x-0 bottom-0 h-2" />
 
       <div className="relative w-full max-w-4xl">
-        {/* Collectible Vintage Perforated Wedding Ticket */}
-        <div className="relative grid overflow-hidden rounded-[28px] border-2 border-marquee-gold/80 bg-ticket-paper text-reel-ink poster-card-shadow-gold lg:grid-cols-12">
-          {/* Left Main Wedding Invitation Ticket */}
+        {/* Vintage Wedding Keepsake Invitation Ticket */}
+        <div className="relative grid overflow-hidden rounded-[32px] border-2 border-marquee-gold/85 bg-ticket-paper text-reel-ink poster-card-shadow-gold lg:grid-cols-12">
+          {/* Top Marigold Festoon Trim spanning main side */}
           <div className="lg:col-span-8 p-6 sm:p-10 relative">
-            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-rail-mint/30 pb-3">
+            <MarigoldFestoonTrim />
+
+            <div className="mt-2 flex flex-wrap items-center justify-between gap-2 border-b border-marquee-gold/40 pb-3">
               <div className="flex items-center gap-2">
-                <TrainFront className="h-4 w-4 text-poster-red" />
+                <Heart className="h-4 w-4 text-poster-red fill-poster-red/20" />
                 <span className="font-ticket text-[11px] font-bold uppercase tracking-[0.2em] text-rail-mint">
-                  WEDDING EXPRESS · INVITATION PASS
+                  {EXPRESS_INFO.invocation}
                 </span>
               </div>
-              <span className="rounded-full bg-marquee-gold/25 border border-marquee-gold/60 px-3 py-0.5 font-ticket text-[11px] font-bold text-midnight-reel">
-                {EXPRESS_INFO.trainNo}
+              <span className="rounded-full bg-marquee-gold/25 border border-marquee-gold/65 px-3 py-0.5 font-ticket text-[10px] font-bold text-midnight-reel">
+                {EXPRESS_INFO.dates}
               </span>
             </div>
 
-            <p className="mt-4 font-ticket text-[11px] uppercase tracking-[0.2em] text-poster-red font-bold">
-              || शुभ विवाह || · With Love &amp; Blessings
+            <p className="mt-4 font-script text-3xl text-poster-red">
+              You Are Invited, {guestName}
             </p>
 
             {/* Couple & Highlighted Parent Lineage */}
-            <div className="mt-2">
+            <div className="mt-1">
               <h1 className="font-poster text-5xl sm:text-6xl tracking-tight text-midnight-reel leading-none">
                 {EXPRESS_INFO.brideFirst}{" "}
-                <span className="text-poster-red">&amp;</span>{" "}
+                <span className="font-script text-5xl sm:text-6xl text-poster-red font-normal">
+                  &amp;
+                </span>{" "}
                 {EXPRESS_INFO.groomFirst}
               </h1>
 
-              <div className="mt-4 grid gap-3 sm:grid-cols-2 rounded-2xl border border-marquee-gold/50 bg-ticket-buff/80 p-4 text-left">
+              <WeddingFlourishDivider />
+
+              <div className="mt-2 grid gap-3 sm:grid-cols-2 rounded-2xl border border-marquee-gold/50 bg-ticket-buff/80 p-4 text-left">
                 <div>
                   <p className="font-ticket text-[10px] uppercase tracking-wider text-poster-red font-bold">
                     BRIDE · {EXPRESS_INFO.brideFull}
@@ -91,77 +100,46 @@ export default function BoardingTicketGate({
               </div>
             </div>
 
-            {/* Route Metadata Grid */}
-            <div className="mt-5 grid grid-cols-2 sm:grid-cols-3 gap-4 border-t border-dashed border-midnight-reel/25 pt-4 font-ticket">
-              <div>
-                <p className="text-[10px] text-reel-muted uppercase">GUEST</p>
-                <p className="mt-0.5 text-sm font-bold text-poster-red truncate">
-                  {guestName}
-                </p>
-              </div>
-              <div>
-                <p className="text-[10px] text-reel-muted uppercase">
-                  DESTINATION
-                </p>
-                <p className="mt-0.5 text-sm font-bold text-midnight-reel">
-                  Udaipur Palace
-                </p>
-              </div>
-              <div className="col-span-2 sm:col-span-1">
-                <p className="text-[10px] text-reel-muted uppercase">DATES</p>
-                <p className="mt-0.5 text-sm font-bold text-midnight-reel">
-                  18–19 Dec 2027
-                </p>
-              </div>
-            </div>
-
             {stamped && (
               <div className="pointer-events-none absolute inset-0 z-20 flex items-center justify-center bg-cinema-cream/40">
                 <div className="-rotate-12 rounded-2xl border-4 border-poster-red px-7 py-2 font-poster text-4xl sm:text-5xl uppercase tracking-widest text-poster-red shadow-lg bg-cinema-cream/95">
-                  INVITED ✓
+                  SHUBH VIVAH ✓
                 </div>
               </div>
             )}
           </div>
 
           {/* Perforated Tear Line + Right Keepsake Stub */}
-          <div className="lg:col-span-4 border-t-2 lg:border-t-0 lg:border-l-2 border-dashed border-midnight-reel/30 bg-marquee-gold/18 p-6 sm:p-8 flex flex-col justify-between items-center text-center relative">
-            <span className="hidden lg:inline-flex -left-3.5 top-6 absolute bg-cinema-cream p-1.5 rounded-full border border-marquee-gold/60 text-poster-red shadow-sm">
+          <div className="lg:col-span-4 border-t-2 lg:border-t-0 lg:border-l-2 border-dashed border-marquee-gold/60 bg-marquee-gold/18 p-6 sm:p-8 flex flex-col justify-between items-center text-center relative">
+            <span className="hidden lg:inline-flex -left-3.5 top-8 absolute bg-cinema-cream p-1.5 rounded-full border border-marquee-gold/65 text-poster-red shadow-sm">
               <Scissors className="h-3.5 w-3.5 -rotate-90" />
             </span>
 
             <div className="space-y-1.5">
               <p className="font-ticket text-[10px] font-bold uppercase tracking-[0.22em] text-rail-mint">
-                {EXPRESS_INFO.pnrCode}
+                SAVE THE DATE
               </p>
-              <p className="font-poster text-2xl text-midnight-reel">
-                Mohabbat Express
+              <p className="font-script text-4xl text-poster-red">
+                With Blessings
               </p>
               <p className="text-xs italic text-reel-muted">
-                All aboard for two joyful days in Udaipur
+                Suryakoti Palace Gardens · Udaipur
               </p>
             </div>
 
-            {/* Ticket Notch Barcode */}
-            <div
-              className="my-5 flex h-9 w-40 items-end justify-center gap-[3px] opacity-65"
-              aria-hidden="true"
-            >
-              {[26, 34, 18, 36, 22, 32, 38, 20, 30, 24, 36, 22, 32, 28].map(
-                (h, idx) => (
-                  <span
-                    key={idx}
-                    className="w-[2.5px] rounded-full bg-midnight-reel"
-                    style={{ height: `${h}px` }}
-                  />
-                )
-              )}
+            <div className="my-5 rounded-2xl border border-marquee-gold/50 bg-cinema-cream/80 px-5 py-3 w-full">
+              <p className="font-ticket text-[10px] uppercase text-reel-muted">
+                CELEBRATION TRAIN
+              </p>
+              <p className="font-poster text-xl text-midnight-reel mt-0.5">
+                Mohabbat Express
+              </p>
             </div>
 
             <button
               type="button"
               onClick={handleStamp}
-              className="w-full rounded-full bg-poster-red px-6 py-3.5 font-display text-xs font-bold uppercase tracking-[0.18em] text-cinema-cream shadow-md transition hover:bg-poster-red-deep"
+              className="w-full rounded-full bg-poster-red px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.2em] text-cinema-cream shadow-md transition hover:bg-poster-red-deep"
             >
               Open Wedding Invitation
             </button>
