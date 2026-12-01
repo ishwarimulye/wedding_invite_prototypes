@@ -1,30 +1,34 @@
 import type { Metadata } from "next";
-import { Caveat, Fraunces, Manrope } from "next/font/google";
+import {
+  Cormorant_Garamond,
+  Plus_Jakarta_Sans,
+  Syne,
+} from "next/font/google";
 import "./globals.css";
 
-const fraunces = Fraunces({
-  variable: "--font-fraunces",
+const syne = Syne({
+  variable: "--font-syne",
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
+  weight: ["600", "700", "800"],
+});
+
+const cormorant = Cormorant_Garamond({
+  variable: "--font-cormorant",
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
   style: ["normal", "italic"],
 });
 
-const caveat = Caveat({
-  variable: "--font-caveat",
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-});
-
-const manrope = Manrope({
-  variable: "--font-manrope",
+const jakarta = Plus_Jakarta_Sans({
+  variable: "--font-jakarta",
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
 });
 
 export const metadata: Metadata = {
-  title: "Saanj & Devansh • Wedding Weekend in Alibaug",
+  title: "Tara & Neel • Exhibition No. 01 • Jaipur",
   description:
-    "Join Saanj Verma & Devansh Rao by the sea at The Banyan Glasshouse, Alibaug, Maharashtra (22–23 January 2028).",
+    "Contemporary Indian Art Wedding Invitation — Tara Sengupta & Neel Malhotra welcome you to Jaipur (22–23 January 2028).",
 };
 
 export default function RootLayout({
@@ -35,9 +39,9 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${fraunces.variable} ${caveat.variable} ${manrope.variable} antialiased`}
+      className={`${syne.variable} ${cormorant.variable} ${jakarta.variable} antialiased`}
     >
-      <body className="min-h-screen bg-porcelain text-moss-ink selection:bg-cedar selection:text-porcelain">
+      <body className="min-h-screen bg-khadi text-ink selection:bg-vermilion selection:text-khadi">
         {children}
       </body>
     </html>

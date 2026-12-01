@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import fs from "fs/promises";
 import path from "path";
-import { INITIAL_RSVPS, RsvpEntry } from "@/data/conservatoryData";
+import { INITIAL_RSVPS, RsvpEntry } from "@/data/indianArtWeddingData";
 
 const DATA_FILE = path.join(process.cwd(), "data", "rsvps.json");
 
@@ -28,7 +28,7 @@ async function readEntries(): Promise<RsvpEntry[]> {
         "utf8"
       );
     } catch {
-      // Read-only serverless fallback
+      // Read-only serverless filesystem fallback
     }
   }
   return memoryEntries;
@@ -45,26 +45,24 @@ export async function POST(request: Request) {
     const name = String(body?.name ?? "").trim();
     const attending = body?.attending === "no" ? "no" : "yes";
     const guests = Math.max(1, Math.min(12, Number(body?.guests ?? 2) || 2));
-    const ferrySlot = String(body?.ferrySlot ?? "Fri 4:00 PM Jetty").trim();
     const dietary = String(body?.dietary ?? "Pure Vegetarian").trim();
-    const blessing = String(body?.blessing ?? "").trim();
+    const note = String(body?.note ?? "").trim();
 
     if (!name) {
       return NextResponse.json({ error: "Name is required." }, { status: 400 });
     }
 
     const entry: RsvpEntry = {
-      id: `b-${Date.now()}`,
+      id: `a-${Date.now()}`,
       name,
       attending,
       guests: attending === "yes" ? guests : 0,
-      ferrySlot: attending === "yes" ? ferrySlot : undefined,
       dietary: attending === "yes" ? dietary : undefined,
-      blessing:
-        blessing ||
+      note:
+        note ||
         (attending === "yes"
-          ? "Thrilled to celebrate Saanj & Devansh in Alibaug."
-          : "Sending warmest wishes across the miles."),
+          ? "Joining you at Kala Bagh Heritage Courtyard in Jaipur."
+          : "Sending warmest artistic blessings from afar."),
     };
 
     const current = await readEntries();
@@ -81,7 +79,7 @@ export async function POST(request: Request) {
     return NextResponse.json({ entry, entries: updated }, { status: 201 });
   } catch {
     return NextResponse.json(
-      { error: "Unable to record RSVP." },
+      { error: "Unable to save RSVP." },
       { status: 400 }
     );
   }

@@ -35,88 +35,75 @@ export default function TrainRouteTimeline() {
   const station = TRAIN_STATIONS[activeIndex];
 
   return (
-    <div className="space-y-8">
-      {/* Interactive Wedding Celebrations Route Map */}
-      <div className="relative rounded-3xl border border-marquee-gold/45 bg-midnight-soft/75 p-5 sm:p-7">
-        <div className="flex flex-wrap items-center justify-between gap-2 mb-5">
-          <span className="font-ticket text-xs uppercase tracking-widest text-marquee-gold font-bold">
-            WEDDING CELEBRATIONS ROUTE · SELECT A CHAPTER
-          </span>
-          <span className="font-ticket text-xs text-cinema-cream/80">
-            Ceremony {station.stop} / 04
-          </span>
-        </div>
+    <div className="space-y-12">
+      {/* Open Railway Track Directly on Continuous Background (No Box) */}
+      <div className="relative pt-8 pb-2">
+        <div className="relative h-1.5 w-full rounded-full bg-marquee-gold/25">
+          <div
+            className="h-full rounded-full bg-poster-red transition-all duration-500"
+            style={{
+              width: `${((activeIndex + 0.5) / TRAIN_STATIONS.length) * 100}%`,
+            }}
+          />
 
-        <div className="relative pt-8 pb-2">
-          <div className="relative h-2 w-full rounded-full bg-cinema-cream/15 border-y border-marquee-gold/35">
-            <div
-              className="h-full rounded-full bg-marquee-gold transition-all duration-500"
-              style={{
-                width: `${((activeIndex + 0.5) / TRAIN_STATIONS.length) * 100}%`,
-              }}
-            />
-
-            <div
-              className="absolute -top-8 -translate-x-1/2 transition-all duration-500 animate-chug"
-              style={{
-                left: `${((activeIndex + 0.5) / TRAIN_STATIONS.length) * 100}%`,
-              }}
-            >
-              <div className="flex items-center gap-1 rounded-full bg-marquee-gold px-3 py-1 text-midnight-reel shadow-md">
-                <Train className="h-4 w-4" />
-                <span className="font-ticket text-[10px] font-bold">
-                  {station.stop}
-                </span>
-              </div>
+          <div
+            className="absolute -top-7 -translate-x-1/2 transition-all duration-500 animate-chug"
+            style={{
+              left: `${((activeIndex + 0.5) / TRAIN_STATIONS.length) * 100}%`,
+            }}
+          >
+            <div className="flex items-center gap-1 rounded-full bg-poster-red px-3 py-1 text-cinema-cream shadow-md">
+              <Train className="h-3.5 w-3.5" />
+              <span className="font-ticket text-[10px] font-bold">
+                {station.stop}
+              </span>
             </div>
           </div>
+        </div>
 
-          <div className="mt-5 grid grid-cols-2 lg:grid-cols-4 gap-3">
-            {TRAIN_STATIONS.map((s, idx) => {
-              const active = idx === activeIndex;
-              return (
-                <button
-                  key={s.stop}
-                  type="button"
-                  onClick={() => setActiveIndex(idx)}
-                  className={`rounded-2xl border p-4 text-left transition ${
-                    active
-                      ? "border-marquee-gold bg-cinema-cream text-midnight-reel shadow-lg"
-                      : "border-cinema-cream/25 bg-midnight-reel/50 text-cinema-cream hover:border-marquee-gold/70"
-                  }`}
-                >
-                  <div className="flex items-center justify-between gap-2">
-                    <span
-                      className={`font-ticket text-[10px] font-bold uppercase px-2.5 py-0.5 rounded-full ${
-                        active
-                          ? "bg-poster-red text-cinema-cream"
-                          : "bg-cinema-cream/15 text-marquee-gold"
-                      }`}
-                    >
-                      {s.stop}
-                    </span>
-                    <span className="font-ticket text-[10px] opacity-80">
-                      {s.day}
-                    </span>
-                  </div>
-                  <p className="mt-2 font-poster text-xl leading-tight">
-                    {s.stationName}
-                  </p>
-                  <p className="mt-0.5 text-xs italic opacity-80">{s.time}</p>
-                </button>
-              );
-            })}
-          </div>
+        {/* Open Horizontal Chapter Tabs (Borderless Underline Style) */}
+        <div className="mt-7 grid grid-cols-2 lg:grid-cols-4 gap-6 border-b border-marquee-gold/30 pb-6">
+          {TRAIN_STATIONS.map((s, idx) => {
+            const active = idx === activeIndex;
+            return (
+              <button
+                key={s.stop}
+                type="button"
+                onClick={() => setActiveIndex(idx)}
+                className={`text-left transition pb-2 border-b-2 ${
+                  active
+                    ? "border-poster-red text-midnight-reel"
+                    : "border-transparent text-reel-muted hover:text-midnight-reel"
+                }`}
+              >
+                <div className="flex items-center gap-2 font-ticket text-[10px] font-bold uppercase tracking-wider">
+                  <span
+                    className={
+                      active ? "text-poster-red" : "text-marquee-gold"
+                    }
+                  >
+                    {s.stop}
+                  </span>
+                  <span>·</span>
+                  <span>{s.day}</span>
+                </div>
+                <p className="mt-1 font-poster text-xl sm:text-2xl leading-tight">
+                  {s.stationName}
+                </p>
+                <p className="mt-0.5 text-xs italic opacity-80">{s.time}</p>
+              </button>
+            );
+          })}
         </div>
       </div>
 
-      {/* Selected Ceremony Showcase Card */}
+      {/* Cardless Open Two-Column Celebration Display */}
       <div
         key={station.stop}
-        className="grid items-center gap-7 rounded-3xl border border-marquee-gold/55 bg-cinema-cream p-6 sm:p-9 text-reel-ink poster-card-shadow-gold lg:grid-cols-12"
+        className="grid items-center gap-10 lg:grid-cols-12"
       >
         <div className="lg:col-span-6">
-          <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl border border-marquee-gold/50">
+          <div className="relative aspect-[16/10] w-full overflow-hidden rounded-3xl shadow-[0_22px_55px_rgba(66,18,35,0.16)]">
             <Image
               src={station.image}
               alt={station.stationName}
@@ -125,7 +112,7 @@ export default function TrainRouteTimeline() {
               className="object-cover"
             />
             <span
-              className="absolute top-3 left-3 rounded-full px-3.5 py-1 font-ticket text-[10px] font-bold uppercase shadow"
+              className="absolute top-4 left-4 rounded-full px-3.5 py-1 font-ticket text-[10px] font-bold uppercase shadow"
               style={{
                 backgroundColor: station.badgeHex,
                 color: station.badgeHex === "#F2B705" ? "#2B1518" : "#FBF4E6",
@@ -137,12 +124,9 @@ export default function TrainRouteTimeline() {
         </div>
 
         <div className="lg:col-span-6 space-y-4">
-          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-marquee-gold/30 pb-2 text-xs font-semibold text-rail-mint">
-            <span>
-              {station.day} · {station.time}
-            </span>
-            <span>{station.platformVenue}</span>
-          </div>
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-rail-mint">
+            {station.day} · {station.time} · {station.platformVenue}
+          </p>
 
           <div>
             <p className="text-sm italic font-medium text-poster-red">
@@ -153,11 +137,11 @@ export default function TrainRouteTimeline() {
             </h3>
           </div>
 
-          <p className="text-sm sm:text-[15px] leading-relaxed text-reel-muted">
+          <p className="text-base leading-relaxed text-reel-muted">
             {station.dialogue}
           </p>
 
-          <div className="space-y-1.5 rounded-2xl bg-ticket-buff/85 p-4 text-xs sm:text-sm border border-marquee-gold/35">
+          <div className="space-y-1.5 border-l-2 border-marquee-gold/75 pl-4 text-sm">
             <p>
               <span className="font-semibold text-rail-mint">Attire:</span>{" "}
               {station.costumeCode}
@@ -173,7 +157,7 @@ export default function TrainRouteTimeline() {
           <button
             type="button"
             onClick={() => downloadStationIcs(station)}
-            className="inline-flex items-center gap-2 rounded-full bg-marquee-gold px-5 py-2.5 text-xs font-semibold uppercase tracking-wider text-midnight-reel shadow-sm transition hover:bg-poster-red hover:text-cinema-cream"
+            className="inline-flex items-center gap-2 rounded-full border border-midnight-reel/35 px-5 py-2.5 text-xs font-semibold uppercase tracking-wider text-midnight-reel transition hover:bg-poster-red hover:text-cinema-cream hover:border-poster-red"
           >
             <CalendarPlus className="h-4 w-4" />
             Save Celebration to Calendar

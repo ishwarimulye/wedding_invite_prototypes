@@ -1,15 +1,15 @@
 "use client";
 
 import React, { useState, useSyncExternalStore } from "react";
-import VellumWrapGate from "@/components/VellumWrapGate";
-import ConservatoryInviteView from "@/components/ConservatoryInviteView";
+import GalleryFolioCover from "@/components/GalleryFolioCover";
+import ContemporaryArtInvite from "@/components/ContemporaryArtInvite";
 
 const emptySubscribe = () => () => {};
 
 function getGuestFromLocation(): string {
-  if (typeof window === "undefined") return "Dear Friend";
+  if (typeof window === "undefined") return "Honored Guest";
   const raw = new URLSearchParams(window.location.search).get("guest");
-  if (!raw || !raw.trim()) return "Dear Friend";
+  if (!raw || !raw.trim()) return "Honored Guest";
   return raw
     .trim()
     .split(/\s+/)
@@ -18,21 +18,21 @@ function getGuestFromLocation(): string {
 }
 
 export default function Home() {
-  const [vellumLifted, setVellumLifted] = useState(false);
+  const [opened, setOpened] = useState(false);
   const guestName = useSyncExternalStore(
     emptySubscribe,
     getGuestFromLocation,
-    () => "Dear Friend"
+    () => "Honored Guest"
   );
 
   return (
     <main>
-      <VellumWrapGate
+      <GalleryFolioCover
         guestName={guestName}
-        isLifted={vellumLifted}
-        onLift={() => setVellumLifted(true)}
+        isOpen={opened}
+        onOpen={() => setOpened(true)}
       />
-      <ConservatoryInviteView guestName={guestName} />
+      <ContemporaryArtInvite guestName={guestName} />
     </main>
   );
 }
