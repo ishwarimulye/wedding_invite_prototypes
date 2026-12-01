@@ -25,9 +25,9 @@
   --color-reel-ink: var(--reel-ink);
   --color-reel-muted: var(--reel-muted);
   --font-poster: var(--font-abril);
-  --font-display: var(--font-syne);
+  --font-display: var(--font-lora);
   --font-ticket: var(--font-space-mono);
-  --font-sans: var(--font-jakarta);
+  --font-sans: var(--font-lora);
 }
 
 html {
@@ -37,7 +37,7 @@ html {
 body {
   background-color: #f5efe2;
   color: var(--reel-ink);
-  font-family: var(--font-jakarta), sans-serif;
+  font-family: var(--font-lora), Georgia, serif;
   overflow-x: hidden;
 }
 

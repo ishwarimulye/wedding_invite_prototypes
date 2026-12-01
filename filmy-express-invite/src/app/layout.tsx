@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
 import {
   Abril_Fatface,
-  Plus_Jakarta_Sans,
+  Lora,
   Space_Mono,
-  Syne,
 } from "next/font/google";
 import "./globals.css";
 
@@ -13,22 +12,17 @@ const abril = Abril_Fatface({
   weight: ["400"],
 });
 
-const syne = Syne({
-  variable: "--font-syne",
+const lora = Lora({
+  variable: "--font-lora",
   subsets: ["latin"],
-  weight: ["500", "600", "700", "800"],
+  weight: ["400", "500", "600"],
+  style: ["normal", "italic"],
 });
 
 const spaceMono = Space_Mono({
   variable: "--font-space-mono",
   subsets: ["latin"],
   weight: ["400", "700"],
-});
-
-const jakarta = Plus_Jakarta_Sans({
-  variable: "--font-jakarta",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
 });
 
 export const metadata: Metadata = {
@@ -45,7 +39,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${abril.variable} ${syne.variable} ${spaceMono.variable} ${jakarta.variable} antialiased`}
+      className={`${abril.variable} ${lora.variable} ${spaceMono.variable} antialiased`}
     >
       <body className="min-h-screen bg-cinema-cream text-reel-ink selection:bg-poster-red selection:text-cinema-cream">
         {children}

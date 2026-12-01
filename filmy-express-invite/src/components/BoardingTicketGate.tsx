@@ -65,21 +65,27 @@ export default function BoardingTicketGate({
                 {EXPRESS_INFO.groomFirst}
               </h1>
 
-              <div className="mt-4 grid gap-2.5 sm:grid-cols-2 rounded-2xl border border-marquee-gold/45 bg-ticket-buff/75 p-3.5 text-left">
+              <div className="mt-4 grid gap-3 sm:grid-cols-2 rounded-2xl border border-marquee-gold/50 bg-ticket-buff/80 p-4 text-left">
                 <div>
                   <p className="font-ticket text-[10px] uppercase tracking-wider text-poster-red font-bold">
-                    BRIDE · NAINA KAPOOR
+                    BRIDE · {EXPRESS_INFO.brideFull}
                   </p>
-                  <p className="text-xs font-medium text-midnight-reel mt-0.5">
-                    {EXPRESS_INFO.brideParents}
+                  <p className="mt-1 text-sm font-medium text-midnight-reel leading-snug">
+                    {EXPRESS_INFO.brideRelation}
+                  </p>
+                  <p className="mt-0.5 text-xs italic text-reel-muted">
+                    {EXPRESS_INFO.brideCity}
                   </p>
                 </div>
-                <div>
+                <div className="sm:border-l sm:border-marquee-gold/40 sm:pl-4">
                   <p className="font-ticket text-[10px] uppercase tracking-wider text-rail-mint font-bold">
-                    GROOM · ADITYA KHURANA
+                    GROOM · {EXPRESS_INFO.groomFull}
                   </p>
-                  <p className="text-xs font-medium text-midnight-reel mt-0.5">
-                    {EXPRESS_INFO.groomParents}
+                  <p className="mt-1 text-sm font-medium text-midnight-reel leading-snug">
+                    {EXPRESS_INFO.groomRelation}
+                  </p>
+                  <p className="mt-0.5 text-xs italic text-reel-muted">
+                    {EXPRESS_INFO.groomCity}
                   </p>
                 </div>
               </div>

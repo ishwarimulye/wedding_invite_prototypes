@@ -152,58 +152,66 @@ export default function ExpressInviteView({
         </div>
       </header>
 
-      {/* Section 1: Vintage Wedding Cinema Poster Hero */}
+      {/* Section 1: Centered Headline Lockup + Symmetrical Families + Split Poster */}
       <section className="px-4 sm:px-8 py-10 sm:py-14">
-        <div className="mx-auto max-w-6xl rounded-[36px] border-2 border-marquee-gold/75 bg-cinema-cream p-6 sm:p-11 lg:p-14 poster-card-shadow relative overflow-hidden">
-          <div className="grid items-center gap-10 lg:grid-cols-12">
-            {/* Left Poster Typography & Billing */}
-            <div className="lg:col-span-6 space-y-5 text-center lg:text-left">
-              <div className="inline-flex items-center gap-2 rounded-full border border-poster-red/40 bg-poster-red/10 px-4 py-1.5 font-ticket text-[11px] font-bold uppercase tracking-wider text-poster-red">
-                <Ticket className="h-3.5 w-3.5" />
-                Save The Date · {EXPRESS_INFO.dates}
-              </div>
+        <div className="mx-auto max-w-6xl rounded-[36px] border-2 border-marquee-gold/75 bg-cinema-cream p-6 sm:p-11 lg:p-14 poster-card-shadow">
+          {/* Full-Width Top Title Block (Zero Photo Overlap) */}
+          <div className="text-center max-w-4xl mx-auto">
+            <div className="inline-flex items-center gap-2 rounded-full border border-poster-red/40 bg-poster-red/10 px-4 py-1.5 font-ticket text-[11px] font-bold uppercase tracking-wider text-poster-red">
+              <Ticket className="h-3.5 w-3.5" />
+              Save The Date · {EXPRESS_INFO.dates}
+            </div>
 
-              <p className="font-ticket text-xs uppercase tracking-[0.2em] text-rail-mint font-bold">
-                Warmly Welcoming {guestName}
-              </p>
+            <p className="mt-4 text-base sm:text-lg italic text-rail-mint font-medium">
+              Warmly welcoming {guestName} to the wedding of
+            </p>
 
-              <h1 className="font-poster text-6xl sm:text-7xl lg:text-8xl leading-[0.94] text-midnight-reel">
-                {EXPRESS_INFO.brideFirst}
-                <span className="mx-3 text-poster-red">&amp;</span>
-                {EXPRESS_INFO.groomFirst}
-              </h1>
+            <h1 className="mt-2 font-poster text-5xl sm:text-7xl lg:text-[5.5rem] leading-[1.02] text-midnight-reel">
+              {EXPRESS_INFO.brideFirst}{" "}
+              <span className="mx-1 sm:mx-2 text-poster-red">&amp;</span>{" "}
+              {EXPRESS_INFO.groomFirst}
+            </h1>
 
-              {/* Highlighted Parentage Film-Credit Billing */}
-              <div className="rounded-2xl border border-marquee-gold/50 bg-ticket-buff/80 p-4 text-left space-y-2">
-                <p className="text-xs sm:text-sm text-midnight-reel">
-                  <span className="font-ticket font-bold text-poster-red">
+            {/* Clean Symmetrical Two-Column Family Arrangement */}
+            <div className="mt-7 mx-auto max-w-3xl rounded-3xl border border-marquee-gold/55 bg-ticket-buff/80 px-5 py-5 sm:px-8">
+              <div className="grid gap-5 sm:grid-cols-2 sm:divide-x divide-marquee-gold/45">
+                <div className="sm:pr-4 text-center">
+                  <p className="font-poster text-xl text-poster-red">
                     {EXPRESS_INFO.brideFull}
-                  </span>{" "}
-                  —{" "}
-                  <span className="font-medium text-reel-muted">
-                    {EXPRESS_INFO.brideParents}
-                  </span>
-                </p>
-                <div className="h-[1px] bg-marquee-gold/35" />
-                <p className="text-xs sm:text-sm text-midnight-reel">
-                  <span className="font-ticket font-bold text-rail-mint">
-                    {EXPRESS_INFO.groomFull}
-                  </span>{" "}
-                  —{" "}
-                  <span className="font-medium text-reel-muted">
-                    {EXPRESS_INFO.groomParents}
-                  </span>
-                </p>
-              </div>
+                  </p>
+                  <p className="mt-1 text-sm sm:text-[15px] leading-relaxed text-midnight-reel">
+                    {EXPRESS_INFO.brideRelation}
+                  </p>
+                  <p className="mt-0.5 text-xs italic text-reel-muted">
+                    {EXPRESS_INFO.brideCity}
+                  </p>
+                </div>
 
-              <p className="text-sm leading-relaxed text-reel-muted max-w-lg mx-auto lg:mx-0">
+                <div className="border-t sm:border-t-0 border-marquee-gold/35 pt-4 sm:pt-0 sm:pl-4 text-center">
+                  <p className="font-poster text-xl text-rail-mint">
+                    {EXPRESS_INFO.groomFull}
+                  </p>
+                  <p className="mt-1 text-sm sm:text-[15px] leading-relaxed text-midnight-reel">
+                    {EXPRESS_INFO.groomRelation}
+                  </p>
+                  <p className="mt-0.5 text-xs italic text-reel-muted">
+                    {EXPRESS_INFO.groomCity}
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Lower 2-Column Spread: Invitation Note + Countdown | Train Illustration */}
+          <div className="mt-10 grid items-center gap-10 lg:grid-cols-12 border-t border-marquee-gold/35 pt-10">
+            <div className="lg:col-span-6 space-y-6 text-center lg:text-left">
+              <p className="text-base sm:text-lg leading-relaxed text-reel-muted max-w-lg mx-auto lg:mx-0">
                 {EXPRESS_INFO.logline}
               </p>
 
-              {/* Split-Flap Station Countdown */}
               <div>
-                <p className="font-ticket text-[10px] font-bold uppercase tracking-[0.22em] text-rail-mint mb-2">
-                  MOHABBAT EXPRESS DEPARTS IN
+                <p className="text-xs uppercase tracking-[0.2em] text-rail-mint font-semibold mb-2.5">
+                  Mohabbat Express Departs In
                 </p>
                 <div className="grid grid-cols-4 gap-2.5 max-w-sm mx-auto lg:mx-0">
                   {flaps.map((f) => (
@@ -222,23 +230,22 @@ export default function ExpressInviteView({
                 </div>
               </div>
 
-              <div className="pt-2 flex flex-wrap items-center justify-center lg:justify-start gap-3">
+              <div className="pt-1 flex flex-wrap items-center justify-center lg:justify-start gap-3">
                 <a
                   href="#route"
-                  className="rounded-full bg-poster-red px-7 py-3.5 font-ticket text-xs font-bold uppercase tracking-wider text-cinema-cream shadow-md transition hover:bg-poster-red-deep"
+                  className="rounded-full bg-poster-red px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.18em] text-cinema-cream shadow-md transition hover:bg-poster-red-deep"
                 >
                   Explore Stations
                 </a>
                 <a
                   href="#ticket-booth"
-                  className="rounded-full border border-midnight-reel px-7 py-3.5 font-ticket text-xs font-bold uppercase tracking-wider text-midnight-reel transition hover:bg-midnight-reel hover:text-marquee-gold"
+                  className="rounded-full border border-midnight-reel px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.18em] text-midnight-reel transition hover:bg-midnight-reel hover:text-marquee-gold"
                 >
                   Reserve Seat (RSVP)
                 </a>
               </div>
             </div>
 
-            {/* Right Bespoke Storybook Illustrated Train Poster */}
             <div className="lg:col-span-6 flex justify-center">
               <div className="relative w-full max-w-md rounded-[28px] border-2 border-marquee-gold/80 bg-midnight-reel p-3 shadow-[0_26px_65px_rgba(20,24,36,0.22)]">
                 <div className="relative aspect-[3/4] w-full overflow-hidden rounded-2xl">
@@ -292,67 +299,89 @@ export default function ExpressInviteView({
         </div>
       </section>
 
-      {/* Section 4: Venue Timetable & Opening Credits Billing */}
+      {/* Section 4: Extra Couple Portrait + Destination Timetable & Family Credits */}
       <section id="terminus" className="px-4 sm:px-8 pb-14">
-        <div className="mx-auto max-w-6xl grid gap-8 lg:grid-cols-12">
-          {/* Station Arrival & Venue Details */}
-          <div className="lg:col-span-7 rounded-[32px] border border-marquee-gold/55 bg-cinema-cream p-7 sm:p-10 poster-card-shadow space-y-5">
-            <div>
-              <p className="font-ticket text-xs font-bold uppercase tracking-widest text-rail-mint">
-                TERMINUS ARRIVAL &amp; STAY
+        <div className="mx-auto max-w-6xl grid gap-8 lg:grid-cols-12 items-stretch">
+          {/* Couple Portrait Illustration */}
+          <div className="lg:col-span-5 rounded-[32px] border border-marquee-gold/65 bg-cinema-cream p-4 sm:p-5 poster-card-shadow flex flex-col justify-between">
+            <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl border border-marquee-gold/45">
+              <Image
+                src="/images/couple-portrait.jpg"
+                alt="Naina and Aditya smiling together in traditional bridal attire under marigold garlands"
+                fill
+                sizes="(max-width: 1024px) 100vw, 40vw"
+                className="object-cover"
+              />
+            </div>
+            <div className="px-2 pt-4 pb-1 text-center">
+              <p className="font-poster text-2xl text-midnight-reel">
+                Starring {EXPRESS_INFO.brideFirst} &amp;{" "}
+                {EXPRESS_INFO.groomFirst}
               </p>
-              <h2 className="mt-1 font-poster text-3xl sm:text-4xl text-midnight-reel">
+              <p className="mt-1 text-sm italic text-reel-muted">
+                From a chance train ride in Mumbai to a lifetime in Udaipur.
+              </p>
+            </div>
+          </div>
+
+          {/* Station Arrival & Venue Details */}
+          <div className="lg:col-span-4 rounded-[32px] border border-marquee-gold/55 bg-cinema-cream p-6 sm:p-8 poster-card-shadow flex flex-col justify-between space-y-5">
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-widest text-rail-mint">
+                Terminus Arrival &amp; Stay
+              </p>
+              <h2 className="mt-1 font-poster text-3xl text-midnight-reel">
                 {EXPRESS_INFO.venue}
               </h2>
               <p className="mt-1 text-sm text-reel-muted">
                 {EXPRESS_INFO.address}
               </p>
-            </div>
 
-            <div className="space-y-3 rounded-2xl bg-ticket-buff/80 p-5 text-sm border border-marquee-gold/30">
-              <p>
-                <span className="font-ticket text-xs font-bold uppercase text-poster-red">
-                  Check-In:
-                </span>{" "}
-                {EXPRESS_INFO.stayWindow}
-              </p>
-              <p>
-                <span className="font-ticket text-xs font-bold uppercase text-rail-mint">
-                  Transfers:
-                </span>{" "}
-                {EXPRESS_INFO.transferNote}
-              </p>
+              <div className="mt-4 space-y-3 rounded-2xl bg-ticket-buff/80 p-4 text-sm leading-relaxed border border-marquee-gold/30">
+                <p>
+                  <span className="font-semibold text-poster-red">
+                    Check-In:
+                  </span>{" "}
+                  {EXPRESS_INFO.stayWindow}
+                </p>
+                <p>
+                  <span className="font-semibold text-rail-mint">
+                    Transfers:
+                  </span>{" "}
+                  {EXPRESS_INFO.transferNote}
+                </p>
+              </div>
             </div>
 
             <a
               href={EXPRESS_INFO.mapsUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-full bg-rail-mint px-6 py-3 font-ticket text-xs font-bold uppercase text-cinema-cream transition hover:bg-midnight-reel"
+              className="inline-flex items-center justify-center gap-2 rounded-full bg-rail-mint px-6 py-3 text-xs font-semibold uppercase tracking-wider text-cinema-cream transition hover:bg-midnight-reel"
             >
               <MapPin className="h-4 w-4 text-marquee-gold" />
-              View Udaipur Route Map
+              View Udaipur Map
             </a>
           </div>
 
-          {/* Closing Cast & Family Credits */}
-          <div className="lg:col-span-5 rounded-[32px] border border-marquee-gold/50 bg-midnight-reel p-7 sm:p-10 text-cinema-cream flex flex-col justify-between">
+          {/* Family & Cast Billing */}
+          <div className="lg:col-span-3 rounded-[32px] border border-marquee-gold/50 bg-midnight-reel p-6 sm:p-8 text-cinema-cream flex flex-col justify-between">
             <div>
-              <p className="font-ticket text-xs font-bold uppercase tracking-[0.22em] text-marquee-gold">
-                TALKIES CAST &amp; CREW
+              <p className="font-ticket text-[11px] font-bold uppercase tracking-[0.2em] text-marquee-gold">
+                TALKIES CREDITS
               </p>
               <h3 className="mt-2 font-poster text-3xl text-cinema-cream">
                 Presented By
               </h3>
             </div>
 
-            <dl className="mt-6 space-y-4 border-t border-marquee-gold/25 pt-5">
+            <dl className="mt-5 space-y-4 border-t border-marquee-gold/25 pt-5">
               {FILM_CREDITS.map((credit) => (
                 <div key={credit.role}>
-                  <dt className="font-ticket text-[10px] uppercase tracking-wider text-marquee-gold">
+                  <dt className="text-[11px] font-semibold uppercase tracking-wider text-marquee-gold">
                     {credit.role}
                   </dt>
-                  <dd className="text-sm font-medium text-cinema-cream mt-0.5">
+                  <dd className="text-sm text-cinema-cream mt-0.5 leading-snug">
                     {credit.names}
                   </dd>
                 </div>
@@ -371,7 +400,7 @@ export default function ExpressInviteView({
                 <p className="font-poster text-4xl text-poster-red">
                   Seat Confirmed, {name}!
                 </p>
-                <p className="mt-1 text-sm text-reel-muted">
+                <p className="mt-1 text-base text-reel-muted">
                   Your First-Class boarding pass for the Mohabbat Express is
                   ready below.
                 </p>
@@ -386,7 +415,7 @@ export default function ExpressInviteView({
                 <button
                   type="button"
                   onClick={() => setSaved(false)}
-                  className="mt-6 rounded-full border border-midnight-reel/40 px-6 py-2 font-ticket text-xs font-bold uppercase text-midnight-reel hover:bg-ticket-buff"
+                  className="mt-6 rounded-full border border-midnight-reel/40 px-6 py-2 text-xs font-semibold uppercase tracking-wider text-midnight-reel hover:bg-ticket-buff"
                 >
                   Modify Reservation
                 </button>
@@ -397,8 +426,8 @@ export default function ExpressInviteView({
                 className="mx-auto max-w-3xl space-y-6"
               >
                 <div className="text-center">
-                  <p className="font-ticket text-xs font-bold uppercase tracking-[0.22em] text-rail-mint">
-                    RESERVE YOUR BERTH BY 15 NOV 2027
+                  <p className="text-xs font-semibold uppercase tracking-[0.22em] text-rail-mint">
+                    Kindly reply by 15 November 2027
                   </p>
                   <h2 className="mt-1 font-poster text-4xl sm:text-5xl text-midnight-reel">
                     Ticket Counter &amp; RSVP
@@ -407,7 +436,7 @@ export default function ExpressInviteView({
 
                 <div className="grid gap-5 sm:grid-cols-3">
                   <div>
-                    <label className="block font-ticket text-[10px] font-bold uppercase tracking-wider text-reel-muted">
+                    <label className="block text-xs font-medium text-reel-muted">
                       Passenger Name
                     </label>
                     <input
@@ -420,7 +449,7 @@ export default function ExpressInviteView({
                     />
                   </div>
                   <div>
-                    <label className="block font-ticket text-[10px] font-bold uppercase tracking-wider text-reel-muted">
+                    <label className="block text-xs font-medium text-reel-muted">
                       Seats Needed
                     </label>
                     <select
@@ -436,7 +465,7 @@ export default function ExpressInviteView({
                     </select>
                   </div>
                   <div>
-                    <label className="block font-ticket text-[10px] font-bold uppercase tracking-wider text-reel-muted">
+                    <label className="block text-xs font-medium text-reel-muted">
                       Pantry Catering
                     </label>
                     <select
@@ -456,7 +485,7 @@ export default function ExpressInviteView({
                   <button
                     type="button"
                     onClick={() => setAttending("yes")}
-                    className={`rounded-full border py-3 font-ticket text-xs font-bold uppercase tracking-wider transition ${
+                    className={`rounded-full border py-3 text-xs font-semibold uppercase tracking-wider transition ${
                       attending === "yes"
                         ? "border-poster-red bg-poster-red text-cinema-cream"
                         : "border-midnight-reel/30 text-midnight-reel hover:bg-ticket-buff"
@@ -467,7 +496,7 @@ export default function ExpressInviteView({
                   <button
                     type="button"
                     onClick={() => setAttending("no")}
-                    className={`rounded-full border py-3 font-ticket text-xs font-bold uppercase tracking-wider transition ${
+                    className={`rounded-full border py-3 text-xs font-semibold uppercase tracking-wider transition ${
                       attending === "no"
                         ? "border-rail-mint bg-rail-mint text-cinema-cream"
                         : "border-midnight-reel/30 text-midnight-reel hover:bg-ticket-buff"
@@ -478,7 +507,7 @@ export default function ExpressInviteView({
                 </div>
 
                 <div>
-                  <label className="block font-ticket text-[10px] font-bold uppercase tracking-wider text-reel-muted">
+                  <label className="block text-xs font-medium text-reel-muted">
                     Leave a Wish or Favorite Bollywood Line
                   </label>
                   <input
@@ -494,7 +523,7 @@ export default function ExpressInviteView({
                   <button
                     type="submit"
                     disabled={saving}
-                    className="rounded-full bg-midnight-reel px-10 py-3.5 font-ticket text-xs font-bold uppercase tracking-widest text-marquee-gold shadow-md transition hover:bg-poster-red hover:text-cinema-cream disabled:opacity-60"
+                    className="rounded-full bg-midnight-reel px-10 py-3.5 text-xs font-semibold uppercase tracking-widest text-marquee-gold shadow-md transition hover:bg-poster-red hover:text-cinema-cream disabled:opacity-60"
                   >
                     {saving ? "Printing Ticket..." : "Confirm & Print Ticket"}
                   </button>
@@ -542,7 +571,7 @@ export default function ExpressInviteView({
           <button
             type="button"
             onClick={handleCopyInvite}
-            className="inline-flex items-center gap-2 rounded-full border border-marquee-gold/70 bg-marquee-gold/10 px-6 py-2.5 font-ticket text-xs font-bold uppercase text-marquee-gold transition hover:bg-marquee-gold hover:text-midnight-reel"
+            className="inline-flex items-center gap-2 rounded-full border border-marquee-gold/70 bg-marquee-gold/10 px-6 py-2.5 text-xs font-semibold uppercase tracking-wider text-marquee-gold transition hover:bg-marquee-gold hover:text-midnight-reel"
           >
             {copiedShare ? (
               <Check className="h-4 w-4" />
@@ -553,7 +582,7 @@ export default function ExpressInviteView({
           </button>
         </div>
 
-        <p className="mt-6 font-ticket text-[10px] uppercase tracking-[0.22em] text-cinema-cream/65">
+        <p className="mt-6 text-xs uppercase tracking-[0.22em] text-cinema-cream/70">
           {EXPRESS_INFO.brideFirst} &amp; {EXPRESS_INFO.groomFirst} ·{" "}
           {EXPRESS_INFO.dates} · {EXPRESS_INFO.city}
         </p>
