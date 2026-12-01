@@ -60,7 +60,7 @@ export const ART_PLATES: ArtExhibitionPlate[] = [
     day: "Sat, 22 Jan",
     time: "3:30 PM – 6:30 PM",
     courtyard: "Chevron Courtyard",
-    image: "/images/gond-couple-art.jpg",
+    image: "/images/ceremony-mehendi.jpg",
     isoStart: "20280122T153000",
     isoEnd: "20280122T183000",
     curatorialNote:
@@ -74,7 +74,7 @@ export const ART_PLATES: ArtExhibitionPlate[] = [
     day: "Sat, 22 Jan",
     time: "10:30 AM – 1:00 PM",
     courtyard: "Surya Kund Open Court",
-    image: "/images/mandap-bindu-art.jpg",
+    image: "/images/ceremony-haldi.jpg",
     isoStart: "20280122T103000",
     isoEnd: "20280122T130000",
     curatorialNote:
@@ -88,7 +88,7 @@ export const ART_PLATES: ArtExhibitionPlate[] = [
     day: "Sat, 22 Jan",
     time: "8:00 PM Onwards",
     courtyard: "Royal Indigo Pavilion",
-    image: "/images/gond-couple-art.jpg",
+    image: "/images/ceremony-sangeet.jpg",
     isoStart: "20280122T200000",
     isoEnd: "20280122T235900",
     curatorialNote:
@@ -102,7 +102,7 @@ export const ART_PLATES: ArtExhibitionPlate[] = [
     day: "Sun, 23 Jan",
     time: "5:15 PM Pheras · 8:00 PM Feast",
     courtyard: "Kalamkari Mandap",
-    image: "/images/mandap-bindu-art.jpg",
+    image: "/images/ceremony-mandap.jpg",
     isoStart: "20280123T171500",
     isoEnd: "20280123T233000",
     curatorialNote:

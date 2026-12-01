@@ -5,12 +5,7 @@ import Image from "next/image";
 import { CalendarPlus, Check, MapPin, Share2 } from "lucide-react";
 import BinduBlessingStudio from "./BinduBlessingStudio";
 import GalleryPrintPass from "./GalleryPrintPass";
-import {
-  FolkDancerBrideSVG,
-  FolkDholPlayerSVG,
-  FolkVarmalaIllustration,
-  KalamkariPanel,
-} from "./KalamkariMotifs";
+import { FolkLotusRosette, KalamkariPanel } from "./KalamkariMotifs";
 import {
   ART_PLATES,
   ART_WEDDING_INFO,
@@ -157,7 +152,7 @@ export default function ContemporaryArtInvite({
           </span>
           <nav className="flex flex-wrap items-center gap-5 text-[11px] font-bold uppercase tracking-[0.2em]">
             <a href="#plates" className="hover:text-ochre transition">
-              Mehendi &amp; Events
+              Celebrations
             </a>
             <a href="#bindu" className="hover:text-ochre transition">
               Mandala Studio
@@ -175,17 +170,35 @@ export default function ContemporaryArtInvite({
         </div>
       </header>
 
-      {/* Section 1: Dual-Panel Kalamkari Folded Invite Hero (Inspired by Reference Art 2) */}
+      {/* Section 1: Dual-Panel Hero (Real Editorial Couple Portrait Framed by Kalamkari Borders + Royal Indigo Card) */}
       <section className="px-4 sm:px-8 py-12 sm:py-16">
         <div className="mx-auto max-w-6xl grid gap-8 lg:grid-cols-12 items-stretch">
-          {/* Left Panel: Kalamkari Bordered Folk Varmala Illustration */}
+          {/* Left Panel: Real Editorial Couple Photograph Inside Kalamkari Border */}
           <div className="lg:col-span-6 flex">
             <KalamkariPanel darkIndigo={false} className="w-full flex flex-col justify-center">
-              <FolkVarmalaIllustration />
+              <div className="relative aspect-[3/4] w-full overflow-hidden rounded-lg border-2 border-ochre/75">
+                <Image
+                  src="/images/couple-hero.jpg"
+                  alt="Tara and Raghav wedding portrait in Jaipur"
+                  fill
+                  priority
+                  sizes="(max-width: 1024px) 100vw, 48vw"
+                  className="object-cover"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-cobalt/75 via-transparent to-transparent" />
+                <div className="absolute bottom-4 inset-x-4 text-center text-khadi">
+                  <p className="font-gallery text-2xl italic text-ochre">
+                    Shubh Vivah
+                  </p>
+                  <p className="text-[11px] font-bold uppercase tracking-[0.22em]">
+                    {ART_WEDDING_INFO.dates} · {ART_WEDDING_INFO.city}
+                  </p>
+                </div>
+              </div>
             </KalamkariPanel>
           </div>
 
-          {/* Right Panel: Royal Indigo Invitation Card with Gold Rosettes */}
+          {/* Right Panel: Royal Indigo Kalamkari Invitation Card */}
           <div className="lg:col-span-6 flex">
             <KalamkariPanel darkIndigo className="w-full flex flex-col justify-center">
               <div className="text-center space-y-4">
@@ -202,7 +215,7 @@ export default function ContemporaryArtInvite({
                   <h1 className="font-display text-4xl sm:text-5xl font-bold uppercase tracking-wider text-ochre">
                     {ART_WEDDING_INFO.brideFirst}
                   </h1>
-                  <p className="mt-1 text-xs text-khadi/80">
+                  <p className="mt-1 text-xs text-khadi/85">
                     {ART_WEDDING_INFO.brideParents} ({ART_WEDDING_INFO.brideCity})
                   </p>
 
@@ -213,7 +226,7 @@ export default function ContemporaryArtInvite({
                   <p className="font-display text-4xl sm:text-5xl font-bold uppercase tracking-wider text-ochre">
                     {ART_WEDDING_INFO.groomFirst}
                   </p>
-                  <p className="mt-1 text-xs text-khadi/80">
+                  <p className="mt-1 text-xs text-khadi/85">
                     {ART_WEDDING_INFO.groomParents} ({ART_WEDDING_INFO.groomCity})
                   </p>
                 </div>
@@ -274,10 +287,13 @@ export default function ContemporaryArtInvite({
         </div>
       </section>
 
-      {/* Section 2: Herringbone Matte Celebration Showcase (Inspired directly by Reference Art 3) */}
+      {/* Section 2: Herringbone Chevron Framed Wedding Celebrations with Real Ceremony Photos */}
       <section id="plates" className="px-4 sm:px-8 py-12">
-        <div className="mx-auto max-w-5xl rounded-3xl chevron-ochre-mat p-5 sm:p-10 shadow-[0_24px_65px_rgba(34,22,20,0.12)] border border-ochre-matte/45">
-          <div className="relative rounded-2xl bg-khadi/96 px-6 py-9 sm:px-12 sm:py-11 border border-ochre/45">
+        <div className="mx-auto max-w-6xl rounded-3xl chevron-ochre-mat p-5 sm:p-10 shadow-[0_24px_65px_rgba(34,22,20,0.12)] border border-ochre-matte/45">
+          <div className="relative rounded-2xl bg-khadi/96 px-6 py-9 sm:px-11 sm:py-11 border border-ochre/50">
+            <FolkLotusRosette className="hidden sm:block absolute top-4 left-4 w-7 h-7" />
+            <FolkLotusRosette className="hidden sm:block absolute top-4 right-4 w-7 h-7" />
+
             {/* Chapter Selector Pills */}
             <div className="flex flex-wrap justify-center gap-2.5 mb-8">
               {ART_PLATES.map((p, idx) => (
@@ -296,16 +312,23 @@ export default function ContemporaryArtInvite({
               ))}
             </div>
 
-            {/* Folk Dhol Player & Dancer Flanking Current Event Details */}
-            <div className="grid items-center gap-6 md:grid-cols-12">
-              <div className="hidden md:flex md:col-span-3 justify-center">
-                <FolkDholPlayerSVG className="w-32 h-44" />
+            <div
+              key={currentPlate.plateNo}
+              className="grid items-center gap-8 lg:grid-cols-12"
+            >
+              <div className="lg:col-span-6">
+                <div className="relative aspect-[16/10] w-full overflow-hidden rounded-xl border-2 border-ochre/70 shadow-md">
+                  <Image
+                    src={currentPlate.image}
+                    alt={currentPlate.title}
+                    fill
+                    sizes="(max-width: 1024px) 100vw, 48vw"
+                    className="object-cover"
+                  />
+                </div>
               </div>
 
-              <div
-                key={currentPlate.plateNo}
-                className="md:col-span-6 text-center space-y-4"
-              >
+              <div className="lg:col-span-6 space-y-4 text-center lg:text-left">
                 <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-cobalt">
                   {currentPlate.plateNo} · {currentPlate.courtyard}
                 </p>
@@ -337,49 +360,45 @@ export default function ContemporaryArtInvite({
                   </button>
                 </div>
               </div>
-
-              <div className="hidden md:flex md:col-span-3 justify-center">
-                <FolkDancerBrideSVG className="w-32 h-44" />
-              </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Section 3: Contemporary Folk Artwork Pair & Interactive Mandala */}
+      {/* Section 3: Interactive Kalamkari Mandala + Couple Golden-Hour Photo */}
       <section id="bindu" className="px-4 sm:px-8 py-14">
         <div className="mx-auto max-w-6xl space-y-16">
           <BinduBlessingStudio />
 
-          {/* Clean Folk Painting Exhibition Pair */}
+          {/* Couple Photograph & Mandap Framed cleanly with Kalamkari Indigo & Crimson Mat */}
           <div className="grid gap-8 md:grid-cols-2 border-t border-ink/15 pt-12">
             <div>
-              <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl border-2 border-ochre/65 shadow-md">
+              <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl border-2 border-ochre/75 shadow-md">
                 <Image
-                  src="/images/gond-couple-art.jpg"
-                  alt="Contemporary Indian folk painting of Tara and Raghav inside an ochre sun halo"
+                  src="/images/couple-courtyard.jpg"
+                  alt="Tara and Raghav walking together in warm golden sunlight"
                   fill
                   sizes="(max-width: 768px) 100vw, 48vw"
                   className="object-cover"
                 />
               </div>
-              <p className="mt-3 text-center font-gallery text-xl italic text-vermilion">
-                Tara &amp; Raghav — Folk Portrait in Crimson &amp; Ochre
+              <p className="mt-3 text-center font-gallery text-2xl italic text-vermilion">
+                Tara &amp; Raghav — Golden Hour in the Courtyard
               </p>
             </div>
 
             <div>
-              <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl border-2 border-ochre/65 shadow-md">
+              <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl border-2 border-ochre/75 shadow-md">
                 <Image
-                  src="/images/mandap-bindu-art.jpg"
-                  alt="Contemporary Indian wedding mandap painting in lapis cobalt and vermilion"
+                  src="/images/ceremony-mandap.jpg"
+                  alt="Sunset Rajasthani wedding mandap decorated with marigolds and brass lamps"
                   fill
                   sizes="(max-width: 768px) 100vw, 48vw"
                   className="object-cover"
                 />
               </div>
-              <p className="mt-3 text-center font-gallery text-xl italic text-cobalt">
-                The Kalamkari Mandap — Jaipur Venue Study
+              <p className="mt-3 text-center font-gallery text-2xl italic text-cobalt">
+                The Kalamkari Mandap — Jaipur Venue
               </p>
             </div>
           </div>
@@ -575,8 +594,8 @@ export default function ContemporaryArtInvite({
         </div>
       </section>
 
-      {/* Indigo & Gold Footer */}
-      <footer className="bg-cobalt py-12 px-4 text-center text-khadi border-t-4 border-ochre">
+      {/* Indigo & Kalamkari Patterned Footer */}
+      <footer className="bg-kalamkari-indigo py-12 px-4 text-center text-khadi border-t-4 border-ochre">
         <p className="font-gallery text-3xl italic text-ochre">
           With warm regards from both families,
         </p>

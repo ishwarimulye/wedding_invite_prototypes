@@ -40,22 +40,32 @@ body {
   overflow-x: hidden;
 }
 
+/* Seamless Hand-Block Printed Kalamkari Motif Backdrop */
 .bg-khadi-continuous {
   background-color: #f7eedb;
   background-image:
+    url("data:image/svg+xml,%3Csvg width='120' height='120' viewBox='0 0 120 120' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg stroke='%2396722b' stroke-width='0.9' stroke-opacity='0.14'%3E%3Ccircle cx='60' cy='60' r='22'/%3E%3Cpath d='M60 22C66 36 66 44 60 52C54 44 54 36 60 22Z' fill='%23b8252a' fill-opacity='0.06'/%3E%3Cpath d='M60 98C66 84 66 76 60 68C54 76 54 84 60 98Z' fill='%23b8252a' fill-opacity='0.06'/%3E%3Cpath d='M22 60C36 66 44 66 52 60C44 54 36 54 22 60Z' fill='%23222266' fill-opacity='0.06'/%3E%3Cpath d='M98 60C84 66 76 66 68 60C76 54 84 54 98 60Z' fill='%23222266' fill-opacity='0.06'/%3E%3Ccircle cx='0' cy='0' r='12'/%3E%3Ccircle cx='120' cy='0' r='12'/%3E%3Ccircle cx='0' cy='120' r='12'/%3E%3Ccircle cx='120' cy='120' r='12'/%3E%3Ccircle cx='60' cy='60' r='4' fill='%23dda027' fill-opacity='0.15'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E"),
     radial-gradient(ellipse 75% 32% at 50% 0%, rgba(221, 160, 39, 0.14) 0%, transparent 70%),
-    radial-gradient(ellipse 60% 42% at 10% 34%, rgba(34, 34, 102, 0.06) 0%, transparent 72%),
-    radial-gradient(ellipse 65% 42% at 90% 62%, rgba(184, 37, 42, 0.07) 0%, transparent 72%);
+    radial-gradient(ellipse 65% 42% at 88% 65%, rgba(184, 37, 42, 0.06) 0%, transparent 72%);
+  background-size: 120px 120px, 100% 100%, 100% 100%;
 }
 
-/* Herringbone / Chevron Matte Border inspired by Contemporary Folk Invites */
+/* Crisp Indigo & Crimson Kalamkari Tapestry Pattern for Section Accents */
+.bg-kalamkari-indigo {
+  background-color: #222266;
+  background-image:
+    url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23dda027' stroke-width='0.8' stroke-opacity='0.15'%3E%3Ccircle cx='50' cy='50' r='18'/%3E%3Cpath d='M50 18C55 30 55 38 50 44C45 38 45 30 50 18Z' fill='%23b8252a' fill-opacity='0.14'/%3E%3Cpath d='M50 82C55 70 55 62 50 56C45 62 45 70 50 82Z' fill='%23b8252a' fill-opacity='0.14'/%3E%3Cpath d='M18 50C30 55 38 55 44 50C38 45 30 45 18 50Z'/%3E%3Cpath d='M82 50C70 55 62 55 56 50C62 45 70 45 82 50Z'/%3E%3Ccircle cx='50' cy='50' r='3' fill='%23dda027' fill-opacity='0.25'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 100px 100px;
+}
+
+/* Herringbone / Chevron Matte Border inspired by Contemporary Indian Invites */
 .chevron-ochre-mat {
   background-color: #f7eedb;
   background-image:
-    linear-gradient(135deg, rgba(150, 114, 43, 0.22) 25%, transparent 25%),
-    linear-gradient(225deg, rgba(150, 114, 43, 0.22) 25%, transparent 25%),
-    linear-gradient(45deg, rgba(150, 114, 43, 0.22) 25%, transparent 25%),
-    linear-gradient(315deg, rgba(150, 114, 43, 0.22) 25%, #f7eedb 25%);
+    linear-gradient(135deg, rgba(150, 114, 43, 0.24) 25%, transparent 25%),
+    linear-gradient(225deg, rgba(150, 114, 43, 0.24) 25%, transparent 25%),
+    linear-gradient(45deg, rgba(150, 114, 43, 0.24) 25%, transparent 25%),
+    linear-gradient(315deg, rgba(150, 114, 43, 0.24) 25%, #f7eedb 25%);
   background-position: 14px 0, 14px 0, 0 0, 0 0;
   background-size: 28px 28px;
 }
