@@ -1,0 +1,116 @@
+@import "tailwindcss";
+
+:root {
+  --cinema-cream: #f5efe2;
+  --ticket-buff: #efe3cb;
+  --midnight-reel: #141824;
+  --midnight-soft: #1f2638;
+  --marquee-gold: #f2b705;
+  --poster-red: #d63230;
+  --poster-red-deep: #a51d1b;
+  --rail-mint: #1f6e6c;
+  --reel-ink: #1b1714;
+  --reel-muted: #5c5146;
+}
+
+@theme inline {
+  --color-cinema-cream: var(--cinema-cream);
+  --color-ticket-buff: var(--ticket-buff);
+  --color-midnight-reel: var(--midnight-reel);
+  --color-midnight-soft: var(--midnight-soft);
+  --color-marquee-gold: var(--marquee-gold);
+  --color-poster-red: var(--poster-red);
+  --color-poster-red-deep: var(--poster-red-deep);
+  --color-rail-mint: var(--rail-mint);
+  --color-reel-ink: var(--reel-ink);
+  --color-reel-muted: var(--reel-muted);
+  --font-poster: var(--font-abril);
+  --font-display: var(--font-syne);
+  --font-ticket: var(--font-space-mono);
+  --font-sans: var(--font-jakarta);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #f5efe2;
+  color: var(--reel-ink);
+  font-family: var(--font-jakarta), sans-serif;
+  overflow-x: hidden;
+}
+
+/* 35mm Cinema Film Perforation Strip */
+.film-sprockets {
+  background-color: #141824;
+  background-image: radial-gradient(circle, #f5efe2 42%, transparent 45%);
+  background-size: 26px 18px;
+  background-repeat: repeat-x;
+  background-position: center;
+}
+
+/* Vintage Ticket Paper Micro-Grain */
+.bg-ticket-paper {
+  background-color: #f5efe2;
+  background-image:
+    radial-gradient(circle at 15% 15%, rgba(242, 183, 5, 0.14) 0%, transparent 45%),
+    radial-gradient(circle at 85% 80%, rgba(31, 110, 108, 0.1) 0%, transparent 50%),
+    linear-gradient(to right, rgba(20, 24, 36, 0.03) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 36px 36px;
+}
+
+/* Marquee Dotted Bulb Border */
+.marquee-lights {
+  background-image: radial-gradient(circle, #f2b705 38%, transparent 44%);
+  background-size: 20px 20px;
+}
+
+/* Soft Vintage Stationery Depth */
+.poster-card-shadow {
+  box-shadow: 0 22px 58px rgba(20, 24, 36, 0.12), 0 4px 14px rgba(199, 139, 30, 0.14);
+}
+
+.poster-card-shadow-gold {
+  box-shadow: 0 24px 64px rgba(10, 14, 24, 0.36);
+}
+
+@keyframes vinylSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-vinyl-slow {
+  animation: vinylSpin 14s linear infinite;
+}
+
+@keyframes chugTrack {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-2px);
+  }
+}
+
+.animate-chug {
+  animation: chugTrack 0.7s ease-in-out infinite;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #141824;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #f2b705;
+  border-radius: 999px;
+}
