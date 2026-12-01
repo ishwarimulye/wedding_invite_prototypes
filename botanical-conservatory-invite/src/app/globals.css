@@ -1,0 +1,60 @@
+@import "tailwindcss";
+
+:root {
+  --porcelain: #f7f8f4;
+  --sage-mist: #eaece3;
+  --cedar: #1e3a2f;
+  --cedar-deep: #132820;
+  --copper-rose: #b85c44;
+  --copper-soft: #d98d76;
+  --champagne-pewter: #b4935a;
+  --moss-ink: #1d2a24;
+  --eucalyptus: #54665c;
+}
+
+@theme inline {
+  --color-porcelain: var(--porcelain);
+  --color-sage-mist: var(--sage-mist);
+  --color-cedar: var(--cedar);
+  --color-cedar-deep: var(--cedar-deep);
+  --color-copper-rose: var(--copper-rose);
+  --color-copper-soft: var(--copper-soft);
+  --color-champagne-pewter: var(--champagne-pewter);
+  --color-moss-ink: var(--moss-ink);
+  --color-eucalyptus: var(--eucalyptus);
+  --font-serif: var(--font-fraunces);
+  --font-note: var(--font-caveat);
+  --font-sans: var(--font-manrope);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #f7f8f4;
+  color: var(--moss-ink);
+  font-family: var(--font-manrope), sans-serif;
+  overflow-x: hidden;
+}
+
+.bg-conservatory-linen {
+  background-color: #f7f8f4;
+  background-image:
+    radial-gradient(circle at 12% 10%, rgba(217, 141, 118, 0.14) 0%, transparent 45%),
+    radial-gradient(circle at 88% 22%, rgba(234, 236, 227, 0.95) 0%, transparent 48%),
+    radial-gradient(circle at 50% 88%, rgba(180, 147, 90, 0.1) 0%, transparent 55%);
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f7f8f4;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #b85c44, #1e3a2f);
+  border-radius: 999px;
+}
