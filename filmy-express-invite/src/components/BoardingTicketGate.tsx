@@ -25,7 +25,7 @@ export default function BoardingTicketGate({
 
   return (
     <div
-      className={`fixed inset-0 z-50 flex items-center justify-center bg-velvet-plum px-4 py-6 transition-all duration-700 ${
+      className={`fixed inset-0 z-50 flex items-center justify-center bg-midnight-reel px-4 py-6 transition-all duration-700 ${
         stamped ? "pointer-events-none opacity-0 scale-105" : "opacity-100"
       }`}
       role="dialog"
@@ -34,7 +34,7 @@ export default function BoardingTicketGate({
     >
       <div className="relative w-full max-w-4xl">
         {/* Collectible Vintage Perforated Wedding Ticket */}
-        <div className="relative grid overflow-hidden rounded-[28px] border-2 border-marquee-gold/85 bg-ticket-paper text-reel-ink poster-card-shadow-gold lg:grid-cols-12">
+        <div className="relative grid overflow-hidden rounded-[28px] border-2 border-marquee-gold/85 bg-cinema-cream text-reel-ink shadow-[0_28px_80px_rgba(18,4,10,0.6)] lg:grid-cols-12">
           {/* Left Main Ticket */}
           <div className="lg:col-span-8 p-6 sm:p-10 relative">
             <div className="flex flex-wrap items-center justify-between gap-2 border-b border-marquee-gold/40 pb-3">

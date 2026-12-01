@@ -15,7 +15,7 @@ const syne = Syne({
 const cormorant = Cormorant_Garamond({
   variable: "--font-cormorant",
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+  weight: ["500", "600", "700"],
   style: ["normal", "italic"],
 });
 
@@ -26,9 +26,9 @@ const jakarta = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "Tara & Neel • Exhibition No. 01 • Jaipur",
+  title: "Tara & Raghav • Kalamkari Folk Wedding • Jaipur",
   description:
-    "Contemporary Indian Art Wedding Invitation — Tara Sengupta & Neel Malhotra welcome you to Jaipur (22–23 January 2028).",
+    "Contemporary Indian Kalamkari & Folk Art Wedding Invitation — Tara Sengupta & Raghav Sharma invite you to Jaipur (22–23 January 2028).",
 };
 
 export default function RootLayout({

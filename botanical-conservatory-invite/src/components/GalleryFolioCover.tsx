@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import { ART_WEDDING_INFO } from "@/data/indianArtWeddingData";
+import { KalamkariPanel } from "./KalamkariMotifs";
 
 export default function GalleryFolioCover({
   guestName,
@@ -31,82 +32,57 @@ export default function GalleryFolioCover({
       }`}
       role="dialog"
       aria-modal="true"
-      aria-label="Contemporary Indian Art Wedding Monograph"
+      aria-label="Kalamkari Royal Indigo Wedding Invitation"
     >
-      <div className="w-full max-w-2xl border-y-2 border-ink py-10 sm:py-14 px-4 sm:px-8 text-center">
-        {/* Geometric Bindu & Triangle Concentric Motif */}
-        <svg
-          width="64"
-          height="64"
-          viewBox="0 0 64 64"
-          fill="none"
-          className="mx-auto"
-          aria-hidden="true"
-        >
-          <circle cx="32" cy="32" r="29" stroke="#1C1917" strokeWidth="1.2" />
-          <polygon
-            points="32,8 53,46 11,46"
-            stroke="#1E3F91"
-            strokeWidth="1.4"
-            fill="none"
-          />
-          <circle cx="32" cy="33" r="10" fill="#C93A2B" />
-          <circle cx="32" cy="33" r="4" fill="#DDA027" />
-        </svg>
-
-        <p className="mt-4 text-[11px] font-bold uppercase tracking-[0.28em] text-cobalt">
-          {ART_WEDDING_INFO.invocation}
-        </p>
-
-        <p className="mt-2 font-editorial text-2xl sm:text-3xl italic text-vermilion">
-          Inviting {guestName} to the Union of
-        </p>
-
-        <h1 className="mt-2 font-gallery text-5xl sm:text-7xl font-extrabold tracking-tight text-ink leading-none">
-          {ART_WEDDING_INFO.brideFirst}{" "}
-          <span className="font-editorial italic font-normal text-vermilion">
-            &amp;
-          </span>{" "}
-          {ART_WEDDING_INFO.groomFirst}
-        </h1>
-
-        <div className="mt-6 grid gap-4 sm:grid-cols-2 border-y border-ink/20 py-4 text-center">
-          <div>
-            <p className="font-gallery text-sm font-bold text-vermilion">
-              {ART_WEDDING_INFO.brideFull}
+      <div className="w-full max-w-xl">
+        <KalamkariPanel darkIndigo>
+          <div className="text-center space-y-4 py-2">
+            <p className="text-[11px] font-bold uppercase tracking-[0.28em] text-ochre">
+              {ART_WEDDING_INFO.invocation}
             </p>
-            <p className="mt-0.5 text-xs text-ink">
-              {ART_WEDDING_INFO.brideParents}
+
+            <p className="font-gallery text-2xl italic text-khadi/90">
+              Dear {guestName}, you are invited to the wedding of
             </p>
-            <p className="text-[11px] italic text-ash">
-              {ART_WEDDING_INFO.brideCity}
+
+            <div className="border-y border-ochre/40 py-5 space-y-3">
+              <div>
+                <h1 className="font-display text-4xl sm:text-5xl font-bold tracking-wider text-ochre uppercase">
+                  {ART_WEDDING_INFO.brideFirst}
+                </h1>
+                <p className="mt-1 text-xs text-khadi/85">
+                  {ART_WEDDING_INFO.brideParents} ·{" "}
+                  <span className="italic">{ART_WEDDING_INFO.brideCity}</span>
+                </p>
+              </div>
+
+              <p className="font-gallery text-3xl italic text-ochre">with</p>
+
+              <div>
+                <p className="font-display text-4xl sm:text-5xl font-bold tracking-wider text-ochre uppercase">
+                  {ART_WEDDING_INFO.groomFirst}
+                </p>
+                <p className="mt-1 text-xs text-khadi/85">
+                  {ART_WEDDING_INFO.groomParents} ·{" "}
+                  <span className="italic">{ART_WEDDING_INFO.groomCity}</span>
+                </p>
+              </div>
+            </div>
+
+            <p className="font-gallery text-lg italic text-ochre">
+              {ART_WEDDING_INFO.dates} · {ART_WEDDING_INFO.venue},{" "}
+              {ART_WEDDING_INFO.city}
             </p>
+
+            <button
+              type="button"
+              onClick={handleOpen}
+              className="mt-2 inline-flex items-center gap-3 rounded-full border border-ochre bg-vermilion px-9 py-3.5 text-xs font-bold uppercase tracking-[0.22em] text-khadi shadow-md transition hover:bg-ochre hover:text-cobalt"
+            >
+              Open Kalamkari Invitation
+            </button>
           </div>
-          <div className="border-t sm:border-t-0 sm:border-l border-ink/20 pt-3 sm:pt-0 sm:pl-4">
-            <p className="font-gallery text-sm font-bold text-cobalt">
-              {ART_WEDDING_INFO.groomFull}
-            </p>
-            <p className="mt-0.5 text-xs text-ink">
-              {ART_WEDDING_INFO.groomParents}
-            </p>
-            <p className="text-[11px] italic text-ash">
-              {ART_WEDDING_INFO.groomCity}
-            </p>
-          </div>
-        </div>
-
-        <p className="mt-5 text-xs uppercase tracking-[0.24em] text-ash font-semibold">
-          {ART_WEDDING_INFO.dates} · {ART_WEDDING_INFO.city}
-        </p>
-
-        <button
-          type="button"
-          onClick={handleOpen}
-          className="mt-8 inline-flex items-center gap-3 rounded-full bg-vermilion px-9 py-3.5 text-xs font-bold uppercase tracking-[0.22em] text-khadi shadow-md transition hover:bg-cobalt"
-        >
-          <span className="h-2.5 w-2.5 rounded-full bg-ochre" />
-          Enter the Exhibition
-        </button>
+        </KalamkariPanel>
       </div>
     </div>
   );

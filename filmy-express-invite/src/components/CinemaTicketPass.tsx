@@ -104,7 +104,7 @@ export default function CinemaTicketPass({
   return (
     <div className="mx-auto mt-6 max-w-xl overflow-hidden rounded-3xl border border-marquee-gold/65 bg-cinema-cream text-left shadow-md">
       <div className="grid sm:grid-cols-12">
-        <div className="sm:col-span-4 bg-velvet-plum p-6 text-cinema-cream flex flex-col justify-between">
+        <div className="sm:col-span-4 bg-midnight-reel p-6 text-cinema-cream flex flex-col justify-between">
           <span className="font-ticket text-[10px] font-bold uppercase tracking-widest text-marquee-gold">
             Shubh Vivah
           </span>

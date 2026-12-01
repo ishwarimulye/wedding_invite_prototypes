@@ -6,6 +6,12 @@ import { CalendarPlus, Check, MapPin, Share2 } from "lucide-react";
 import BinduBlessingStudio from "./BinduBlessingStudio";
 import GalleryPrintPass from "./GalleryPrintPass";
 import {
+  FolkDancerBrideSVG,
+  FolkDholPlayerSVG,
+  FolkVarmalaIllustration,
+  KalamkariPanel,
+} from "./KalamkariMotifs";
+import {
   ART_PLATES,
   ART_WEDDING_INFO,
   ArtExhibitionPlate,
@@ -27,12 +33,12 @@ function downloadPlateIcs(p: ArtExhibitionPlate) {
   const ics = [
     "BEGIN:VCALENDAR",
     "VERSION:2.0",
-    "PRODID:-//Tara & Neel Jaipur Wedding//EN",
+    "PRODID:-//Tara & Raghav Jaipur Wedding//EN",
     "BEGIN:VEVENT",
-    `UID:${p.plateNo}-tara-neel@jaipur`,
+    `UID:${p.plateNo}-tara-raghav@jaipur`,
     `DTSTART:${p.isoStart}`,
     `DTEND:${p.isoEnd}`,
-    `SUMMARY:${p.title} — Tara & Neel`,
+    `SUMMARY:${p.title} — Tara & Raghav`,
     `LOCATION:${p.courtyard}, ${ART_WEDDING_INFO.venue}, ${ART_WEDDING_INFO.city}`,
     `DESCRIPTION:${p.curatorialNote} Attire: ${p.attirePalette}`,
     "END:VEVENT",
@@ -43,7 +49,7 @@ function downloadPlateIcs(p: ArtExhibitionPlate) {
   const url = URL.createObjectURL(blob);
   const link = document.createElement("a");
   link.href = url;
-  link.download = `tara-neel-${p.plateNo.replace(/\s+/g, "-").toLowerCase()}.ics`;
+  link.download = `tara-raghav-${p.plateNo.replace(/\s+/g, "-").toLowerCase()}.ics`;
   link.click();
   URL.revokeObjectURL(url);
 }
@@ -143,28 +149,25 @@ export default function ContemporaryArtInvite({
 
   return (
     <div className="min-h-screen w-full bg-khadi-continuous text-ink">
-      {/* Gallery Header Directly on Continuous Khadi Surface */}
-      <header className="sticky top-0 z-30 border-b border-ink/15 bg-khadi/90 px-4 sm:px-8 py-4 backdrop-blur-md">
+      {/* Deep Indigo Top Header Bar */}
+      <header className="sticky top-0 z-30 border-b-2 border-ochre bg-cobalt px-4 sm:px-8 py-3.5 text-khadi shadow-md">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4">
-          <div className="flex items-center gap-2.5">
-            <span className="h-3 w-3 rounded-full bg-vermilion" />
-            <span className="text-[11px] font-bold uppercase tracking-[0.24em] text-ink">
-              Tara &amp; Neel · Jaipur
-            </span>
-          </div>
-          <nav className="flex flex-wrap items-center gap-5 text-[11px] font-semibold uppercase tracking-[0.2em] text-ash">
-            <a href="#plates" className="hover:text-vermilion transition">
-              Ceremonies
+          <span className="font-gallery text-lg sm:text-xl italic text-ochre">
+            Tara &amp; Raghav · Jaipur
+          </span>
+          <nav className="flex flex-wrap items-center gap-5 text-[11px] font-bold uppercase tracking-[0.2em]">
+            <a href="#plates" className="hover:text-ochre transition">
+              Mehendi &amp; Events
             </a>
-            <a href="#bindu" className="hover:text-vermilion transition">
-              Bindu Studio
+            <a href="#bindu" className="hover:text-ochre transition">
+              Mandala Studio
             </a>
-            <a href="#jaipur" className="hover:text-vermilion transition">
-              Jaipur
+            <a href="#jaipur" className="hover:text-ochre transition">
+              Venue
             </a>
             <a
               href="#rsvp"
-              className="rounded-full bg-cobalt px-4 py-1.5 text-khadi hover:bg-vermilion transition"
+              className="rounded-full bg-ochre px-4 py-1.5 text-cobalt hover:bg-vermilion hover:text-khadi transition"
             >
               RSVP
             </a>
@@ -172,240 +175,235 @@ export default function ContemporaryArtInvite({
         </div>
       </header>
 
-      {/* Section 1: Continuous Asymmetric Contemporary Art Hero */}
-      <section className="px-4 sm:px-8 pt-10 pb-16 sm:pt-14 sm:pb-20">
-        <div className="mx-auto max-w-6xl grid items-center gap-12 lg:grid-cols-12">
-          {/* Left Exhibition Typography (Borderless on Khadi Canvas) */}
-          <div className="lg:col-span-6 space-y-6 text-center lg:text-left">
-            <p className="text-[11px] font-bold uppercase tracking-[0.26em] text-cobalt">
-              {ART_WEDDING_INFO.invocation}
-            </p>
-
-            <p className="font-editorial text-2xl sm:text-3xl italic text-vermilion">
-              Cordially inviting {guestName} to the wedding of
-            </p>
-
-            <h1 className="font-gallery text-6xl sm:text-7xl lg:text-8xl font-extrabold tracking-tight text-ink leading-[0.94]">
-              {ART_WEDDING_INFO.brideFirst}{" "}
-              <span className="font-editorial italic font-normal text-vermilion">
-                &amp;
-              </span>{" "}
-              {ART_WEDDING_INFO.groomFirst}
-            </h1>
-
-            {/* Highlighted Family Attribution Without Box Clutter */}
-            <div className="grid gap-5 sm:grid-cols-2 border-y border-ink/20 py-5">
-              <div>
-                <p className="font-gallery text-sm font-bold text-vermilion">
-                  {ART_WEDDING_INFO.brideFull}
-                </p>
-                <p className="mt-1 text-xs sm:text-sm leading-snug text-ink">
-                  {ART_WEDDING_INFO.brideParents}
-                </p>
-                <p className="mt-0.5 text-xs italic text-ash">
-                  {ART_WEDDING_INFO.brideCity}
-                </p>
-              </div>
-              <div className="border-t sm:border-t-0 sm:border-l border-ink/20 pt-4 sm:pt-0 sm:pl-5">
-                <p className="font-gallery text-sm font-bold text-cobalt">
-                  {ART_WEDDING_INFO.groomFull}
-                </p>
-                <p className="mt-1 text-xs sm:text-sm leading-snug text-ink">
-                  {ART_WEDDING_INFO.groomParents}
-                </p>
-                <p className="mt-0.5 text-xs italic text-ash">
-                  {ART_WEDDING_INFO.groomCity}
-                </p>
-              </div>
-            </div>
-
-            <p className="text-sm sm:text-base leading-relaxed text-ash max-w-lg mx-auto lg:mx-0">
-              {ART_WEDDING_INFO.manifesto}
-            </p>
-
-            {/* Minimalist Pigment Dot Countdown & Pill Actions */}
-            <div className="flex flex-wrap items-center justify-center lg:justify-start gap-7 pt-1">
-              <div className="flex items-baseline gap-5">
-                {[
-                  { label: "D", value: String(countdown.days) },
-                  {
-                    label: "H",
-                    value: String(countdown.hours).padStart(2, "0"),
-                  },
-                  { label: "M", value: String(countdown.mins).padStart(2, "0") },
-                  { label: "S", value: String(countdown.secs).padStart(2, "0") },
-                ].map((item) => (
-                  <div key={item.label} className="text-center">
-                    <span className="font-gallery text-3xl font-bold text-ink tabular-nums">
-                      {item.value}
-                    </span>
-                    <span className="ml-0.5 text-xs font-bold text-vermilion">
-                      {item.label}
-                    </span>
-                  </div>
-                ))}
-              </div>
-
-              <div className="flex flex-wrap items-center gap-3">
-                <a
-                  href="#plates"
-                  className="rounded-full bg-vermilion px-6 py-3 text-xs font-bold uppercase tracking-[0.2em] text-khadi transition hover:bg-cobalt"
-                >
-                  Celebrations
-                </a>
-                <a
-                  href="#rsvp"
-                  className="rounded-full border border-ink px-6 py-3 text-xs font-bold uppercase tracking-[0.2em] text-ink transition hover:bg-ink hover:text-khadi"
-                >
-                  RSVP
-                </a>
-              </div>
-            </div>
+      {/* Section 1: Dual-Panel Kalamkari Folded Invite Hero (Inspired by Reference Art 2) */}
+      <section className="px-4 sm:px-8 py-12 sm:py-16">
+        <div className="mx-auto max-w-6xl grid gap-8 lg:grid-cols-12 items-stretch">
+          {/* Left Panel: Kalamkari Bordered Folk Varmala Illustration */}
+          <div className="lg:col-span-6 flex">
+            <KalamkariPanel darkIndigo={false} className="w-full flex flex-col justify-center">
+              <FolkVarmalaIllustration />
+            </KalamkariPanel>
           </div>
 
-          {/* Right: Jamini-Roy & Gond Modernist Couple Portrait */}
-          <div className="lg:col-span-6 flex justify-center">
-            <div className="w-full max-w-lg">
-              <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl shadow-[0_26px_65px_rgba(30,63,145,0.18)]">
-                <Image
-                  src="/images/gond-couple-art.jpg"
-                  alt="Contemporary Indian modernist folk painting of Tara and Neel in festive silk inside a sun halo"
-                  fill
-                  priority
-                  sizes="(max-width: 1024px) 100vw, 512px"
-                  className="object-cover"
-                />
+          {/* Right Panel: Royal Indigo Invitation Card with Gold Rosettes */}
+          <div className="lg:col-span-6 flex">
+            <KalamkariPanel darkIndigo className="w-full flex flex-col justify-center">
+              <div className="text-center space-y-4">
+                <p className="text-[11px] font-bold uppercase tracking-[0.26em] text-ochre">
+                  {ART_WEDDING_INFO.invocation}
+                </p>
+
+                <p className="font-gallery text-xl italic text-khadi/90">
+                  Dear {guestName}, Smt. Nandita &amp; Shri Debashis Sengupta
+                  request the pleasure of your company at the wedding of
+                </p>
+
+                <div className="py-2">
+                  <h1 className="font-display text-4xl sm:text-5xl font-bold uppercase tracking-wider text-ochre">
+                    {ART_WEDDING_INFO.brideFirst}
+                  </h1>
+                  <p className="mt-1 text-xs text-khadi/80">
+                    {ART_WEDDING_INFO.brideParents} ({ART_WEDDING_INFO.brideCity})
+                  </p>
+
+                  <p className="my-2 font-gallery text-3xl italic text-khadi">
+                    with
+                  </p>
+
+                  <p className="font-display text-4xl sm:text-5xl font-bold uppercase tracking-wider text-ochre">
+                    {ART_WEDDING_INFO.groomFirst}
+                  </p>
+                  <p className="mt-1 text-xs text-khadi/80">
+                    {ART_WEDDING_INFO.groomParents} ({ART_WEDDING_INFO.groomCity})
+                  </p>
+                </div>
+
+                <p className="font-gallery text-2xl italic text-ochre pt-2">
+                  {ART_WEDDING_INFO.dates} · Sunset Muhurat 5:15 PM
+                </p>
+
+                <p className="text-xs uppercase tracking-[0.2em] text-khadi/85">
+                  {ART_WEDDING_INFO.venue} · {ART_WEDDING_INFO.city}
+                </p>
+
+                {/* Crisp Inline Gold Countdown */}
+                <div className="pt-2 flex justify-center gap-6 border-t border-ochre/30">
+                  {[
+                    { label: "D", value: String(countdown.days) },
+                    {
+                      label: "H",
+                      value: String(countdown.hours).padStart(2, "0"),
+                    },
+                    {
+                      label: "M",
+                      value: String(countdown.mins).padStart(2, "0"),
+                    },
+                    {
+                      label: "S",
+                      value: String(countdown.secs).padStart(2, "0"),
+                    },
+                  ].map((item) => (
+                    <div key={item.label} className="pt-3 text-center">
+                      <span className="font-display text-2xl font-bold text-ochre tabular-nums">
+                        {item.value}
+                      </span>
+                      <span className="ml-0.5 text-[10px] font-bold text-khadi/80">
+                        {item.label}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+
+                <div className="pt-3 flex flex-wrap justify-center gap-3">
+                  <a
+                    href="#plates"
+                    className="rounded-full bg-ochre px-6 py-2.5 text-xs font-bold uppercase tracking-[0.18em] text-cobalt transition hover:bg-khadi"
+                  >
+                    Celebrations
+                  </a>
+                  <a
+                    href="#rsvp"
+                    className="rounded-full border border-ochre px-6 py-2.5 text-xs font-bold uppercase tracking-[0.18em] text-ochre transition hover:bg-vermilion hover:text-khadi hover:border-vermilion"
+                  >
+                    RSVP
+                  </a>
+                </div>
               </div>
-              <div className="mt-3 flex items-center justify-between text-[11px] font-semibold uppercase tracking-[0.2em] text-ash">
-                <span>Fig. 01 · Tara &amp; Neel</span>
-                <span>{ART_WEDDING_INFO.dates}</span>
-              </div>
-            </div>
+            </KalamkariPanel>
           </div>
         </div>
       </section>
 
-      <div className="mx-auto max-w-6xl px-4 sm:px-8">
-        <div className="h-[1px] bg-ink/15" />
-      </div>
-
-      {/* Section 2: Exhibition Plates (4 Wedding Ceremonies Seamlessly Presented) */}
-      <section id="plates" className="px-4 sm:px-8 py-16">
-        <div className="mx-auto max-w-6xl space-y-10">
-          <div className="flex flex-wrap items-end justify-between gap-4">
-            <div>
-              <p className="text-xs font-bold uppercase tracking-[0.24em] text-cobalt">
-                CURATORIAL PROGRAMME
-              </p>
-              <h2 className="mt-1 font-gallery text-4xl sm:text-6xl font-bold text-ink">
-                Four Celebrations in Pigment
-              </h2>
-            </div>
-
-            <div className="flex flex-wrap gap-2">
+      {/* Section 2: Herringbone Matte Celebration Showcase (Inspired directly by Reference Art 3) */}
+      <section id="plates" className="px-4 sm:px-8 py-12">
+        <div className="mx-auto max-w-5xl rounded-3xl chevron-ochre-mat p-5 sm:p-10 shadow-[0_24px_65px_rgba(34,22,20,0.12)] border border-ochre-matte/45">
+          <div className="relative rounded-2xl bg-khadi/96 px-6 py-9 sm:px-12 sm:py-11 border border-ochre/45">
+            {/* Chapter Selector Pills */}
+            <div className="flex flex-wrap justify-center gap-2.5 mb-8">
               {ART_PLATES.map((p, idx) => (
                 <button
                   key={p.plateNo}
                   type="button"
                   onClick={() => setActivePlateIdx(idx)}
-                  className={`rounded-full px-4 py-2 text-xs font-bold uppercase tracking-wider border transition ${
+                  className={`rounded-full px-4 py-1.5 text-xs font-bold uppercase tracking-wider border transition ${
                     idx === activePlateIdx
-                      ? "border-vermilion bg-vermilion text-khadi"
-                      : "border-ink/25 text-ink hover:border-ink"
+                      ? "border-vermilion bg-vermilion text-khadi shadow-sm"
+                      : "border-ink/20 text-ink hover:border-cobalt hover:text-cobalt"
                   }`}
                 >
-                  {p.plateNo}
+                  {p.title}
                 </button>
               ))}
             </div>
-          </div>
 
-          <div
-            key={currentPlate.plateNo}
-            className="grid items-center gap-10 lg:grid-cols-12"
-          >
-            <div className="lg:col-span-6">
-              <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl shadow-[0_22px_55px_rgba(28,25,23,0.16)]">
+            {/* Folk Dhol Player & Dancer Flanking Current Event Details */}
+            <div className="grid items-center gap-6 md:grid-cols-12">
+              <div className="hidden md:flex md:col-span-3 justify-center">
+                <FolkDholPlayerSVG className="w-32 h-44" />
+              </div>
+
+              <div
+                key={currentPlate.plateNo}
+                className="md:col-span-6 text-center space-y-4"
+              >
+                <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-cobalt">
+                  {currentPlate.plateNo} · {currentPlate.courtyard}
+                </p>
+
+                <h2 className="font-gallery text-4xl sm:text-5xl font-bold italic text-ochre-matte">
+                  {currentPlate.title}
+                </h2>
+
+                <p className="font-gallery text-xl font-semibold text-ink">
+                  {currentPlate.day} · {currentPlate.time}
+                </p>
+
+                <p className="text-sm leading-relaxed text-ash">
+                  {currentPlate.curatorialNote}
+                </p>
+
+                <p className="text-xs font-semibold uppercase tracking-wider text-vermilion">
+                  Palette: {currentPlate.attirePalette}
+                </p>
+
+                <div className="pt-2">
+                  <button
+                    type="button"
+                    onClick={() => downloadPlateIcs(currentPlate)}
+                    className="inline-flex items-center gap-2 rounded-full border border-cobalt/40 px-5 py-2 text-xs font-bold uppercase tracking-wider text-cobalt transition hover:bg-cobalt hover:text-khadi"
+                  >
+                    <CalendarPlus className="h-4 w-4" />
+                    Add to Calendar
+                  </button>
+                </div>
+              </div>
+
+              <div className="hidden md:flex md:col-span-3 justify-center">
+                <FolkDancerBrideSVG className="w-32 h-44" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Section 3: Contemporary Folk Artwork Pair & Interactive Mandala */}
+      <section id="bindu" className="px-4 sm:px-8 py-14">
+        <div className="mx-auto max-w-6xl space-y-16">
+          <BinduBlessingStudio />
+
+          {/* Clean Folk Painting Exhibition Pair */}
+          <div className="grid gap-8 md:grid-cols-2 border-t border-ink/15 pt-12">
+            <div>
+              <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl border-2 border-ochre/65 shadow-md">
                 <Image
-                  src={currentPlate.image}
-                  alt={currentPlate.title}
+                  src="/images/gond-couple-art.jpg"
+                  alt="Contemporary Indian folk painting of Tara and Raghav inside an ochre sun halo"
                   fill
-                  sizes="(max-width: 1024px) 100vw, 48vw"
+                  sizes="(max-width: 768px) 100vw, 48vw"
                   className="object-cover"
                 />
               </div>
+              <p className="mt-3 text-center font-gallery text-xl italic text-vermilion">
+                Tara &amp; Raghav — Folk Portrait in Crimson &amp; Ochre
+              </p>
             </div>
 
-            <div className="lg:col-span-6 space-y-4">
-              <p className="text-xs font-bold uppercase tracking-[0.22em] text-cobalt">
-                {currentPlate.plateNo} · {currentPlate.mediumTag}
+            <div>
+              <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl border-2 border-ochre/65 shadow-md">
+                <Image
+                  src="/images/mandap-bindu-art.jpg"
+                  alt="Contemporary Indian wedding mandap painting in lapis cobalt and vermilion"
+                  fill
+                  sizes="(max-width: 768px) 100vw, 48vw"
+                  className="object-cover"
+                />
+              </div>
+              <p className="mt-3 text-center font-gallery text-xl italic text-cobalt">
+                The Kalamkari Mandap — Jaipur Venue Study
               </p>
-
-              <h3 className="font-gallery text-3xl sm:text-5xl font-bold text-ink">
-                {currentPlate.title}
-              </h3>
-
-              <p className="font-editorial text-xl italic text-vermilion">
-                {currentPlate.day} · {currentPlate.time} ·{" "}
-                {currentPlate.courtyard}
-              </p>
-
-              <p className="text-sm sm:text-base leading-relaxed text-ash">
-                {currentPlate.curatorialNote}
-              </p>
-
-              <p className="border-l-2 border-ochre pl-4 text-xs sm:text-sm text-ink">
-                <strong className="uppercase tracking-wider text-forest">
-                  Palette &amp; Attire:
-                </strong>{" "}
-                {currentPlate.attirePalette}
-              </p>
-
-              <button
-                type="button"
-                onClick={() => downloadPlateIcs(currentPlate)}
-                className="inline-flex items-center gap-2 rounded-full border border-ink/35 px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-ink transition hover:bg-ink hover:text-khadi"
-              >
-                <CalendarPlus className="h-4 w-4 text-vermilion" />
-                Save Event to Calendar
-              </button>
             </div>
           </div>
         </div>
       </section>
 
-      <div className="mx-auto max-w-6xl px-4 sm:px-8">
-        <div className="h-[1px] bg-ink/15" />
-      </div>
-
-      {/* Section 3: Interactive Raza-Style Bindu Mandala Blessing Studio */}
-      <section id="bindu" className="px-4 sm:px-8 py-16">
-        <div className="mx-auto max-w-6xl">
-          <BinduBlessingStudio />
-        </div>
-      </section>
-
-      <div className="mx-auto max-w-6xl px-4 sm:px-8">
-        <div className="h-[1px] bg-ink/15" />
-      </div>
-
-      {/* Section 4: Jaipur Art Venue + Mandap Painting */}
-      <section id="jaipur" className="px-4 sm:px-8 py-16">
-        <div className="mx-auto max-w-6xl grid items-center gap-12 lg:grid-cols-12">
-          <div className="lg:col-span-6 space-y-5">
+      {/* Section 4: Jaipur Venue & Hospitality */}
+      <section id="jaipur" className="px-4 sm:px-8 pb-14">
+        <div className="mx-auto max-w-5xl border-y border-ink/20 py-10 grid gap-8 md:grid-cols-12 items-center">
+          <div className="md:col-span-7 space-y-2">
             <p className="text-xs font-bold uppercase tracking-[0.24em] text-forest">
-              THE EXHIBITION GROUNDS
+              DESTINATION &amp; HOSPITALITY
             </p>
-            <h2 className="font-gallery text-3xl sm:text-5xl font-bold text-ink">
+            <h2 className="font-display text-3xl sm:text-4xl font-bold text-ink">
               {ART_WEDDING_INFO.venue}
             </h2>
-            <p className="text-sm text-ash leading-relaxed">
-              {ART_WEDDING_INFO.address}
+            <p className="text-sm text-ash">{ART_WEDDING_INFO.address}</p>
+            <p className="text-sm text-ink pt-2">
+              {ART_WEDDING_INFO.stayWindow}
             </p>
-            <div className="space-y-2 border-l-2 border-cobalt/65 pl-4 text-sm">
-              <p>{ART_WEDDING_INFO.stayWindow}</p>
-              <p className="text-ash">{ART_WEDDING_INFO.travelNote}</p>
-            </div>
+            <p className="text-xs text-ash">{ART_WEDDING_INFO.travelNote}</p>
+          </div>
+
+          <div className="md:col-span-5 flex md:justify-end">
             <a
               href={ART_WEDDING_INFO.mapsUrl}
               target="_blank"
@@ -416,39 +414,20 @@ export default function ContemporaryArtInvite({
               Open Jaipur Directions
             </a>
           </div>
-
-          <div className="lg:col-span-6">
-            <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl shadow-[0_22px_55px_rgba(201,58,43,0.16)]">
-              <Image
-                src="/images/mandap-bindu-art.jpg"
-                alt="Contemporary Indian wedding mandap painting in cobalt, vermilion and ochre on raw khadi"
-                fill
-                sizes="(max-width: 1024px) 100vw, 48vw"
-                className="object-cover"
-              />
-            </div>
-            <p className="mt-3 text-right text-[11px] uppercase tracking-[0.2em] text-ash">
-              Fig. 02 · Nine-Square Mandap Study, Jaipur
-            </p>
-          </div>
         </div>
       </section>
 
-      <div className="mx-auto max-w-6xl px-4 sm:px-8">
-        <div className="h-[1px] bg-ink/15" />
-      </div>
-
-      {/* Section 5: Continuous Borderless Gallery RSVP + Collector's Wall */}
-      <section id="rsvp" className="px-4 sm:px-8 py-16">
-        <div className="mx-auto max-w-4xl space-y-14">
+      {/* Section 5: RSVP & Blessings */}
+      <section id="rsvp" className="px-4 sm:px-8 pb-16">
+        <div className="mx-auto max-w-4xl space-y-12">
           {saved ? (
             <div className="py-4 text-center">
-              <p className="font-editorial text-4xl sm:text-5xl italic text-vermilion">
+              <p className="font-gallery text-4xl sm:text-5xl italic text-vermilion">
                 Thank you, {name}
               </p>
               <p className="mt-2 text-sm text-ash">
-                Your attendance and note are recorded. Save your exhibition
-                wedding print pass below.
+                Your RSVP is saved. Download your Kalamkari keepsake print pass
+                below.
               </p>
 
               <GalleryPrintPass
@@ -472,8 +451,8 @@ export default function ContemporaryArtInvite({
                 <p className="text-xs font-bold uppercase tracking-[0.24em] text-cobalt">
                   KINDLY REPLY BY 10 DECEMBER 2027
                 </p>
-                <h2 className="mt-1 font-gallery text-4xl sm:text-5xl font-bold text-ink">
-                  RSVP &amp; Guest Ledger
+                <h2 className="mt-1 font-display text-4xl sm:text-5xl font-bold text-ink">
+                  RSVP &amp; Blessings
                 </h2>
               </div>
 
@@ -551,7 +530,7 @@ export default function ContemporaryArtInvite({
 
               <div>
                 <label className="block text-[11px] font-bold uppercase tracking-wider text-ash">
-                  Arrival Details or Blessing for Tara &amp; Neel
+                  Arrival Details or Blessing for Tara &amp; Raghav
                 </label>
                 <input
                   type="text"
@@ -566,7 +545,7 @@ export default function ContemporaryArtInvite({
                 <button
                   type="submit"
                   disabled={saving}
-                  className="rounded-full bg-ink px-10 py-3.5 text-xs font-bold uppercase tracking-[0.22em] text-khadi transition hover:bg-vermilion disabled:opacity-60"
+                  className="rounded-full bg-cobalt px-10 py-3.5 text-xs font-bold uppercase tracking-[0.22em] text-khadi transition hover:bg-vermilion disabled:opacity-60"
                 >
                   {saving ? "Recording..." : "Confirm & Generate Print Pass"}
                 </button>
@@ -574,12 +553,11 @@ export default function ContemporaryArtInvite({
             </form>
           )}
 
-          {/* Open Collector Wishes Notes */}
           <div className="grid gap-8 sm:grid-cols-2 border-t border-ink/15 pt-10">
             {entries.slice(0, 4).map((entry) => (
               <div key={entry.id} className="space-y-1.5">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="font-gallery text-lg font-bold text-ink">
+                  <span className="font-display text-lg font-bold text-ink">
                     {entry.name}
                   </span>
                   <span className="text-[11px] font-bold uppercase tracking-wider text-cobalt">
@@ -588,7 +566,7 @@ export default function ContemporaryArtInvite({
                       : "Sending Wishes"}
                   </span>
                 </div>
-                <p className="font-editorial text-lg italic leading-relaxed text-ash">
+                <p className="font-gallery text-lg italic leading-relaxed text-ash">
                   &ldquo;{entry.note}&rdquo;
                 </p>
               </div>
@@ -597,31 +575,31 @@ export default function ContemporaryArtInvite({
         </div>
       </section>
 
-      {/* Open Exhibition Footer */}
-      <footer className="border-t border-ink/20 py-14 px-4 text-center">
-        <p className="font-editorial text-3xl italic text-vermilion">
+      {/* Indigo & Gold Footer */}
+      <footer className="bg-cobalt py-12 px-4 text-center text-khadi border-t-4 border-ochre">
+        <p className="font-gallery text-3xl italic text-ochre">
           With warm regards from both families,
         </p>
-        <p className="mt-1 font-gallery text-3xl sm:text-4xl font-bold text-ink">
-          Sengupta &amp; Malhotra Families
+        <p className="mt-1 font-display text-3xl font-bold">
+          Sengupta &amp; Sharma Families
         </p>
 
         <div className="mt-6 flex justify-center">
           <button
             type="button"
             onClick={handleCopyInvite}
-            className="inline-flex items-center gap-2 rounded-full border border-ink/30 px-6 py-2.5 text-xs font-bold uppercase tracking-wider text-ink transition hover:bg-cobalt hover:text-khadi hover:border-cobalt"
+            className="inline-flex items-center gap-2 rounded-full border border-ochre/70 px-6 py-2.5 text-xs font-bold uppercase tracking-wider text-ochre transition hover:bg-ochre hover:text-cobalt"
           >
             {copiedShare ? (
-              <Check className="h-4 w-4 text-ochre" />
+              <Check className="h-4 w-4" />
             ) : (
-              <Share2 className="h-4 w-4 text-vermilion" />
+              <Share2 className="h-4 w-4" />
             )}
-            {copiedShare ? "Exhibition Link Copied" : "Share Invitation"}
+            {copiedShare ? "Link Copied" : "Share Invitation"}
           </button>
         </div>
 
-        <p className="mt-6 text-[11px] font-bold uppercase tracking-[0.24em] text-ash">
+        <p className="mt-6 text-[11px] font-bold uppercase tracking-[0.24em] text-khadi/75">
           {ART_WEDDING_INFO.brideFirst} &amp; {ART_WEDDING_INFO.groomFirst} ·{" "}
           {ART_WEDDING_INFO.dates} · {ART_WEDDING_INFO.city}
         </p>
