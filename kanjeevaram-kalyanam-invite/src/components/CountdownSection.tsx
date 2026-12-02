@@ -56,17 +56,6 @@ export default function CountdownSection() {
         zariColor="#FFFBEB"
       />
 
-      {/* Flowing Marquee Ribbon */}
-      <div className="bg-[#9F1239] text-[#FEF08A] py-3 border-y border-[#FDE047]/40 overflow-hidden">
-        <div className="animate-marquee text-xs sm:text-sm font-semibold uppercase tracking-[0.28em]">
-          {Array.from({ length: 6 }).map((_, idx) => (
-            <span key={idx} className="mx-6 whitespace-nowrap">
-              ✦ SUBHA MUHURTHAM · 20 FEB 2028 · 10:18 AM IST ✦ MYLAPORE, CHENNAI ✦ {COUPLE.hashtag} ✦ सप्तपदी ✦
-            </span>
-          ))}
-        </div>
-      </div>
-
       {/* Main Vibrant Haldi-Marigold Canvas (NO CARDS) */}
       <div className="surface-haldi-marigold text-[#2C100B] py-16 sm:py-24 px-5 sm:px-10 relative">
         <div className="max-w-6xl mx-auto flex items-center justify-between gap-4 sm:gap-8">
