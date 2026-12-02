@@ -1,10 +1,11 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useState } from "react";
 import Image from "next/image";
-import { Check, Heart, MapPin, Send } from "lucide-react";
+import { Check, Heart, MapPin, Send, Sparkles } from "lucide-react";
 import {
   INITIAL_STORYBOOK_BLESSINGS,
+  SAPTAPADI_VOWS,
   STORYBOOK_COUPLE,
   STORYBOOK_EVENTS,
   StorybookBlessing,
@@ -34,13 +35,14 @@ function downloadCalendarIcs(ev: StorybookEvent) {
   const ics = [
     "BEGIN:VCALENDAR",
     "VERSION:2.0",
-    "PRODID:-//AaravAndSwanandi//ShubhVivah//EN",
+    "PRODID:-//AaravAndSwanandi//ShubhMangal//EN",
     "BEGIN:VEVENT",
     `UID:${ev.id}@aaravswanandi.in`,
     "DTSTAMP:20261202T073000Z",
     `DTSTART:${ev.startIso}`,
     `DTEND:${ev.endIso}`,
     `SUMMARY:${ev.title} — ${STORYBOOK_COUPLE.groom} & ${STORYBOOK_COUPLE.bride}`,
+    `DESCRIPTION:${ev.description} Attire: ${ev.attire}`,
     `LOCATION:${ev.venueArea}, ${STORYBOOK_COUPLE.venueName}, ${STORYBOOK_COUPLE.venueCity}`,
     "END:VEVENT",
     "END:VCALENDAR",
@@ -60,7 +62,10 @@ function downloadCalendarIcs(ev: StorybookEvent) {
 export default function StorybookPage() {
   const [opened, setOpened] = useState(false);
   const [musicOn, setMusicOn] = useState(false);
-  const [countdown, setCountdown] = useState<ReturnType<typeof getCountdown> | null>(null);
+  const [activeVow, setActiveVow] = useState(0);
+  const [countdown, setCountdown] = useState<ReturnType<typeof getCountdown> | null>(
+    null
+  );
 
   const [blessings, setBlessings] = useState<StorybookBlessing[]>(
     INITIAL_STORYBOOK_BLESSINGS
@@ -74,10 +79,6 @@ export default function StorybookPage() {
   const [submittedName, setSubmittedName] = useState("");
   const [errorMsg, setErrorMsg] = useState("");
 
-  const kolamBandRef = useRef<HTMLDivElement | null>(null);
-  const mandapBandRef = useRef<HTMLDivElement | null>(null);
-
-  // Lock body scroll while sealed envelope is closed
   useEffect(() => {
     if (!opened) {
       document.body.classList.add("locked");
@@ -87,7 +88,6 @@ export default function StorybookPage() {
     return () => document.body.classList.remove("locked");
   }, [opened]);
 
-  // Countdown tick
   useEffect(() => {
     const startTimer = setTimeout(() => {
       setCountdown(getCountdown(STORYBOOK_COUPLE.muhurthamIso));
@@ -101,7 +101,6 @@ export default function StorybookPage() {
     };
   }, []);
 
-  // Scroll Reveal Observer & Smooth Parallax on Illustrated Bands
   useEffect(() => {
     const els = Array.from(document.querySelectorAll(".reveal-up"));
     const io = new IntersectionObserver(
@@ -112,35 +111,12 @@ export default function StorybookPage() {
           }
         });
       },
-      { threshold: 0.12 }
+      { threshold: 0.1 }
     );
     els.forEach((el) => io.observe(el));
-
-    const onScroll = () => {
-      [
-        { el: kolamBandRef.current, speed: 0.16 },
-        { el: mandapBandRef.current, speed: 0.16 },
-      ].forEach(({ el, speed }) => {
-        if (!el) return;
-        const rect = el.getBoundingClientRect();
-        const offset = (window.innerHeight / 2 - (rect.top + rect.height / 2)) * speed;
-        const img = el.querySelector<HTMLElement>("[data-parallax]");
-        if (img) {
-          img.style.transform = `translate3d(0, ${offset.toFixed(1)}px, 0) scale(1.12)`;
-        }
-      });
-    };
-
-    window.addEventListener("scroll", onScroll, { passive: true });
-    onScroll();
-
-    return () => {
-      io.disconnect();
-      window.removeEventListener("scroll", onScroll);
-    };
+    return () => io.disconnect();
   }, [opened]);
 
-  // Fetch initial blessings
   useEffect(() => {
     let active = true;
     fetch("/api/rsvp")
@@ -195,6 +171,8 @@ export default function StorybookPage() {
     }
   }
 
+  const currentVow = SAPTAPADI_VOWS[activeVow];
+
   return (
     <>
       <EnvelopeOpener
@@ -212,487 +190,569 @@ export default function StorybookPage() {
         onToggle={() => setMusicOn((v) => !v)}
       />
 
-      <main className="storybook-page" id="top">
-        {/* ================= 1. TOGETHER HERO ================= */}
-        <section id="hero" className="relative paper-grain pb-10">
-          {/* Top-anchored Storybook Couple Arch Illustration */}
-          <div className="relative w-full aspect-[3/4]">
+      {/* Top Floating Minimal Anchor Links */}
+      <header className="sticky top-0 z-40 bg-[#FFF5E3]/85 backdrop-blur-md border-b border-[#C49238]/25">
+        <div className="max-w-6xl mx-auto px-5 sm:px-8 h-14 sm:h-16 flex items-center justify-between">
+          <a
+            href="#top"
+            className="font-display font-bold text-base sm:text-lg text-[#881337] tracking-wide"
+          >
+            Aarav <span className="font-editorial italic text-[#EA580C]">&amp;</span> Swanandi
+          </a>
+          <nav className="hidden sm:flex items-center gap-7 text-xs uppercase tracking-[0.22em] font-semibold text-[#6E4131]">
+            <a href="#blessings" className="hover:text-[#9F1239] transition-colors">
+              Families
+            </a>
+            <a href="#wedding" className="hover:text-[#9F1239] transition-colors">
+              Saptapadi
+            </a>
+            <a href="#celebrations" className="hover:text-[#9F1239] transition-colors">
+              Celebrations
+            </a>
+            <a href="#venue" className="hover:text-[#9F1239] transition-colors">
+              Venue
+            </a>
+            <a
+              href="#rsvp"
+              className="rounded-full bg-[#9F1239] text-[#FFF9EE] px-4 py-1.5 hover:bg-[#EA580C] transition-colors"
+            >
+              Ashirwad
+            </a>
+          </nav>
+        </div>
+      </header>
+
+      <main className="w-full overflow-x-hidden" id="top">
+        {/* ================= 1. HERO STORYBOOK SPLIT SPREAD ================= */}
+        <section className="surface-sunlit-parchment paper-grain relative py-12 sm:py-20 px-5 sm:px-10">
+          <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center relative z-[3]">
+            {/* Left: Seamless Illustrated Couple Arch */}
+            <div className="lg:col-span-6 flex justify-center">
+              <div className="relative w-full max-w-[460px] aspect-[3/4]">
+                <Image
+                  src="/images/02-hero-couple-arch.jpg"
+                  alt="Illustrated Marathi bride and groom beneath marigold toran arch"
+                  fill
+                  priority
+                  sizes="(max-width: 1024px) 100vw, 460px"
+                  className="object-cover object-top arch-illus-frame"
+                />
+                <div
+                  className="absolute inset-0 pointer-events-none arch-illus-frame"
+                  style={{
+                    background:
+                      "linear-gradient(180deg, rgba(255,245,227,0) 64%, #F8E8CC 98%)",
+                  }}
+                />
+              </div>
+            </div>
+
+            {/* Right: Bold Display Typography & Inline Countdown (Zero Cards) */}
+            <div className="lg:col-span-6 text-center lg:text-left">
+              <p className="font-devanagari text-lg sm:text-xl text-[#EA580C] font-bold">
+                ॥ श्री गणेशाय नमः ॥ &nbsp;·&nbsp; शुभ मंगल
+              </p>
+
+              <p className="mt-3 text-xs uppercase tracking-[0.34em] font-bold text-[#6E4131]">
+                Together with their families
+              </p>
+
+              <h1 className="mt-4 font-display font-black tracking-tight leading-[0.94] text-[#3E190E] text-[3.5rem] sm:text-[5.25rem] xl:text-[6.25rem]">
+                {STORYBOOK_COUPLE.groom}
+                <span className="block font-editorial italic font-semibold text-[#EA580C] text-[2.4rem] sm:text-[3.5rem] -my-1 sm:-my-2">
+                  &amp;
+                </span>
+                <span className="text-[#881337]">{STORYBOOK_COUPLE.bride}</span>
+              </h1>
+
+              <p className="mt-6 font-editorial italic text-2xl sm:text-3xl text-[#6E4131] leading-snug">
+                {STORYBOOK_COUPLE.dateLong} · {STORYBOOK_COUPLE.city}
+              </p>
+
+              {/* Open Typographic Countdown — No Cards */}
+              <div className="mt-8 pt-6 border-t border-[#C49238]/40 flex flex-wrap justify-center lg:justify-start gap-7 sm:gap-10">
+                {[
+                  { k: "Days", v: countdown ? String(countdown.days).padStart(2, "0") : "--" },
+                  { k: "Hours", v: countdown ? String(countdown.hours).padStart(2, "0") : "--" },
+                  { k: "Minutes", v: countdown ? String(countdown.minutes).padStart(2, "0") : "--" },
+                  { k: "Seconds", v: countdown ? String(countdown.seconds).padStart(2, "0") : "--" },
+                ].map((u) => (
+                  <div key={u.k}>
+                    <span className="font-display font-black text-4xl sm:text-5xl text-[#9F1239] tabular-nums block leading-none">
+                      {u.v}
+                    </span>
+                    <span className="text-[11px] uppercase tracking-[0.25em] font-bold text-[#6E4131] mt-1.5 block">
+                      {u.k}
+                    </span>
+                  </div>
+                ))}
+              </div>
+
+              <div className="mt-9 flex flex-wrap justify-center lg:justify-start gap-4">
+                <a
+                  href="#rsvp"
+                  className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#F59E0B] via-[#EA580C] to-[#9F1239] px-8 py-4 text-xs sm:text-sm font-bold uppercase tracking-[0.2em] text-[#FFF9EE] shadow-lg hover:scale-[1.03] transition-transform"
+                >
+                  <Sparkles className="w-4 h-4" />
+                  Send Your Ashirwad
+                </a>
+                <a
+                  href="#celebrations"
+                  className="inline-flex items-center rounded-full border-2 border-[#9F1239]/55 px-7 py-3.5 text-xs sm:text-sm font-bold uppercase tracking-[0.2em] text-[#881337] hover:bg-[#9F1239]/10 transition-colors"
+                >
+                  View Celebrations
+                </a>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* ================= 2. HALDI GLOW BLESSINGS & FAMILIES ================= */}
+        <section
+          id="blessings"
+          className="surface-haldi-glow paper-grain relative py-20 sm:py-28 px-5 sm:px-10 overflow-hidden"
+        >
+          {/* Floating Botanical Illustration along Right Margin */}
+          <div className="hidden md:block absolute right-0 top-0 bottom-0 w-[38%] max-w-[440px] pointer-events-none opacity-90">
             <Image
-              src="/images/02-hero-couple-arch.jpg"
-              alt="Illustrated Marathi bride and groom beneath marigold toran arch"
+              src="/images/03-blessings-border.jpg"
+              alt="Marigold, mango leaf and diya floral border"
               fill
-              priority
-              sizes="500px"
-              className="object-cover object-top"
+              sizes="440px"
+              className="object-cover object-bottom mix-blend-multiply scale-[1.08]"
+            />
+          </div>
+
+          <div className="max-w-5xl mx-auto relative z-[3] md:pr-[24%]">
+            <div className="reveal-up">
+              <LotusEmblem className="w-8 h-6 text-[#9F1239]" />
+              <p className="font-devanagari text-xl sm:text-2xl text-[#9F1239] font-bold mt-3">
+                ॥ श्री गणेशाय नमः ॥
+              </p>
+              <h2 className="mt-2 font-display font-black text-4xl sm:text-6xl text-[#3E190E] leading-tight">
+                With the Blessings of{" "}
+                <span className="font-editorial italic font-semibold text-[#9F1239]">
+                  {STORYBOOK_COUPLE.families}
+                </span>
+              </h2>
+            </div>
+
+            <div className="mt-12 grid grid-cols-1 sm:grid-cols-2 gap-10 pt-8 border-t border-[#9F1239]/25 reveal-up">
+              <div>
+                <p className="text-xs uppercase tracking-[0.28em] font-bold text-[#EA580C]">
+                  The Groom
+                </p>
+                <p className="mt-2 font-display font-black text-4xl sm:text-5xl text-[#3E190E]">
+                  {STORYBOOK_COUPLE.groom}
+                </p>
+                <p className="mt-2 font-editorial italic text-xl text-[#6E4131]">
+                  Son of {STORYBOOK_COUPLE.groomParents}
+                </p>
+              </div>
+
+              <div>
+                <p className="text-xs uppercase tracking-[0.28em] font-bold text-[#15803D]">
+                  The Bride
+                </p>
+                <p className="mt-2 font-display font-black text-4xl sm:text-5xl text-[#3E190E]">
+                  {STORYBOOK_COUPLE.bride}
+                </p>
+                <p className="mt-2 font-editorial italic text-xl text-[#6E4131]">
+                  Daughter of {STORYBOOK_COUPLE.brideParents}
+                </p>
+              </div>
+            </div>
+
+            <p className="mt-10 font-editorial italic text-2xl sm:text-3xl text-[#3E190E]/90 max-w-2xl leading-relaxed reveal-up">
+              {STORYBOOK_COUPLE.quote}
+            </p>
+          </div>
+        </section>
+
+        {/* ================= 3. KUMKUM CRIMSON MUHURTHAM & SAPTAPADI ================= */}
+        <section
+          id="wedding"
+          className="surface-kumkum-crimson text-[#FFF9EE] py-20 sm:py-28 px-5 sm:px-10 relative overflow-hidden"
+        >
+          <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+            {/* Left: Circular Kolam & Diya Ritual Illustration */}
+            <div className="lg:col-span-5 flex justify-center reveal-up">
+              <div className="relative w-72 h-72 sm:w-96 sm:h-96 rounded-full p-2.5 ring-2 ring-[#FACC15]/60 shadow-[0_24px_70px_rgba(0,0,0,0.45)]">
+                <div className="relative w-full h-full rounded-full overflow-hidden">
+                  <Image
+                    src="/images/04-kolam-ritual.jpg"
+                    alt="Vibrant rangoli kolam and brass diyas wedding ritual illustration"
+                    fill
+                    sizes="384px"
+                    className="object-cover scale-[1.09]"
+                  />
+                </div>
+              </div>
+            </div>
+
+            {/* Right: Bold Muhurtham + Interactive 7 Saptapadi Steps (Zero Cards) */}
+            <div className="lg:col-span-7 text-center lg:text-left reveal-up">
+              <p className="text-xs uppercase tracking-[0.32em] font-bold text-[#FDE047]">
+                Subha Muhurtham &amp; Saptapadi
+              </p>
+              <h2 className="mt-2 font-display font-black text-4xl sm:text-6xl text-[#FFF9EE] leading-none">
+                Seven Sacred Steps
+              </h2>
+              <p className="mt-3 font-editorial italic text-xl sm:text-2xl text-[#FEF08A]">
+                {STORYBOOK_COUPLE.dateLong} · {STORYBOOK_COUPLE.timeLong}
+              </p>
+
+              {/* Interactive Saptapadi Step Selector */}
+              <div className="mt-9">
+                <p className="text-xs uppercase tracking-[0.24em] text-[#FEF3C7]/80 mb-3">
+                  Tap each sacred step around Agni:
+                </p>
+                <div className="flex flex-wrap justify-center lg:justify-start gap-3">
+                  {SAPTAPADI_VOWS.map((vow, idx) => {
+                    const selected = activeVow === idx;
+                    return (
+                      <button
+                        key={vow.step}
+                        type="button"
+                        onClick={() => setActiveVow(idx)}
+                        className={`w-11 h-11 rounded-full font-display font-bold text-sm transition-all cursor-pointer ${
+                          selected
+                            ? "bg-[#FACC15] text-[#2C100B] scale-110 shadow-[0_0_24px_rgba(250,204,21,0.65)]"
+                            : "border border-[#FDE047]/45 text-[#FFF9EE] hover:bg-[#FFF9EE]/12"
+                        }`}
+                      >
+                        0{vow.step}
+                      </button>
+                    );
+                  })}
+                </div>
+
+                {/* Open Editorial Vow Display */}
+                <div className="mt-7 pt-6 border-t border-[#FDE047]/30">
+                  <p className="font-devanagari text-lg sm:text-xl text-[#FDE047]">
+                    {currentVow.sanskrit}
+                  </p>
+                  <h3 className="mt-1 font-display font-bold text-2xl sm:text-3xl text-[#FFF9EE]">
+                    Step {currentVow.step}: {currentVow.title}
+                  </h3>
+                  <p className="mt-2 font-editorial italic text-xl sm:text-2xl text-[#FEF3C7]/90 leading-relaxed max-w-2xl">
+                    {currentVow.meaning}
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* ================= 4. SUNSET PHERAS MANDAP SPREAD ================= */}
+        <section className="surface-sunlit-parchment paper-grain py-20 sm:py-24 px-5 sm:px-10 relative">
+          <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center relative z-[3]">
+            <div className="lg:col-span-6 lg:order-2 flex justify-center reveal-up">
+              <div className="relative w-full max-w-[460px] aspect-[3/4] arch-illus-frame overflow-hidden shadow-[0_24px_65px_rgba(127,29,29,0.22)]">
+                <Image
+                  src="/images/05-mandap-sunset.jpg"
+                  alt="Bride and groom taking Saptapadi pheras beneath sunset marigold mandapam"
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 460px"
+                  className="object-cover scale-[1.07]"
+                />
+              </div>
+            </div>
+
+            <div className="lg:col-span-6 lg:order-1 text-center lg:text-left reveal-up">
+              <p className="font-devanagari text-lg text-[#EA580C] font-bold">
+                ॥ मांगल्य तन्तुनानेन ॥
+              </p>
+              <h2 className="mt-2 font-display font-black text-4xl sm:text-6xl text-[#3E190E] leading-[1.04]">
+                Golden Hour Pheras{" "}
+                <span className="font-editorial italic font-semibold text-[#881337]">
+                  Beneath Marigolds
+                </span>
+              </h2>
+              <p className="mt-5 text-base sm:text-lg text-[#6E4131] leading-relaxed max-w-xl mx-auto lg:mx-0">
+                As temple bells chime and the Mangalashtak chorus rises, the silk Antarpat lowers and two families unite in song, saffron, and jasmine.
+              </p>
+              <LotusRule className="mt-7 lg:justify-start" />
+            </div>
+          </div>
+        </section>
+
+        {/* ================= 5. CELEBRATIONS (OPEN 2-COLUMN GRID, ZERO CARDS) ================= */}
+        <section
+          id="celebrations"
+          className="relative bg-[#F6E5CC] paper-grain py-20 sm:py-28 px-5 sm:px-10 overflow-hidden"
+        >
+          {/* Edge Floral Artwork */}
+          <div className="absolute inset-0 pointer-events-none opacity-85">
+            <Image
+              src="/images/06-celebrations-floral.jpg"
+              alt="Haldi, marigold and mango leaf floral celebration borders"
+              fill
+              sizes="100vw"
+              className="object-cover object-bottom mix-blend-multiply"
             />
             <div
-              className="absolute inset-x-0 bottom-0 h-28 pointer-events-none"
+              className="absolute inset-0"
               style={{
                 background:
-                  "linear-gradient(180deg, rgba(246,229,204,0) 0%, #F6E5CC 92%)",
+                  "radial-gradient(62% 55% at 50% 46%, rgba(246,229,204,0.92), rgba(246,229,204,0.4) 75%, rgba(246,229,204,0) 100%)",
               }}
             />
           </div>
 
-          <div className="relative z-[3] -mt-12 px-7 text-center">
-            <LotusEmblem />
-            <h1 className="caps text-[clamp(40px,11.5vw,56px)] font-semibold tracking-[0.14em] text-[#4A241B] mt-3 leading-none">
-              Together
-            </h1>
-            <p className="caps text-[10.5px] tracking-[0.34em] text-[#754A3C] mt-3">
-              A beautiful beginning
-            </p>
-            <p className="script text-[17px] text-[#EA580C] mt-2">
-              with love and joy
-            </p>
+          <div className="max-w-5xl mx-auto relative z-[3]">
+            <div className="text-center reveal-up">
+              <p className="font-devanagari text-lg text-[#9F1239] font-bold">
+                ॥ उत्सव कार्यक्रम ॥
+              </p>
+              <h2 className="mt-1 font-display font-black text-4xl sm:text-6xl text-[#3E190E]">
+                Our Shubh Vivah Celebrations
+              </h2>
+              <LotusRule className="mt-4" />
+            </div>
 
-            <p className="script text-[clamp(48px,13vw,64px)] text-[#881337] leading-[1.02] mt-3">
-              {STORYBOOK_COUPLE.groom}
-              <span className="block text-[0.52em] text-[#D97706] my-0.5 not-italic font-display">
-                &amp;
-              </span>
-              {STORYBOOK_COUPLE.bride}
-            </p>
+            {/* Open Typographic Rows — ZERO CARDS */}
+            <div className="mt-14 grid grid-cols-1 md:grid-cols-2 gap-x-14 gap-y-12">
+              {STORYBOOK_EVENTS.map((ev) => (
+                <div
+                  key={ev.id}
+                  className="flex items-start gap-5 pt-6 border-t border-[#C49238]/40 reveal-up"
+                >
+                  <CeremonyMedallionIcon motif={ev.motif} color={ev.accentColor} />
+                  <div className="min-w-0 flex-1">
+                    <p
+                      className="font-devanagari text-sm font-bold"
+                      style={{ color: ev.accentColor }}
+                    >
+                      {ev.marathiTag}
+                    </p>
+                    <h3 className="font-display font-black text-2xl sm:text-3xl text-[#3E190E] leading-tight mt-0.5">
+                      {ev.title}
+                    </h3>
+                    <p className="text-sm font-bold text-[#881337] mt-1">
+                      {ev.dateLabel} · {ev.timeLabel}
+                    </p>
+                    <p className="mt-2 text-sm sm:text-base text-[#6E4131] leading-relaxed">
+                      {ev.description}
+                    </p>
 
-            <p className="caps text-[11px] tracking-[0.3em] text-[#754A3C] mt-5">
-              {STORYBOOK_COUPLE.dateShort} · {STORYBOOK_COUPLE.city}
-            </p>
+                    <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
+                      <div className="inline-flex items-center gap-2">
+                        {ev.swatches.map((hex) => (
+                          <span
+                            key={hex}
+                            className="w-3.5 h-3.5 rounded-full ring-1 ring-[#3E190E]/20"
+                            style={{ backgroundColor: hex }}
+                          />
+                        ))}
+                        <span className="font-editorial italic text-sm text-[#6E4131]">
+                          {ev.attire}
+                        </span>
+                      </div>
 
-            {/* Unboxed Inline Countdown */}
-            <div className="mt-7 pt-5 border-t border-[#B98B3E]/30 flex items-center justify-center gap-6">
-              {[
-                { k: "Days", v: countdown ? String(countdown.days).padStart(2, "0") : "--" },
-                { k: "Hrs", v: countdown ? String(countdown.hours).padStart(2, "0") : "--" },
-                { k: "Min", v: countdown ? String(countdown.minutes).padStart(2, "0") : "--" },
-                { k: "Sec", v: countdown ? String(countdown.seconds).padStart(2, "0") : "--" },
-              ].map((u) => (
-                <div key={u.k} className="text-center">
-                  <span className="font-display font-bold text-2xl sm:text-3xl text-[#881337] tabular-nums block leading-none">
-                    {u.v}
-                  </span>
-                  <span className="caps text-[8.5px] text-[#754A3C] tracking-[0.22em] mt-1 block">
-                    {u.k}
-                  </span>
+                      <button
+                        type="button"
+                        onClick={() => downloadCalendarIcs(ev)}
+                        className="text-xs uppercase tracking-[0.2em] font-bold text-[#9F1239] border-b border-[#9F1239]/50 hover:text-[#EA580C] cursor-pointer bg-transparent"
+                      >
+                        + Calendar
+                      </button>
+                    </div>
+                  </div>
                 </div>
               ))}
             </div>
           </div>
         </section>
 
-        {/* ================= 2. BLESSINGS & FAMILIES ================= */}
-        <section id="blessings" className="relative paper-grain pt-10 pb-36">
-          {/* Botanical Right/Bottom Border Illustration (scaled slightly to crop outer edge cleanly) */}
-          <div className="absolute inset-0 overflow-hidden pointer-events-none">
-            <Image
-              src="/images/03-blessings-border.jpg"
-              alt="Marigold, mango leaf and diya floral border"
-              fill
-              sizes="500px"
-              className="object-cover object-bottom scale-[1.09]"
-            />
-            <div
-              className="absolute inset-x-0 top-0 h-28"
-              style={{
-                background:
-                  "linear-gradient(180deg, #F6E5CC 0%, rgba(246,229,204,0) 100%)",
-              }}
-            />
-            <div
-              className="absolute inset-x-0 bottom-0 h-16"
-              style={{
-                background:
-                  "linear-gradient(0deg, #F6E5CC 0%, rgba(246,229,204,0) 100%)",
-              }}
-            />
-          </div>
+        {/* ================= 6. MANGO-LEAF EMERALD VENUE SPREAD ================= */}
+        <section
+          id="venue"
+          className="surface-mango-emerald text-[#FFF9EE] py-20 sm:py-28 px-5 sm:px-10 relative overflow-hidden"
+        >
+          <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            <div className="lg:col-span-6 flex justify-center reveal-up">
+              <div className="relative w-full max-w-[460px] aspect-[3/4] arch-illus-frame overflow-hidden ring-2 ring-[#FACC15]/50 shadow-[0_24px_65px_rgba(0,0,0,0.45)]">
+                <Image
+                  src="/images/07-venue-lawns.jpg"
+                  alt="Twilight heritage courtyard lawn with fairy lights and marigold archway"
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 460px"
+                  className="object-cover object-bottom"
+                />
+              </div>
+            </div>
 
-          <div className="relative z-[3] pl-6 pr-[20%] text-center">
-            <p className="font-devanagari text-lg text-[#EA580C] reveal-up">
-              ॥ श्री गणेशाय नमः ॥
-            </p>
-            <p className="script text-[32px] text-[#881337] leading-none mt-1 reveal-up">
-              Shree Ganesh
-            </p>
-            <LotusRule className="my-4 reveal-up" />
-
-            <p className="caps text-[10px] tracking-[0.28em] text-[#754A3C] leading-relaxed reveal-up">
-              With the blessings of our families
-            </p>
-            <p className="script text-[28px] text-[#881337] mt-1.5 reveal-up">
-              {STORYBOOK_COUPLE.families}
-            </p>
-            <p className="caps text-[10px] tracking-[0.26em] text-[#754A3C] leading-relaxed mt-3 reveal-up">
-              invite you to grace our
-              <br />
-              auspicious wedding celebrations
-            </p>
-
-            <div className="mt-7 reveal-up">
-              <p className="script text-[44px] text-[#4A241B] leading-[1.05]">
-                {STORYBOOK_COUPLE.groom}
+            <div className="lg:col-span-6 text-center lg:text-left reveal-up">
+              <p className="text-xs uppercase tracking-[0.32em] font-bold text-[#FDE047]">
+                The Celebration Venue
               </p>
-              <p className="italic text-[16px] text-[#754A3C]">son of</p>
-              <p className="font-display text-[13.5px] tracking-[0.07em] text-[#4A241B] mt-1 leading-snug">
-                {STORYBOOK_COUPLE.groomParents}
+              <h2 className="mt-2 font-display font-black text-4xl sm:text-6xl leading-[1.06]">
+                {STORYBOOK_COUPLE.venueName}
+              </h2>
+              <p className="mt-2 font-editorial italic text-2xl text-[#FEF08A]">
+                {STORYBOOK_COUPLE.venueCity}
               </p>
-            </div>
-
-            <p className="caps text-[10px] tracking-[0.4em] text-[#B98B3E] mt-5 reveal-up">
-              with
-            </p>
-
-            <div className="mt-3 reveal-up">
-              <p className="script text-[44px] text-[#4A241B] leading-[1.05]">
-                {STORYBOOK_COUPLE.bride}
+              <p className="mt-5 text-base sm:text-lg text-[#FFF9EE]/90 leading-relaxed max-w-xl mx-auto lg:mx-0">
+                {STORYBOOK_COUPLE.venueNote}
               </p>
-              <p className="italic text-[16px] text-[#754A3C]">daughter of</p>
-              <p className="font-display text-[13.5px] tracking-[0.07em] text-[#4A241B] mt-1 leading-snug">
-                {STORYBOOK_COUPLE.brideParents}
-              </p>
-            </div>
-          </div>
-        </section>
 
-        {/* ================= 3. KOLAM & DIYA RITUAL PARALLAX BAND ================= */}
-        <section ref={kolamBandRef} className="illus-band">
-          <div data-parallax className="absolute inset-0 scale-[1.12]">
-            <Image
-              src="/images/04-kolam-ritual.jpg"
-              alt="Vibrant rangoli kolam and brass diyas wedding ritual illustration"
-              fill
-              sizes="500px"
-              className="object-cover object-center"
-            />
-          </div>
-          <div className="fade-top" />
-          <div className="fade-bottom" />
-        </section>
-
-        {/* ================= 4. SHUBH VIVAH MUHURTHAM ================= */}
-        <section id="wedding" className="relative paper-grain py-8 px-7 text-center">
-          <LotusEmblem className="w-7 h-5 mx-auto text-[#881337] reveal-up" />
-          <p className="script text-[clamp(54px,15vw,74px)] text-[#4A241B] leading-none mt-2 reveal-up">
-            Shubh Vivah
-          </p>
-          <p className="font-display text-[15px] tracking-[0.14em] text-[#4A241B] mt-4 reveal-up">
-            {STORYBOOK_COUPLE.dateLong}
-          </p>
-          <p className="italic text-[21px] text-[#881337] font-semibold mt-1 reveal-up">
-            {STORYBOOK_COUPLE.timeLong}
-          </p>
-          <LotusRule className="mt-4 reveal-up" />
-          <p className="font-display text-[13px] tracking-[0.2em] text-[#4A241B] leading-relaxed mt-4 reveal-up">
-            {STORYBOOK_COUPLE.venueName}
-            <br />
-            {STORYBOOK_COUPLE.venueCity}
-          </p>
-          <p className="italic text-[19px] text-[#754A3C] max-w-[340px] mx-auto mt-6 leading-relaxed reveal-up">
-            {STORYBOOK_COUPLE.quote}
-          </p>
-        </section>
-
-        {/* ================= 5. MANDAP SUNSET PHERAS PARALLAX BAND ================= */}
-        <section ref={mandapBandRef} className="illus-band-tall">
-          <div data-parallax className="absolute inset-0 scale-[1.12]">
-            <Image
-              src="/images/05-mandap-sunset.jpg"
-              alt="Bride and groom taking Saptapadi pheras beneath sunset marigold mandapam"
-              fill
-              sizes="500px"
-              className="object-cover object-center"
-            />
-          </div>
-          <div className="fade-top" />
-          <div className="fade-bottom" />
-        </section>
-
-        {/* ================= 6. CELEBRATIONS (CARDLESS) ================= */}
-        <section id="celebrations" className="relative paper-grain pt-10 pb-44">
-          {/* Floral Margin Background with Ganesha Vignette */}
-          <div className="absolute inset-0 overflow-hidden pointer-events-none">
-            <Image
-              src="/images/06-celebrations-floral.jpg"
-              alt="Haldi, marigold and mango leaf floral celebration borders"
-              fill
-              sizes="500px"
-              className="object-cover object-bottom scale-[1.04]"
-            />
-            <div
-              className="absolute inset-x-0 top-0 h-24"
-              style={{
-                background:
-                  "linear-gradient(180deg, #F6E5CC 0%, rgba(246,229,204,0) 100%)",
-              }}
-            />
-            {/* Soft parchment halo behind center text for effortless legibility */}
-            <div
-              className="absolute inset-y-8 inset-x-10"
-              style={{
-                background:
-                  "radial-gradient(65% 50%, rgba(246,229,204,0.88), rgba(246,229,204,0) 80%)",
-              }}
-            />
-          </div>
-
-          <div className="relative z-[3] px-[13%] text-center">
-            <p className="script text-[28px] text-[#881337] leading-none reveal-up">
-              Our
-            </p>
-            <p className="script text-[clamp(44px,12vw,60px)] text-[#4A241B] leading-[1.02] mt-1 reveal-up">
-              Shubh Vivah
-            </p>
-            <p className="caps text-[14px] tracking-[0.34em] text-[#754A3C] mt-1 reveal-up">
-              Celebrations
-            </p>
-            <LotusRule className="mt-4 reveal-up" />
-
-            {/* Open Alternating Ceremony Rows — ZERO CARDS */}
-            <div className="mt-8 space-y-6">
-              {STORYBOOK_EVENTS.map((ev, idx) => (
-                <React.Fragment key={ev.id}>
-                  <div
-                    className={`flex items-center gap-4 max-w-[370px] mx-auto reveal-up ${
-                      idx % 2 === 1 ? "flex-row-reverse text-right" : "text-left"
-                    }`}
-                  >
-                    <CeremonyMedallionIcon motif={ev.motif} color={ev.accentColor} />
-                    <div className="min-w-0 flex-1">
-                      <p
-                        className="font-devanagari text-xs font-bold"
-                        style={{ color: ev.accentColor }}
-                      >
-                        {ev.marathiTag}
-                      </p>
-                      <h3 className="script text-[29px] text-[#4A241B] leading-[1.06]">
-                        {ev.title}
-                      </h3>
-                      <p className="font-display text-[11px] tracking-[0.12em] text-[#4A241B] mt-1">
-                        {ev.dateLabel}
-                      </p>
-                      <p className="italic text-[16px] text-[#881337]">
-                        {ev.timeLabel}
-                      </p>
-                      <button
-                        type="button"
-                        onClick={() => downloadCalendarIcs(ev)}
-                        className="caps text-[9.5px] tracking-[0.22em] text-[#B98B3E] border-b border-[#B98B3E]/55 pb-0.5 mt-1.5 cursor-pointer bg-transparent hover:text-[#881337] transition-colors"
-                      >
-                        + Save to Calendar
-                      </button>
-                    </div>
-                  </div>
-                  {idx < STORYBOOK_EVENTS.length - 1 && (
-                    <LotusEmblem className="w-5 h-3.5 mx-auto text-[#B98B3E]/70" />
-                  )}
-                </React.Fragment>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* ================= 7. VENUE ================= */}
-        <section id="venue" className="relative paper-grain pt-8 pb-[78%]">
-          <div className="absolute inset-x-0 bottom-0 h-[86%] overflow-hidden pointer-events-none">
-            <Image
-              src="/images/07-venue-lawns.jpg"
-              alt="Twilight heritage courtyard lawn with fairy lights and marigold archway"
-              fill
-              sizes="500px"
-              className="object-cover object-bottom"
-            />
-            <div
-              className="absolute inset-x-0 top-0 h-28"
-              style={{
-                background:
-                  "linear-gradient(180deg, #F6E5CC 0%, rgba(246,229,204,0) 100%)",
-              }}
-            />
-          </div>
-
-          <div className="relative z-[3] px-7 text-center">
-            <LotusEmblem className="reveal-up" />
-            <p className="caps text-[15px] tracking-[0.44em] text-[#754A3C] mt-2.5 reveal-up">
-              Venue
-            </p>
-            <LotusRule className="mt-2.5 reveal-up" />
-            <h2 className="font-display text-[clamp(30px,8.5vw,40px)] font-medium tracking-[0.06em] text-[#4A241B] leading-[1.15] mt-4 reveal-up">
-              {STORYBOOK_COUPLE.venueName}
-            </h2>
-            <p className="italic text-[18px] text-[#754A3C] mt-2 reveal-up">
-              {STORYBOOK_COUPLE.venueCity}
-            </p>
-            <p className="text-[18px] text-[#4A241B] max-w-[330px] mx-auto mt-4 leading-relaxed reveal-up">
-              {STORYBOOK_COUPLE.venueNote}
-            </p>
-            <a
-              href={STORYBOOK_COUPLE.mapsUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="caps inline-flex items-center gap-2.5 rounded-full px-7 py-3.5 mt-6 text-[11px] tracking-[0.22em] text-[#F9E7CD] shadow-[0_14px_26px_-12px_rgba(107,15,38,0.8)] hover:scale-[1.03] transition-transform reveal-up"
-              style={{
-                background: "linear-gradient(180deg, #9F1239, #6B0F26)",
-                boxShadow:
-                  "0 14px 26px -12px rgba(107,15,38,0.85), inset 0 0 0 1px rgba(226,190,118,0.5)",
-              }}
-            >
-              <MapPin className="w-4 h-4" />
-              Click for location
-            </a>
-          </div>
-        </section>
-
-        {/* ================= 8. ASHIRWAD & RSVP (BORDERLESS) ================= */}
-        <section id="rsvp" className="relative paper-grain bg-[#F6E5CC] pt-12 pb-8 px-7 text-center">
-          <LotusEmblem className="reveal-up" />
-          <p className="caps text-[13px] tracking-[0.34em] text-[#754A3C] mt-2 reveal-up">
-            Ashirwad &amp; RSVP
-          </p>
-          <h3 className="script text-[36px] text-[#881337] mt-1 reveal-up">
-            Share Your Blessings
-          </h3>
-
-          <form onSubmit={handleRsvpSubmit} className="mt-7 space-y-5 text-left max-w-[380px] mx-auto">
-            <div>
-              <input
-                type="text"
-                value={name}
-                onChange={(e) => setName(e.target.value)}
-                placeholder="Your Full Name *"
-                className="w-full bg-transparent border-b border-[#B98B3E]/60 focus:border-[#881337] py-2.5 text-[18px] text-[#4A241B] placeholder:text-[#754A3C]/55 focus:outline-none"
-              />
-            </div>
-            <div>
-              <input
-                type="text"
-                value={relation}
-                onChange={(e) => setRelation(e.target.value)}
-                placeholder="Family / City (e.g. Deshmukh Family · Pune)"
-                className="w-full bg-transparent border-b border-[#B98B3E]/60 focus:border-[#881337] py-2.5 text-[17px] text-[#4A241B] placeholder:text-[#754A3C]/55 focus:outline-none"
-              />
-            </div>
-
-            <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
-              <div className="flex gap-2">
-                <button
-                  type="button"
-                  onClick={() => setAttending("yes")}
-                  className={`inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-xs font-semibold cursor-pointer transition-colors ${
-                    attending === "yes"
-                      ? "bg-[#15803D] text-[#FFF9EE]"
-                      : "border border-[#B98B3E]/60 text-[#4A241B]"
-                  }`}
-                >
-                  <Check className="w-3.5 h-3.5" />
-                  Attending
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setAttending("no")}
-                  className={`inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-xs font-semibold cursor-pointer transition-colors ${
-                    attending === "no"
-                      ? "bg-[#881337] text-[#FFF9EE]"
-                      : "border border-[#B98B3E]/60 text-[#4A241B]"
-                  }`}
-                >
-                  <Heart className="w-3.5 h-3.5" />
-                  Blessings
-                </button>
+              <div className="mt-7 pt-6 border-t border-[#FDE047]/25 space-y-2 text-sm text-[#FEF3C7]/85">
+                <p>✈ 35 mins from Pune International Airport (PNQ)</p>
+                <p>🚗 Valet hospitality &amp; family shuttle service from Deccan &amp; Kothrud</p>
               </div>
 
-              {attending === "yes" && (
-                <select
-                  value={guests}
-                  onChange={(e) => setGuests(Number(e.target.value))}
-                  aria-label="Number of guests"
-                  className="bg-transparent border-b border-[#B98B3E]/60 py-1.5 text-sm text-[#4A241B] focus:outline-none"
-                >
-                  {[1, 2, 3, 4, 5, 6].map((n) => (
-                    <option key={n} value={n}>
-                      {n} {n === 1 ? "Guest" : "Guests"}
-                    </option>
-                  ))}
-                </select>
-              )}
+              <a
+                href={STORYBOOK_COUPLE.mapsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-8 inline-flex items-center gap-2.5 rounded-full bg-[#FACC15] px-8 py-4 text-xs sm:text-sm font-bold uppercase tracking-[0.2em] text-[#2C100B] shadow-lg hover:bg-[#FEF08A] transition-colors"
+              >
+                <MapPin className="w-4 h-4" />
+                Open Pune Location
+              </a>
+            </div>
+          </div>
+        </section>
+
+        {/* ================= 7. BORDERLESS ASHIRWAD RSVP & CLOSING CREST ================= */}
+        <section
+          id="rsvp"
+          className="surface-sunlit-parchment paper-grain py-20 sm:py-28 px-5 sm:px-10 relative"
+        >
+          <div className="max-w-4xl mx-auto relative z-[3]">
+            <div className="text-center reveal-up">
+              <LotusEmblem className="w-8 h-6 mx-auto text-[#881337]" />
+              <p className="mt-3 text-xs uppercase tracking-[0.32em] font-bold text-[#EA580C]">
+                Ashirwad &amp; Presence
+              </p>
+              <h2 className="mt-2 font-display font-black text-4xl sm:text-6xl text-[#3E190E]">
+                Share Your Blessings
+              </h2>
             </div>
 
-            <div>
+            <form
+              onSubmit={handleRsvpSubmit}
+              className="mt-12 space-y-7 max-w-2xl mx-auto"
+            >
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-7">
+                <input
+                  type="text"
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
+                  placeholder="Your Full Name *"
+                  className="w-full bg-transparent border-b-2 border-[#C49238]/55 focus:border-[#9F1239] py-3 text-lg text-[#3E190E] placeholder:text-[#6E4131]/55 focus:outline-none"
+                />
+                <input
+                  type="text"
+                  value={relation}
+                  onChange={(e) => setRelation(e.target.value)}
+                  placeholder="Family / City (e.g. Pune)"
+                  className="w-full bg-transparent border-b-2 border-[#C49238]/55 focus:border-[#9F1239] py-3 text-lg text-[#3E190E] placeholder:text-[#6E4131]/55 focus:outline-none"
+                />
+              </div>
+
+              <div className="flex flex-wrap items-center justify-between gap-4">
+                <div className="flex gap-3">
+                  <button
+                    type="button"
+                    onClick={() => setAttending("yes")}
+                    className={`inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-xs font-bold uppercase tracking-wider cursor-pointer transition-colors ${
+                      attending === "yes"
+                        ? "bg-[#15803D] text-[#FFF9EE]"
+                        : "border border-[#C49238] text-[#3E190E]"
+                    }`}
+                  >
+                    <Check className="w-3.5 h-3.5" />
+                    Joyfully Attending
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setAttending("no")}
+                    className={`inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-xs font-bold uppercase tracking-wider cursor-pointer transition-colors ${
+                      attending === "no"
+                        ? "bg-[#9F1239] text-[#FFF9EE]"
+                        : "border border-[#C49238] text-[#3E190E]"
+                    }`}
+                  >
+                    <Heart className="w-3.5 h-3.5" />
+                    Blessings from Afar
+                  </button>
+                </div>
+
+                {attending === "yes" && (
+                  <select
+                    value={guests}
+                    onChange={(e) => setGuests(Number(e.target.value))}
+                    aria-label="Number of guests"
+                    className="bg-transparent border-b-2 border-[#C49238]/55 py-2 text-base font-semibold text-[#3E190E] focus:outline-none"
+                  >
+                    {[1, 2, 3, 4, 5, 6].map((n) => (
+                      <option key={n} value={n}>
+                        {n} {n === 1 ? "Guest" : "Guests"}
+                      </option>
+                    ))}
+                  </select>
+                )}
+              </div>
+
               <textarea
                 rows={2}
                 value={blessingText}
                 onChange={(e) => setBlessingText(e.target.value)}
                 placeholder="Write a warm blessing for Aarav & Swanandi..."
-                className="w-full bg-transparent border-b border-[#B98B3E]/60 focus:border-[#881337] py-2 text-[17px] text-[#4A241B] placeholder:text-[#754A3C]/55 focus:outline-none resize-none"
+                className="w-full bg-transparent border-b-2 border-[#C49238]/55 focus:border-[#9F1239] py-3 text-lg text-[#3E190E] placeholder:text-[#6E4131]/55 focus:outline-none resize-none"
               />
-            </div>
 
-            {errorMsg && <p className="text-sm text-[#9F1239]">{errorMsg}</p>}
-            {submittedName && (
-              <p className="italic text-[17px] text-[#15803D] text-center">
-                Dhanyawad, {submittedName}! Your Ashirwad is added below.
-              </p>
-            )}
-
-            <div className="text-center pt-2">
-              <button
-                type="submit"
-                disabled={submitting}
-                className="caps inline-flex items-center gap-2 rounded-full px-7 py-3 text-[11px] tracking-[0.22em] text-[#F9E7CD] cursor-pointer disabled:opacity-60 hover:scale-[1.03] transition-transform"
-                style={{
-                  background: "linear-gradient(180deg, #D97706, #B45309)",
-                  boxShadow: "0 10px 22px -10px rgba(180,83,9,0.7)",
-                }}
-              >
-                <Send className="w-3.5 h-3.5" />
-                {submitting ? "Sending..." : "Send Ashirwad"}
-              </button>
-            </div>
-          </form>
-
-          {/* Open Blessing Notes (NO CARDS) */}
-          <div className="mt-12 max-w-[380px] mx-auto divide-y divide-[#B98B3E]/30 text-center">
-            {blessings.map((item) => (
-              <div key={item.id} className="py-4">
-                <p className="italic text-[18px] text-[#4A241B] leading-snug">
-                  &ldquo;{item.blessing}&rdquo;
+              {errorMsg && <p className="text-sm font-semibold text-[#9F1239]">{errorMsg}</p>}
+              {submittedName && (
+                <p className="font-editorial italic text-2xl text-[#15803D] text-center">
+                  Dhanyawad, {submittedName}! Your Ashirwad is woven into the scroll below.
                 </p>
-                <p className="caps text-[9.5px] tracking-[0.2em] text-[#881337] mt-1.5">
-                  — {item.name} · {item.relation}
-                </p>
+              )}
+
+              <div className="text-center pt-2">
+                <button
+                  type="submit"
+                  disabled={submitting}
+                  className="inline-flex items-center gap-2.5 rounded-full bg-gradient-to-r from-[#EA580C] to-[#9F1239] px-9 py-4 text-xs sm:text-sm font-bold uppercase tracking-[0.2em] text-[#FFF9EE] shadow-lg cursor-pointer disabled:opacity-60 hover:scale-[1.03] transition-transform"
+                >
+                  <Send className="w-4 h-4" />
+                  {submitting ? "Sending..." : "Send Ashirwad & Confirm"}
+                </button>
               </div>
-            ))}
+            </form>
+
+            {/* Open Blessings List (Zero Cards) */}
+            <div className="mt-16 max-w-2xl mx-auto divide-y divide-[#C49238]/35 text-center">
+              {blessings.map((item) => (
+                <div key={item.id} className="py-6">
+                  <p className="font-editorial italic text-xl sm:text-2xl text-[#3E190E] leading-relaxed">
+                    &ldquo;{item.blessing}&rdquo;
+                  </p>
+                  <p className="text-xs uppercase tracking-[0.24em] font-bold text-[#9F1239] mt-2">
+                    — {item.name} · {item.relation}
+                  </p>
+                </div>
+              ))}
+            </div>
+
+            {/* Closing Floral Crest */}
+            <div className="mt-20 pt-12 border-t border-[#C49238]/35 text-center">
+              <CoupleCrestMonogram />
+              <p className="mt-5 font-editorial italic text-3xl sm:text-4xl text-[#3E190E]">
+                We can&rsquo;t wait to celebrate with you.
+              </p>
+              <p className="mt-2 font-display font-black text-3xl sm:text-5xl text-[#881337]">
+                {STORYBOOK_COUPLE.groom} &amp; {STORYBOOK_COUPLE.bride}
+              </p>
+              <p className="mt-4 text-xs uppercase tracking-[0.28em] font-bold text-[#6E4131]">
+                With love, the {STORYBOOK_COUPLE.families} families ·{" "}
+                <span className="font-devanagari text-[#9F1239]">॥ शुभमस्तु ॥</span>
+              </p>
+            </div>
           </div>
         </section>
-
-        {/* ================= 9. CLOSING MONOGRAM ================= */}
-        <section id="closing" className="relative paper-grain bg-[#F6E5CC] pt-10 pb-12 px-7 text-center">
-          <CoupleCrestMonogram />
-          <p className="caps text-[10.5px] tracking-[0.3em] text-[#754A3C] mt-5">
-            See you there
-          </p>
-          <p className="italic text-[27px] text-[#4A241B] leading-[1.3] mt-3">
-            We can&rsquo;t wait to
-            <br />
-            celebrate with you.
-          </p>
-          <p className="script text-[clamp(38px,10.5vw,52px)] text-[#881337] leading-[1.1] mt-3">
-            {STORYBOOK_COUPLE.groom} &amp; {STORYBOOK_COUPLE.bride}
-          </p>
-          <p className="italic text-[18px] text-[#754A3C] mt-2">
-            Your presence is the blessing we cherish most.
-          </p>
-          <p className="caps text-[11px] tracking-[0.26em] text-[#754A3C] leading-relaxed mt-5">
-            With love,
-            <br />
-            the {STORYBOOK_COUPLE.families} families
-          </p>
-        </section>
-
-        <footer className="bg-[#F6E5CC] border-t border-[#B98B3E]/35 py-7 px-5 text-center">
-          <p className="text-[14px] text-[#754A3C]">
-            Crafted with <span className="text-[#C81E32]">♥</span> · Shubh Vivah{" "}
-            <span className="font-devanagari text-[#881337]">॥ शुभमस्तु ॥</span>
-          </p>
-        </footer>
       </main>
     </>
   );

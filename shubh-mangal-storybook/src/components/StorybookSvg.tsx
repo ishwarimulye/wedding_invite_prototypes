@@ -157,14 +157,13 @@ export function StorybookPetals({ active }: { active: boolean }) {
   if (!active) return null;
   return (
     <div
-      className="pointer-events-none fixed inset-y-0 left-1/2 -translate-x-1/2 z-[70] overflow-hidden"
-      style={{ width: "var(--w)" }}
+      className="pointer-events-none fixed inset-0 z-[70] overflow-hidden"
       aria-hidden="true"
     >
       {PETAL_LIST.map((p, idx) => (
         <span
           key={idx}
-          className="storybook-petal block w-[13px] h-[10px] rounded-[70%_10%]"
+          className="storybook-petal block w-[14px] h-[11px] rounded-[70%_10%]"
           style={{
             left: p.left,
             backgroundColor: p.color,

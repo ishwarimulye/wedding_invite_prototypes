@@ -1,22 +1,30 @@
 import type { Metadata } from "next";
 import {
-  Cinzel,
+  Playfair_Display,
   Cormorant_Garamond,
+  Plus_Jakarta_Sans,
   Tiro_Devanagari_Marathi,
 } from "next/font/google";
 import "./globals.css";
 
-const cinzel = Cinzel({
+const playfair = Playfair_Display({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+  weight: ["600", "700", "800", "900"],
+  style: ["normal", "italic"],
   variable: "--font-display",
 });
 
 const cormorant = Cormorant_Garamond({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+  weight: ["500", "600", "700"],
   style: ["normal", "italic"],
   variable: "--font-editorial",
+});
+
+const jakarta = Plus_Jakarta_Sans({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-sans",
 });
 
 const devanagari = Tiro_Devanagari_Marathi({
@@ -27,9 +35,9 @@ const devanagari = Tiro_Devanagari_Marathi({
 });
 
 export const metadata: Metadata = {
-  title: "Aarav & Swanandi · 14 February 2027 · Shubh Vivah",
+  title: "Aarav & Swanandi · 14 February 2027 · Shubh Mangal",
   description:
-    "With the blessings of Deshmukh & Kulkarni families, join us for the royal Marathi Hindu wedding of Aarav & Swanandi at Sahyadri Heritage Lawns, Pune.",
+    "With the blessings of Deshmukh & Kulkarni families, join us for the Marathi Hindu wedding of Aarav & Swanandi at Sahyadri Heritage Lawns, Pune.",
 };
 
 export default function RootLayout({
@@ -40,9 +48,9 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${cinzel.variable} ${cormorant.variable} ${devanagari.variable}`}
+      className={`${playfair.variable} ${cormorant.variable} ${jakarta.variable} ${devanagari.variable}`}
     >
-      <body className="antialiased selection:bg-[#EA580C]/25 selection:text-[#4A241B]">
+      <body className="antialiased selection:bg-[#EA580C]/25 selection:text-[#3E190E]">
         {children}
       </body>
     </html>
