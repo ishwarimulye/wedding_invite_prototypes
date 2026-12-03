@@ -1,14 +1,16 @@
 @import "tailwindcss";
 
 :root {
-  --palace-burgundy: #4a0916;
-  --imperial-crimson: #7f1d1d;
-  --velvet-rose: #881337;
-  --royal-emerald: #0d3b2e;
-  --antique-gold: #d4af37;
-  --champagne-gold: #fde68a;
-  --rosewater-ivory: #fbf2e3;
-  --sandstone-ink: #2c100b;
+  --aubergine-deep: #1a081b;
+  --imperial-plum: #2c0e2f;
+  --obsidian-wine: #14090f;
+  --peacock-slate: #0b2c32;
+  --pearl-alabaster: #faf4ea;
+  --champagne-silk: #f2e6d3;
+  --champagne-gold: #dfbd69;
+  --foil-light: #f6e4b4;
+  --garnet-ruby: #8f1d3a;
+  --espresso-ink: #22101a;
 }
 
 html {
@@ -16,8 +18,8 @@ html {
 }
 
 body {
-  background-color: var(--palace-burgundy);
-  color: var(--rosewater-ivory);
+  background-color: var(--aubergine-deep);
+  color: var(--pearl-alabaster);
   font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
@@ -39,36 +41,57 @@ body.locked {
   font-family: var(--font-devanagari), Georgia, serif;
 }
 
+/* Metallic Champagne Gold Text Shimmer */
+.text-champagne-foil {
+  background: linear-gradient(135deg, #f8ecc9 0%, #dfbd69 42%, #b88b36 75%, #f5e2ae 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
 /* ------------------------------------------------------------------ */
-/* Royal Cardless Palace Surfaces                                     */
+/* Unique Imperial Luxury Heritage Patterns (Jaali, Brocade, Zardozi) */
 /* ------------------------------------------------------------------ */
 
-.surface-palace-burgundy {
-  background-color: #4a0916;
+/* 1. Imperial Aubergine with Carved Sandstone Jaali Star Lattice */
+.surface-aubergine-jaali {
+  background-color: #1c091e;
   background-image:
-    radial-gradient(ellipse 75% 45% at 50% 0%, rgba(212, 175, 55, 0.16) 0%, transparent 70%),
-    radial-gradient(ellipse 55% 50% at 15% 75%, rgba(159, 18, 57, 0.35) 0%, transparent 72%),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='none'%3E%3Cpath d='M48 6 L90 48 L48 90 L6 48 Z' stroke='%23d4af37' stroke-opacity='0.12' stroke-width='0.85'/%3E%3Ccircle cx='48' cy='48' r='18' stroke='%23fde68a' stroke-opacity='0.1' stroke-width='0.85'/%3E%3Ccircle cx='48' cy='48' r='3' fill='%23d4af37' fill-opacity='0.18'/%3E%3C/g%3E%3C/svg%3E");
+    radial-gradient(ellipse 75% 48% at 50% 0%, rgba(223, 189, 105, 0.16) 0%, transparent 70%),
+    radial-gradient(ellipse 60% 50% at 85% 80%, rgba(143, 29, 58, 0.24) 0%, transparent 72%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='112' height='112' viewBox='0 0 112 112'%3E%3Cg fill='none'%3E%3Ccircle cx='56' cy='56' r='36' stroke='%23dfbd69' stroke-opacity='0.1' stroke-width='0.85'/%3E%3Crect x='26' y='26' width='60' height='60' stroke='%23dfbd69' stroke-opacity='0.09' stroke-width='0.8'/%3E%3Crect x='26' y='26' width='60' height='60' stroke='%23f6e4b4' stroke-opacity='0.09' stroke-width='0.8' transform='rotate(45 56 56)'/%3E%3Cpath d='M56 14 C62 30 62 36 56 56 C50 36 50 30 56 14 Z' stroke='%23dfbd69' stroke-opacity='0.12' stroke-width='0.8'/%3E%3Cpath d='M56 98 C62 82 62 76 56 56 C50 76 50 82 56 98 Z' stroke='%23dfbd69' stroke-opacity='0.12' stroke-width='0.8'/%3E%3Cpath d='M14 56 C30 62 36 62 56 56 C36 50 30 50 14 56 Z' stroke='%23dfbd69' stroke-opacity='0.12' stroke-width='0.8'/%3E%3Cpath d='M98 56 C82 62 76 62 56 56 C76 50 82 50 98 56 Z' stroke='%23dfbd69' stroke-opacity='0.12' stroke-width='0.8'/%3E%3Ccircle cx='56' cy='56' r='3' fill='%23dfbd69' fill-opacity='0.22'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: auto, auto, 112px 112px;
+}
+
+/* 2. Peacock Slate-Teal with Mughal Quatrefoil Filigree */
+.surface-peacock-slate {
+  background-color: #0b2c32;
+  background-image:
+    radial-gradient(ellipse 75% 45% at 20% 10%, rgba(223, 189, 105, 0.14) 0%, transparent 70%),
+    radial-gradient(ellipse 65% 50% at 85% 90%, rgba(28, 100, 108, 0.28) 0%, transparent 72%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='none'%3E%3Cpath d='M48 8 Q68 28 88 48 Q68 68 48 88 Q28 68 8 48 Q28 28 48 8 Z' stroke='%23dfbd69' stroke-opacity='0.13' stroke-width='0.9'/%3E%3Ccircle cx='48' cy='48' r='14' stroke='%23f6e4b4' stroke-opacity='0.1' stroke-width='0.85'/%3E%3Ccircle cx='0' cy='0' r='12' stroke='%23dfbd69' stroke-opacity='0.1' stroke-width='0.8'/%3E%3Ccircle cx='96' cy='0' r='12' stroke='%23dfbd69' stroke-opacity='0.1' stroke-width='0.8'/%3E%3Ccircle cx='0' cy='96' r='12' stroke='%23dfbd69' stroke-opacity='0.1' stroke-width='0.8'/%3E%3Ccircle cx='96' cy='96' r='12' stroke='%23dfbd69' stroke-opacity='0.1' stroke-width='0.8'/%3E%3C/g%3E%3C/svg%3E");
   background-size: auto, auto, 96px 96px;
 }
 
-.surface-royal-emerald {
-  background-color: #0d3b2e;
+/* 3. Pearl Alabaster with Chanderi Silk Zardozi Brocade */
+.surface-pearl-brocade {
+  background-color: #faf4ea;
+  color: #22101a;
   background-image:
-    radial-gradient(ellipse 75% 45% at 80% 10%, rgba(212, 175, 55, 0.15) 0%, transparent 70%),
-    radial-gradient(ellipse 65% 50% at 15% 85%, rgba(17, 94, 89, 0.32) 0%, transparent 72%),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='88' height='88' viewBox='0 0 88 88'%3E%3Cg fill='none'%3E%3Ccircle cx='44' cy='44' r='24' stroke='%23d4af37' stroke-opacity='0.13' stroke-width='0.85'/%3E%3Cpath d='M44 16 C49 30 49 34 44 44 C39 34 39 30 44 16 Z' stroke='%23fde68a' stroke-opacity='0.11' stroke-width='0.85'/%3E%3Cpath d='M44 72 C49 58 49 54 44 44 C39 54 39 58 44 72 Z' stroke='%23fde68a' stroke-opacity='0.11' stroke-width='0.85'/%3E%3Ccircle cx='44' cy='44' r='2.5' fill='%23d4af37' fill-opacity='0.22'/%3E%3C/g%3E%3C/svg%3E");
-  background-size: auto, auto, 88px 88px;
+    radial-gradient(ellipse 80% 45% at 50% 0%, rgba(223, 189, 105, 0.16) 0%, transparent 70%),
+    radial-gradient(ellipse 65% 50% at 85% 85%, rgba(143, 29, 58, 0.06) 0%, transparent 72%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='104' height='104' viewBox='0 0 104 104'%3E%3Cg fill='none'%3E%3Cpath d='M52 14 C60 28 66 34 66 44 C66 52 60 58 52 58 C44 58 38 52 38 44 C38 34 44 28 52 14 Z' stroke='%23b88b36' stroke-opacity='0.13' stroke-width='0.85'/%3E%3Cpath d='M52 90 C60 76 66 70 66 60 C66 52 60 46 52 46 C44 46 38 52 38 60 C38 70 44 76 52 90 Z' stroke='%23b88b36' stroke-opacity='0.13' stroke-width='0.85'/%3E%3Ccircle cx='52' cy='52' r='4' stroke='%238f1d3a' stroke-opacity='0.12' stroke-width='0.85'/%3E%3Ccircle cx='0' cy='52' r='6' stroke='%23b88b36' stroke-opacity='0.1' stroke-width='0.8'/%3E%3Ccircle cx='104' cy='52' r='6' stroke='%23b88b36' stroke-opacity='0.1' stroke-width='0.8'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: auto, auto, 104px 104px;
 }
 
-.surface-rosewater-ivory {
-  background-color: #fbf2e3;
-  color: #2c100b;
+/* 4. Obsidian Sheesh Mahal Velvet */
+.surface-obsidian-velvet {
+  background-color: #14090f;
   background-image:
-    radial-gradient(ellipse 80% 45% at 50% 0%, rgba(212, 175, 55, 0.14) 0%, transparent 70%),
-    radial-gradient(ellipse 65% 50% at 88% 85%, rgba(159, 18, 57, 0.08) 0%, transparent 72%),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='92' height='92' viewBox='0 0 92 92'%3E%3Cg fill='none'%3E%3Cpath d='M46 10 L82 46 L46 82 L10 46 Z' stroke='%23b45309' stroke-opacity='0.09' stroke-width='0.85'/%3E%3Ccircle cx='46' cy='46' r='16' stroke='%239f1239' stroke-opacity='0.08' stroke-width='0.85'/%3E%3Ccircle cx='46' cy='46' r='2.5' fill='%23d97706' fill-opacity='0.16'/%3E%3C/g%3E%3C/svg%3E");
-  background-size: auto, auto, 92px 92px;
+    radial-gradient(ellipse 75% 45% at 50% 10%, rgba(223, 189, 105, 0.14) 0%, transparent 70%),
+    radial-gradient(ellipse 60% 50% at 15% 85%, rgba(69, 18, 63, 0.32) 0%, transparent 72%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cg fill='none'%3E%3Cpolygon points='40,6 50,30 74,40 50,50 40,74 30,50 6,40 30,30' stroke='%23dfbd69' stroke-opacity='0.11' stroke-width='0.85'/%3E%3Ccircle cx='40' cy='40' r='16' stroke='%23f6e4b4' stroke-opacity='0.08' stroke-width='0.8'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: auto, auto, 80px 80px;
 }
 
 /* Cusped Rajput Jharokha Arch Frame */
@@ -83,9 +106,9 @@ body.locked {
   background: linear-gradient(
     90deg,
     transparent 0%,
-    rgba(212, 175, 55, 0.65) 25%,
-    rgba(253, 230, 138, 0.95) 50%,
-    rgba(212, 175, 55, 0.65) 75%,
+    rgba(223, 189, 105, 0.65) 25%,
+    rgba(246, 228, 180, 0.95) 50%,
+    rgba(223, 189, 105, 0.65) 75%,
     transparent 100%
   );
 }
@@ -112,29 +135,29 @@ body.locked {
   width: 50.4%;
   transition: transform 1.35s cubic-bezier(0.68, 0, 0.22, 1);
   background:
-    radial-gradient(circle at 50% 35%, rgba(212, 175, 55, 0.14), transparent 60%),
+    radial-gradient(circle at 50% 35%, rgba(223, 189, 105, 0.16), transparent 60%),
     repeating-linear-gradient(
-      0deg,
-      rgba(212, 175, 55, 0.06) 0px,
-      rgba(212, 175, 55, 0.06) 2px,
-      transparent 2px,
-      transparent 64px
+      90deg,
+      rgba(223, 189, 105, 0.045) 0px,
+      rgba(223, 189, 105, 0.045) 1px,
+      transparent 1px,
+      transparent 48px
     ),
-    linear-gradient(170deg, #5e0d1d 0%, #3e0712 60%, #240309 100%);
+    linear-gradient(170deg, #2b0c2d 0%, #1a071b 60%, #100411 100%);
 }
 
 .palace-door-left {
   left: 0;
   transform-origin: left center;
-  border-right: 3px solid #d4af37;
-  box-shadow: inset -20px 0 50px rgba(0, 0, 0, 0.45);
+  border-right: 3px solid #dfbd69;
+  box-shadow: inset -20px 0 50px rgba(0, 0, 0, 0.55);
 }
 
 .palace-door-right {
   right: 0;
   transform-origin: right center;
-  border-left: 3px solid #d4af37;
-  box-shadow: inset 20px 0 50px rgba(0, 0, 0, 0.45);
+  border-left: 3px solid #dfbd69;
+  box-shadow: inset 20px 0 50px rgba(0, 0, 0, 0.55);
 }
 
 .palace-gate-overlay.opening .palace-door-left {
@@ -159,14 +182,14 @@ body.locked {
   transition: opacity 0.55s ease, transform 0.65s ease;
 }
 
-/* Rose Petals & Golden Dust Drift */
+/* Champagne Shimmer & Rose Petal Drift */
 @keyframes roseDrift {
   0% {
     transform: translate3d(0, -10vh, 0) rotate(0deg);
     opacity: 0;
   }
   12% {
-    opacity: 0.92;
+    opacity: 0.9;
   }
   88% {
     opacity: 0.85;
@@ -199,7 +222,7 @@ body.locked {
   position: absolute;
   inset: -14px;
   border-radius: 9999px;
-  border: 1.5px solid rgba(253, 230, 138, 0.75);
+  border: 1.5px solid rgba(246, 228, 180, 0.78);
   animation: goldPulse 2.2s ease-out infinite;
 }
 
@@ -219,8 +242,8 @@ body.locked {
 .royal-music-fab {
   z-index: 80;
   cursor: pointer;
-  background: radial-gradient(circle at 35% 30%, #9f1239, #4a0916);
-  color: #fde68a;
+  background: radial-gradient(circle at 35% 30%, #4a1245, #1a081b);
+  color: #f6e4b4;
   border: 0;
   border-radius: 50%;
   width: 52px;
@@ -230,7 +253,7 @@ body.locked {
   position: fixed;
   bottom: 22px;
   right: 22px;
-  box-shadow: 0 14px 30px -8px rgba(0, 0, 0, 0.75), inset 0 0 0 1.5px rgba(212, 175, 55, 0.8);
+  box-shadow: 0 14px 30px -8px rgba(0, 0, 0, 0.8), inset 0 0 0 1.5px rgba(223, 189, 105, 0.8);
   transition: transform 0.3s ease, opacity 0.4s ease;
 }
 
@@ -240,7 +263,7 @@ body.locked {
 
 .royal-music-fab.playing::after {
   content: "";
-  border: 1.5px solid rgba(253, 230, 138, 0.8);
+  border: 1.5px solid rgba(246, 228, 180, 0.8);
   border-radius: 50%;
   animation: goldPulse 1.8s ease-out infinite;
   position: absolute;

@@ -10,7 +10,7 @@ export interface RoyalEvent {
   attire: string;
   swatches: { name: string; hex: string }[];
   motif: "mehendi" | "sangeet" | "baraat" | "mehfil";
-  theme: "emerald" | "burgundy" | "saffron" | "velvet";
+  theme: "peacock" | "aubergine" | "obsidian" | "garnet";
   startIso: string;
   endIso: string;
 }
@@ -43,49 +43,49 @@ export const ROYAL_COUPLE = {
   mapsUrl: "https://maps.google.com/?q=Umaid+Bhawan+Road+Jodhpur+Rajasthan",
   hashtag: "#RheaVeerKiShaadi",
   quote:
-    "“Across sandstone courtyards lit by a thousand diyas, two royal houses gather to celebrate a love written in starlight.”",
+    "“Across mirror-inlaid corridors and tranquil palace waters, two royal houses gather for a love written in starlight.”",
 };
 
 export const ROYAL_EVENTS: RoyalEvent[] = [
   {
     id: "bagh-e-mehendi",
     number: "01",
-    title: "Bagh-e-Mehendi & Folk Noon",
-    hindiTag: "मेहंदी उत्सव · Sunlit Courtyard",
+    title: "Bagh-e-Mehendi & Pearl Noon",
+    hindiTag: "मेहंदी उत्सव · Tuberose Courtyard",
     dateLabel: "Wednesday, 24 November 2027",
     timeLabel: "1:00 PM – 5:30 PM",
-    venueArea: "Phool Mahal Rose Gardens",
+    venueArea: "Phool Mahal Fountain Gardens",
     description:
-      "Intricate bridal henna beside blooming rose fountains, kalbeliya folk dancers, saffron thandai, and emerald-gold bangle bars.",
-    attire: "Emerald Green, Lime & Sunlit Zari",
+      "Intricate bridal henna beside blooming tuberose fountains, folk Manganiyar ballads, saffron kahwa, and custom-crafted lac bangles.",
+    attire: "Peacock Slate, Champagne & Rose Quartz",
     swatches: [
-      { name: "Peacock Emerald", hex: "#0F4C3A" },
-      { name: "Haldi Gold", hex: "#F59E0B" },
-      { name: "Rosewater", hex: "#FB7185" },
+      { name: "Peacock Slate", hex: "#0B2C32" },
+      { name: "Champagne Foil", hex: "#DFBD69" },
+      { name: "Rose Quartz", hex: "#E4B7C2" },
     ],
     motif: "mehendi",
-    theme: "emerald",
+    theme: "peacock",
     startIso: "20271124T073000Z",
     endIso: "20271124T120000Z",
   },
   {
     id: "rajwada-sangeet",
     number: "02",
-    title: "Rajwada Sangeet & Sufi Mehfil",
-    hindiTag: "संगीत महफ़िल · Candlelit Arches",
+    title: "Sheesh Mahal Sufi Mehfil",
+    hindiTag: "संगीत महफ़िल · Chandeliers & Mirrorwork",
     dateLabel: "Thursday, 25 November 2027",
     timeLabel: "7:30 PM Onwards",
     venueArea: "Sheesh Mahal Mirror Courtyard",
     description:
-      "Beneath crystal chandeliers and sandstone cusped arches—choreographed family dances, live Sufi qawwali, and midnight champagne.",
-    attire: "Imperial Crimson, Wine Velvet & Champagne",
+      "Beneath hand-blown crystal chandeliers and champagne silk drapes—choreographed family ensembles, Sufi qawwali, and midnight toasts.",
+    attire: "Imperial Aubergine, Burnished Gold & Silk",
     swatches: [
-      { name: "Royal Crimson", hex: "#881337" },
-      { name: "Antique Gold", hex: "#D4AF37" },
-      { name: "Ivory Silk", hex: "#FFF8EB" },
+      { name: "Aubergine Plum", hex: "#3B0D36" },
+      { name: "Burnished Gold", hex: "#DFBD69" },
+      { name: "Pearl Alabaster", hex: "#FAF4EA" },
     ],
     motif: "sangeet",
-    theme: "burgundy",
+    theme: "aubergine",
     startIso: "20271125T140000Z",
     endIso: "20271125T183000Z",
   },
@@ -98,15 +98,15 @@ export const ROYAL_EVENTS: RoyalEvent[] = [
     timeLabel: "5:00 PM Baraat · 7:15 PM Muhurtham",
     venueArea: "Lotus Lake Sandstone Mandap",
     description:
-      "A grand vintage-car and brass-band Baraat arriving at sunset, followed by rose-petal Varmala and seven sacred vows around Agni.",
-    attire: "Sindoor Red, Rajputana Saffron & Heritage Bandhgala",
+      "A royal vintage-car and brass-band Baraat arriving at dusk, followed by jasmine Varmala and seven sacred steps around the glowing Agni.",
+    attire: "Zardozi Plum, Garnet Red & Ivory Bandhgala",
     swatches: [
-      { name: "Sindoor Red", hex: "#B91C1C" },
-      { name: "Saffron Gold", hex: "#EA580C" },
-      { name: "Zardozi Gold", hex: "#FBBF24" },
+      { name: "Sindoor Garnet", hex: "#8F1D3A" },
+      { name: "Champagne Gold", hex: "#F6E4B4" },
+      { name: "Obsidian Silk", hex: "#14090F" },
     ],
     motif: "baraat",
-    theme: "saffron",
+    theme: "obsidian",
     startIso: "20271126T113000Z",
     endIso: "20271126T163000Z",
   },
@@ -114,20 +114,20 @@ export const ROYAL_EVENTS: RoyalEvent[] = [
     id: "darbar-reception",
     number: "04",
     title: "Darbar-e-Khas Royal Banquet",
-    hindiTag: "शाही प्रीतिभोज · Starlight Feast",
+    hindiTag: "शाही प्रीतिभोज · Candlelit Reflection Pool",
     dateLabel: "Friday, 26 November 2027",
     timeLabel: "8:45 PM Onwards",
     venueArea: "Baradari Reflecting Pool Terrace",
     description:
-      "Candlelit silver-thali Rajputana royal banquet beside glowing mashal torches, string quartets, and warm toasts beneath Jodhpur stars.",
-    attire: "Jewel-Toned Couture & Evening Zardozi",
+      "Candlelit silver-service Rajputana feast beside glowing mashal torches, chamber strings, and warm blessings beneath desert stars.",
+    attire: "Haute Couture Zardozi & Champagne Velvet",
     swatches: [
-      { name: "Burgundy Velvet", hex: "#580A18" },
-      { name: "Royal Gold", hex: "#D4AF37" },
-      { name: "Teal Silk", hex: "#115E59" },
+      { name: "Garnet Velvet", hex: "#6B122C" },
+      { name: "Antique Brass", hex: "#DFBD69" },
+      { name: "Midnight Teal", hex: "#0B2C32" },
     ],
     motif: "mehfil",
-    theme: "velvet",
+    theme: "garnet",
     startIso: "20271126T151500Z",
     endIso: "20271126T193000Z",
   },
@@ -135,31 +135,31 @@ export const ROYAL_EVENTS: RoyalEvent[] = [
 
 export const ROYAL_GALLERY = [
   {
-    src: "/images/hero-rajwada-couple.jpg",
+    src: "/images/hero-rajwada-couple.webp",
     alt: "Rhea and Veer on the candlelit Jodhpur palace terrace at twilight",
     caption: "Twilight on the Palace Terrace",
     sub: "Jharokha Reflections",
   },
   {
-    src: "/images/couple-jharokha.jpg",
-    alt: "Bride and groom holding hands inside a sandstone palace arch",
-    caption: "Beneath the Sandstone Arch",
-    sub: "Crimson & Antique Gold",
+    src: "/images/couple-jharokha.webp",
+    alt: "Bride in couture plum-gold zardozi and groom in champagne sherwani inside Sheesh Mahal",
+    caption: "Inside the Sheesh Mahal",
+    sub: "Polki & Zardozi",
   },
   {
-    src: "/images/sangeet-mehfil.jpg",
-    alt: "Royal Sangeet Mehfil courtyard with crystal chandeliers and brass diyas",
-    caption: "Sheesh Mahal Mehfil",
-    sub: "Chandeliers & Diya Glow",
+    src: "/images/sangeet-mehfil.webp",
+    alt: "Champagne silk draped royal Sangeet Mehfil courtyard with crystal chandeliers",
+    caption: "The Champagne Mehfil",
+    sub: "Chandeliers & Floating Candles",
   },
   {
-    src: "/images/royal-mandap.jpg",
-    alt: "Rose and marigold draped sandstone mandap around sacred Agni",
-    caption: "The Sacred Lotus Mandap",
+    src: "/images/royal-mandap.webp",
+    alt: "Jasmine and blush-rose draped lakeside mandap with sacred Agni",
+    caption: "The Lakeside Lotus Mandap",
     sub: "Seven Vows at Dusk",
   },
   {
-    src: "/images/palace-courtyard.jpg",
+    src: "/images/palace-courtyard.webp",
     alt: "Umaid Heritage Haveli courtyard illuminated at dusk",
     caption: "Umaid Heritage Haveli",
     sub: "Jodhpur, Rajasthan",
@@ -175,7 +175,7 @@ export const INITIAL_ROYAL_BLESSINGS: RoyalBlessing[] = [
     guests: 4,
     events: ["Shahi Baraat, Varmala & Pheras", "Darbar-e-Khas Royal Banquet"],
     blessing:
-      "Akhand Saubhagyavati Bhava! May Rhea & Veer's union shine like the golden sandstone of Jodhpur across every season.",
+      "Akhand Saubhagyavati Bhava! May Rhea & Veer's union shine like polished champagne gold across every season.",
     createdAt: "01 Dec 2026",
   },
   {
@@ -185,12 +185,12 @@ export const INITIAL_ROYAL_BLESSINGS: RoyalBlessing[] = [
     attending: "yes",
     guests: 2,
     events: [
-      "Bagh-e-Mehendi & Folk Noon",
-      "Rajwada Sangeet & Sufi Mehfil",
+      "Bagh-e-Mehendi & Pearl Noon",
+      "Sheesh Mahal Sufi Mehfil",
       "Shahi Baraat, Varmala & Pheras",
     ],
     blessing:
-      "Counting down the days to dance under the Sheesh Mahal chandeliers and celebrate the most royal couple we know!",
+      "Counting down the days to dance under the Sheesh Mahal chandeliers and celebrate the most radiant couple we know!",
     createdAt: "02 Dec 2026",
   },
 ];

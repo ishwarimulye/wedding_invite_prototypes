@@ -3,40 +3,37 @@ import React from "react";
 export function RoyalPeacockCrest({ className = "w-28 h-14 mx-auto" }: { className?: string }) {
   return (
     <svg viewBox="0 0 180 80" className={className} fill="none" aria-hidden="true">
-      {/* Central Crowned Lotus */}
       <path
         d="M90 10 C98 24 98 36 90 48 C82 36 82 24 90 10 Z"
-        fill="#D4AF37"
-        fillOpacity="0.9"
+        fill="#DFBD69"
+        fillOpacity="0.95"
       />
       <path
         d="M90 48 C100 32 112 26 122 30 C116 42 104 48 90 48 Z"
-        fill="#FDE68A"
-        fillOpacity="0.85"
+        fill="#F6E4B4"
+        fillOpacity="0.88"
       />
       <path
         d="M90 48 C80 32 68 26 58 30 C64 42 76 48 90 48 Z"
-        fill="#FDE68A"
-        fillOpacity="0.85"
+        fill="#F6E4B4"
+        fillOpacity="0.88"
       />
-      {/* Symmetrical Royal Filigree Scrolls */}
       <path
         d="M54 44 C38 36 22 44 14 54 C24 58 38 56 50 50"
-        stroke="#D4AF37"
-        strokeWidth="1.8"
+        stroke="#DFBD69"
+        strokeWidth="1.7"
         strokeLinecap="round"
       />
       <path
         d="M126 44 C142 36 158 44 166 54 C156 58 142 56 130 50"
-        stroke="#D4AF37"
-        strokeWidth="1.8"
+        stroke="#DFBD69"
+        strokeWidth="1.7"
         strokeLinecap="round"
       />
-      {/* Jewel Dots */}
-      <circle cx="90" cy="58" r="4" fill="#9F1239" stroke="#FDE68A" strokeWidth="1.5" />
-      <circle cx="42" cy="48" r="2.5" fill="#FDE68A" />
-      <circle cx="138" cy="48" r="2.5" fill="#FDE68A" />
-      <path d="M24 66 Q90 74 156 66" stroke="#D4AF37" strokeWidth="1.2" strokeOpacity="0.6" />
+      <circle cx="90" cy="58" r="4" fill="#8F1D3A" stroke="#F6E4B4" strokeWidth="1.5" />
+      <circle cx="42" cy="48" r="2.5" fill="#F6E4B4" />
+      <circle cx="138" cy="48" r="2.5" fill="#F6E4B4" />
+      <path d="M24 66 Q90 74 156 66" stroke="#DFBD69" strokeWidth="1.2" strokeOpacity="0.6" />
     </svg>
   );
 }
@@ -46,32 +43,29 @@ export function MashalTorchIllustration({ className = "w-16 h-44" }: { className
     <svg viewBox="0 0 80 220" className={className} fill="none" aria-hidden="true">
       <defs>
         <radialGradient id="mashalGlow" cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stopColor="#FEF08A" stopOpacity="0.95" />
-          <stop offset="50%" stopColor="#F59E0B" stopOpacity="0.4" />
-          <stop offset="100%" stopColor="#F59E0B" stopOpacity="0" />
+          <stop offset="0%" stopColor="#F6E4B4" stopOpacity="0.95" />
+          <stop offset="50%" stopColor="#DFBD69" stopOpacity="0.38" />
+          <stop offset="100%" stopColor="#DFBD69" stopOpacity="0" />
         </radialGradient>
         <linearGradient id="brassShaft" x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0%" stopColor="#92400E" />
-          <stop offset="45%" stopColor="#FDE68A" />
-          <stop offset="100%" stopColor="#78350F" />
+          <stop offset="0%" stopColor="#8A6320" />
+          <stop offset="45%" stopColor="#F6E4B4" />
+          <stop offset="100%" stopColor="#5C4012" />
         </linearGradient>
       </defs>
       <circle cx="40" cy="36" r="32" fill="url(#mashalGlow)" />
-      {/* Royal Flame */}
       <path
         d="M40 8 C48 20 50 32 40 44 C30 32 32 20 40 8 Z"
-        fill="#FEF08A"
+        fill="#F6E4B4"
         className="animate-pulse"
       />
-      <path d="M40 18 C44 26 45 34 40 42 C35 34 36 26 40 18 Z" fill="#EA580C" />
-      {/* Carved Torch Cup */}
+      <path d="M40 18 C44 26 45 34 40 42 C35 34 36 26 40 18 Z" fill="#DFBD69" />
       <path d="M22 46 L58 46 L50 66 L30 66 Z" fill="url(#brassShaft)" />
-      <ellipse cx="40" cy="46" rx="18" ry="4" fill="#B45309" />
-      {/* Fluted Brass Pillar */}
+      <ellipse cx="40" cy="46" rx="18" ry="4" fill="#8A6320" />
       <path d="M35 66 L45 66 L43 185 L54 202 L26 202 L37 185 Z" fill="url(#brassShaft)" />
-      <ellipse cx="40" cy="100" rx="8" ry="3" fill="#FDE68A" />
-      <ellipse cx="40" cy="145" rx="7" ry="3" fill="#FDE68A" />
-      <rect x="20" y="202" width="40" height="7" rx="3.5" fill="#92400E" />
+      <ellipse cx="40" cy="100" rx="8" ry="3" fill="#F6E4B4" />
+      <ellipse cx="40" cy="145" rx="7" ry="3" fill="#F6E4B4" />
+      <rect x="20" y="202" width="40" height="7" rx="3.5" fill="#8A6320" />
     </svg>
   );
 }
@@ -79,7 +73,7 @@ export function MashalTorchIllustration({ className = "w-16 h-44" }: { className
 export function RoyalArchDivider({
   topColor,
   bottomColor,
-  goldLine = "#D4AF37",
+  goldLine = "#DFBD69",
 }: {
   topColor: string;
   bottomColor: string;
@@ -113,8 +107,8 @@ export function RoyalEventEmblem({
 }) {
   return (
     <svg viewBox="0 0 120 120" className={className} fill="none" aria-hidden="true">
-      <circle cx="60" cy="60" r="52" stroke="#FDE68A" strokeWidth="1.2" strokeDasharray="3 5" opacity="0.6" />
-      <circle cx="60" cy="60" r="42" stroke="#D4AF37" strokeWidth="1.3" opacity="0.7" />
+      <circle cx="60" cy="60" r="52" stroke="#F6E4B4" strokeWidth="1.2" strokeDasharray="3 5" opacity="0.6" />
+      <circle cx="60" cy="60" r="42" stroke="#DFBD69" strokeWidth="1.3" opacity="0.75" />
       {motif === "mehendi" && (
         <>
           {[0, 45, 90, 135, 180, 225, 270, 315].map((deg) => (
@@ -122,35 +116,33 @@ export function RoyalEventEmblem({
               key={deg}
               transform={`rotate(${deg} 60 60)`}
               d="M60 22 C66 32 66 40 60 46 C54 40 54 32 60 22 Z"
-              fill="#FDE68A"
-              fillOpacity="0.85"
+              fill="#F6E4B4"
+              fillOpacity="0.88"
             />
           ))}
-          <circle cx="60" cy="60" r="8" fill="#15803D" stroke="#FDE68A" strokeWidth="2" />
+          <circle cx="60" cy="60" r="8" fill="#14532D" stroke="#F6E4B4" strokeWidth="2" />
         </>
       )}
       {motif === "sangeet" && (
         <>
-          <circle cx="60" cy="60" r="24" stroke="#FDE68A" strokeWidth="1.5" />
-          <path d="M46 72 V42 L74 36 V66" stroke="#FDE68A" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
-          <circle cx="42" cy="72" r="6" fill="#F59E0B" />
-          <circle cx="70" cy="66" r="6" fill="#F59E0B" />
+          <circle cx="60" cy="60" r="24" stroke="#F6E4B4" strokeWidth="1.5" />
+          <path d="M46 72 V42 L74 36 V66" stroke="#F6E4B4" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+          <circle cx="42" cy="72" r="6" fill="#DFBD69" />
+          <circle cx="70" cy="66" r="6" fill="#DFBD69" />
         </>
       )}
       {motif === "baraat" && (
         <>
-          {/* Royal Chhatri Umbrella & Sacred Agni */}
-          <path d="M28 52 Q60 24 92 52 Z" fill="#F59E0B" stroke="#FDE68A" strokeWidth="1.6" />
-          <line x1="60" y1="24" x2="60" y2="88" stroke="#FDE68A" strokeWidth="2" />
-          <circle cx="60" cy="21" r="3.5" fill="#FDE68A" />
-          <path d="M44 88 H76" stroke="#FDE68A" strokeWidth="2.5" strokeLinecap="round" />
+          <path d="M28 52 Q60 24 92 52 Z" fill="#DFBD69" stroke="#F6E4B4" strokeWidth="1.6" />
+          <line x1="60" y1="24" x2="60" y2="88" stroke="#F6E4B4" strokeWidth="2" />
+          <circle cx="60" cy="21" r="3.5" fill="#F6E4B4" />
+          <path d="M44 88 H76" stroke="#F6E4B4" strokeWidth="2.5" strokeLinecap="round" />
         </>
       )}
       {motif === "mehfil" && (
         <>
-          {/* Chandelier / Starburst */}
-          <path d="M60 22 L66 48 L92 54 L66 60 L60 88 L54 60 L28 54 L54 48 Z" fill="#FDE68A" fillOpacity="0.9" />
-          <circle cx="60" cy="54" r="6" fill="#9F1239" />
+          <path d="M60 22 L66 48 L92 54 L66 60 L60 88 L54 60 L28 54 L54 48 Z" fill="#F6E4B4" fillOpacity="0.92" />
+          <circle cx="60" cy="54" r="6" fill="#8F1D3A" />
         </>
       )}
     </svg>
@@ -177,15 +169,15 @@ export function RajputPalaceSkyline({ className = "" }: { className?: string }) 
 }
 
 const ROSE_PETALS = [
-  { left: "7%", delay: "0s", duration: "13s", color: "#E11D48" },
-  { left: "16%", delay: "3.2s", duration: "15s", color: "#F59E0B" },
-  { left: "26%", delay: "1.4s", duration: "14s", color: "#FDE68A" },
-  { left: "38%", delay: "4.6s", duration: "16s", color: "#BE123C" },
-  { left: "51%", delay: "2.1s", duration: "13.5s", color: "#FB7185" },
-  { left: "63%", delay: "5.2s", duration: "15.5s", color: "#FACC15" },
-  { left: "75%", delay: "0.9s", duration: "14.5s", color: "#E11D48" },
-  { left: "86%", delay: "3.8s", duration: "16s", color: "#FDE68A" },
-  { left: "94%", delay: "2.5s", duration: "13s", color: "#BE123C" },
+  { left: "7%", delay: "0s", duration: "13s", color: "#DFBD69" },
+  { left: "16%", delay: "3.2s", duration: "15s", color: "#9F1239" },
+  { left: "26%", delay: "1.4s", duration: "14s", color: "#F6E4B4" },
+  { left: "38%", delay: "4.6s", duration: "16s", color: "#8F1D3A" },
+  { left: "51%", delay: "2.1s", duration: "13.5s", color: "#F2D5DF" },
+  { left: "63%", delay: "5.2s", duration: "15.5s", color: "#DFBD69" },
+  { left: "75%", delay: "0.9s", duration: "14.5s", color: "#9F1239" },
+  { left: "86%", delay: "3.8s", duration: "16s", color: "#F6E4B4" },
+  { left: "94%", delay: "2.5s", duration: "13s", color: "#DFBD69" },
 ];
 
 export function RosePetalDrift({ active }: { active: boolean }) {
