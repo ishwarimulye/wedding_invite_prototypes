@@ -1,0 +1,248 @@
+@import "tailwindcss";
+
+:root {
+  --palace-burgundy: #4a0916;
+  --imperial-crimson: #7f1d1d;
+  --velvet-rose: #881337;
+  --royal-emerald: #0d3b2e;
+  --antique-gold: #d4af37;
+  --champagne-gold: #fde68a;
+  --rosewater-ivory: #fbf2e3;
+  --sandstone-ink: #2c100b;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--palace-burgundy);
+  color: var(--rosewater-ivory);
+  font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+body.locked {
+  overflow: hidden;
+}
+
+.font-display {
+  font-family: var(--font-display), Georgia, serif;
+}
+
+.font-editorial {
+  font-family: var(--font-editorial), Georgia, serif;
+}
+
+.font-devanagari {
+  font-family: var(--font-devanagari), Georgia, serif;
+}
+
+/* ------------------------------------------------------------------ */
+/* Royal Cardless Palace Surfaces                                     */
+/* ------------------------------------------------------------------ */
+
+.surface-palace-burgundy {
+  background-color: #4a0916;
+  background-image:
+    radial-gradient(ellipse 75% 45% at 50% 0%, rgba(212, 175, 55, 0.16) 0%, transparent 70%),
+    radial-gradient(ellipse 55% 50% at 15% 75%, rgba(159, 18, 57, 0.35) 0%, transparent 72%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='none'%3E%3Cpath d='M48 6 L90 48 L48 90 L6 48 Z' stroke='%23d4af37' stroke-opacity='0.12' stroke-width='0.85'/%3E%3Ccircle cx='48' cy='48' r='18' stroke='%23fde68a' stroke-opacity='0.1' stroke-width='0.85'/%3E%3Ccircle cx='48' cy='48' r='3' fill='%23d4af37' fill-opacity='0.18'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: auto, auto, 96px 96px;
+}
+
+.surface-royal-emerald {
+  background-color: #0d3b2e;
+  background-image:
+    radial-gradient(ellipse 75% 45% at 80% 10%, rgba(212, 175, 55, 0.15) 0%, transparent 70%),
+    radial-gradient(ellipse 65% 50% at 15% 85%, rgba(17, 94, 89, 0.32) 0%, transparent 72%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='88' height='88' viewBox='0 0 88 88'%3E%3Cg fill='none'%3E%3Ccircle cx='44' cy='44' r='24' stroke='%23d4af37' stroke-opacity='0.13' stroke-width='0.85'/%3E%3Cpath d='M44 16 C49 30 49 34 44 44 C39 34 39 30 44 16 Z' stroke='%23fde68a' stroke-opacity='0.11' stroke-width='0.85'/%3E%3Cpath d='M44 72 C49 58 49 54 44 44 C39 54 39 58 44 72 Z' stroke='%23fde68a' stroke-opacity='0.11' stroke-width='0.85'/%3E%3Ccircle cx='44' cy='44' r='2.5' fill='%23d4af37' fill-opacity='0.22'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: auto, auto, 88px 88px;
+}
+
+.surface-rosewater-ivory {
+  background-color: #fbf2e3;
+  color: #2c100b;
+  background-image:
+    radial-gradient(ellipse 80% 45% at 50% 0%, rgba(212, 175, 55, 0.14) 0%, transparent 70%),
+    radial-gradient(ellipse 65% 50% at 88% 85%, rgba(159, 18, 57, 0.08) 0%, transparent 72%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='92' height='92' viewBox='0 0 92 92'%3E%3Cg fill='none'%3E%3Cpath d='M46 10 L82 46 L46 82 L10 46 Z' stroke='%23b45309' stroke-opacity='0.09' stroke-width='0.85'/%3E%3Ccircle cx='46' cy='46' r='16' stroke='%239f1239' stroke-opacity='0.08' stroke-width='0.85'/%3E%3Ccircle cx='46' cy='46' r='2.5' fill='%23d97706' fill-opacity='0.16'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: auto, auto, 92px 92px;
+}
+
+/* Cusped Rajput Jharokha Arch Frame */
+.jharokha-arch {
+  border-top-left-radius: 50% 34%;
+  border-top-right-radius: 50% 34%;
+  border-bottom-left-radius: 1rem;
+  border-bottom-right-radius: 1rem;
+}
+
+.gold-hairline {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(212, 175, 55, 0.65) 25%,
+    rgba(253, 230, 138, 0.95) 50%,
+    rgba(212, 175, 55, 0.65) 75%,
+    transparent 100%
+  );
+}
+
+/* ================= PALACE DARWAZA ROYAL DOOR REVEAL ================= */
+.palace-gate-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  overflow: hidden;
+  perspective: 1800px;
+  transition: opacity 0.9s ease;
+}
+
+.palace-gate-overlay.gone {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.palace-door {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50.4%;
+  transition: transform 1.35s cubic-bezier(0.68, 0, 0.22, 1);
+  background:
+    radial-gradient(circle at 50% 35%, rgba(212, 175, 55, 0.14), transparent 60%),
+    repeating-linear-gradient(
+      0deg,
+      rgba(212, 175, 55, 0.06) 0px,
+      rgba(212, 175, 55, 0.06) 2px,
+      transparent 2px,
+      transparent 64px
+    ),
+    linear-gradient(170deg, #5e0d1d 0%, #3e0712 60%, #240309 100%);
+}
+
+.palace-door-left {
+  left: 0;
+  transform-origin: left center;
+  border-right: 3px solid #d4af37;
+  box-shadow: inset -20px 0 50px rgba(0, 0, 0, 0.45);
+}
+
+.palace-door-right {
+  right: 0;
+  transform-origin: right center;
+  border-left: 3px solid #d4af37;
+  box-shadow: inset 20px 0 50px rgba(0, 0, 0, 0.45);
+}
+
+.palace-gate-overlay.opening .palace-door-left {
+  transform: rotateY(-102deg);
+}
+
+.palace-gate-overlay.opening .palace-door-right {
+  transform: rotateY(102deg);
+}
+
+.palace-gate-overlay.opening .palace-crest {
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.82);
+}
+
+.palace-crest {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 65;
+  transition: opacity 0.55s ease, transform 0.65s ease;
+}
+
+/* Rose Petals & Golden Dust Drift */
+@keyframes roseDrift {
+  0% {
+    transform: translate3d(0, -10vh, 0) rotate(0deg);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.92;
+  }
+  88% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: translate3d(40px, 108vh, 0) rotate(330deg);
+    opacity: 0;
+  }
+}
+
+.animate-rose-petal {
+  animation-name: roseDrift;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+@keyframes goldPulse {
+  0% {
+    opacity: 0.9;
+    transform: scale(0.92);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.36);
+  }
+}
+
+.crest-pulse::before {
+  content: "";
+  position: absolute;
+  inset: -14px;
+  border-radius: 9999px;
+  border: 1.5px solid rgba(253, 230, 138, 0.75);
+  animation: goldPulse 2.2s ease-out infinite;
+}
+
+/* Scroll reveal */
+.reveal-up {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.85s ease, transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-up.in-view {
+  opacity: 1;
+  transform: none;
+}
+
+/* Floating Shehnai Music Button */
+.royal-music-fab {
+  z-index: 80;
+  cursor: pointer;
+  background: radial-gradient(circle at 35% 30%, #9f1239, #4a0916);
+  color: #fde68a;
+  border: 0;
+  border-radius: 50%;
+  width: 52px;
+  height: 52px;
+  display: grid;
+  place-items: center;
+  position: fixed;
+  bottom: 22px;
+  right: 22px;
+  box-shadow: 0 14px 30px -8px rgba(0, 0, 0, 0.75), inset 0 0 0 1.5px rgba(212, 175, 55, 0.8);
+  transition: transform 0.3s ease, opacity 0.4s ease;
+}
+
+.royal-music-fab:hover {
+  transform: scale(1.08);
+}
+
+.royal-music-fab.playing::after {
+  content: "";
+  border: 1.5px solid rgba(253, 230, 138, 0.8);
+  border-radius: 50%;
+  animation: goldPulse 1.8s ease-out infinite;
+  position: absolute;
+  inset: -6px;
+}
