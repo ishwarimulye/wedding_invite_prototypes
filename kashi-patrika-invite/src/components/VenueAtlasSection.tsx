@@ -1,29 +1,26 @@
 "use client";
 
-import React, { useState } from "react";
+import React from "react";
 import Image from "next/image";
-import { Compass, ExternalLink } from "lucide-react";
+import { ExternalLink } from "lucide-react";
 import { COUPLE_DETAILS, VENUE_LOGISTICS } from "@/data/kashiData";
 
 export default function VenueAtlasSection() {
-  const [activeTab, setActiveTab] = useState(0);
-  const current = VENUE_LOGISTICS[activeTab];
-
   return (
     <section
       id="venue"
-      className="relative bg-[#0B2E36] text-[#FAF0E1] py-20 sm:py-28 lg:py-32 overflow-hidden"
+      className="relative bg-[#ECE3D3] text-[#1A1412] pt-24 sm:pt-32 pb-24 sm:pb-32 overflow-hidden"
     >
       <div className="max-w-7xl mx-auto px-6 sm:px-10 lg:px-14">
-        <div className="reveal-up flex flex-col md:flex-row md:items-end md:justify-between gap-6 pb-10 border-b border-[#D4A359]/25">
+        <div className="reveal-up flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-12">
           <div>
-            <p className="text-xs uppercase tracking-[0.32em] text-[#F0CA86] mb-2">
-              Chapter VI · काशी घाट एवं स्थान
+            <p className="text-[11px] uppercase tracking-[0.34em] text-[#3E0B16] mb-3">
+              The Royal Venue · काशी राजमहल
             </p>
-            <h2 className="font-bodoni text-4xl sm:text-6xl leading-[0.95]">
-              BrijRama Palace{" "}
-              <span className="font-instrument italic font-normal text-[#F0CA86]">
-                &amp; Darbhanga Ghat
+            <h2 className="font-royal text-4xl sm:text-6xl leading-[1.02] text-[#1A1412]">
+              BrijRama Palace,{" "}
+              <span className="font-serif-editorial italic font-normal text-[#3E0B16]">
+                Est. 1812
               </span>
             </h2>
           </div>
@@ -32,69 +29,52 @@ export default function VenueAtlasSection() {
             href="https://maps.google.com/?q=BrijRama+Palace+Darbhanga+Ghat+Varanasi"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2.5 text-xs uppercase tracking-[0.24em] text-[#F0CA86] border-b border-[#D4A359]/60 pb-1.5 hover:text-[#FFF8EC] transition self-start md:self-auto"
+            className="inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.26em] text-[#3E0B16] border-b border-[#3E0B16]/45 pb-1 hover:opacity-75 transition self-start md:self-auto"
           >
-            <Compass className="w-4 h-4" />
-            Open Ghat Coordinates
+            View Palace Coordinates
             <ExternalLink className="w-3.5 h-3.5" />
           </a>
         </div>
+      </div>
 
-        {/* Full-bleed Architectural Illustration & Open Logistics Strip */}
-        <div className="pt-12 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-          <div className="lg:col-span-7">
-            <div className="relative aspect-[16/10] dome-arch overflow-hidden shadow-[0_28px_70px_rgba(0,0,0,0.5)] ring-1 ring-[#D4A359]/45">
-              <Image
-                src="/images/venue-brijrama-palace.webp"
-                alt="Architectural gouache painting of BrijRama Palace on Darbhanga Ghat in Varanasi"
-                fill
-                className="object-cover"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#071E24]/75 via-transparent to-transparent" />
-              <div className="absolute bottom-5 left-6 right-6 flex flex-wrap items-center justify-between gap-2 text-xs uppercase tracking-[0.22em] text-[#F0CA86]">
-                <span>25°18′19″N · 83°00′35″E</span>
-                <span>{COUPLE_DETAILS.venueCity}</span>
-              </div>
-            </div>
-          </div>
+      {/* Full-Width Unframed Architectural Palace Elevation */}
+      <div className="relative w-full h-[46vh] sm:h-[58vh] lg:h-[66vh] overflow-hidden bg-[#D9CEBA]">
+        <Image
+          src="/images/venue-brijrama-palace.webp"
+          alt="BrijRama Palace rising above the sandstone steps of Darbhanga Ghat in Varanasi"
+          fill
+          className="object-cover"
+        />
+      </div>
 
-          {/* Open Logistics Column (Zero Cards) */}
-          <div className="lg:col-span-5 space-y-7">
-            <p className="font-instrument italic text-2xl sm:text-3xl text-[#F0CA86] leading-snug">
-              Built in 1812 in warm Chunar sandstone, perched directly above the sacred steps of Darbhanga Ghat.
-            </p>
-
-            {/* Interactive Travel Switcher Tabs */}
-            <div className="flex flex-wrap gap-5 border-b border-[#D4A359]/25 pb-3">
-              {VENUE_LOGISTICS.map((item, idx) => (
-                <button
-                  key={item.id}
-                  type="button"
-                  onClick={() => setActiveTab(idx)}
-                  className={`text-xs uppercase tracking-[0.2em] pb-2 -mb-3.5 border-b-2 transition cursor-pointer ${
-                    idx === activeTab
-                      ? "border-[#F0CA86] text-[#FAF0E1] font-semibold"
-                      : "border-transparent text-[#8DA9AF] hover:text-[#EADBC8]"
-                  }`}
-                >
+      {/* Clean 3-Column Hospitality Ledger below Elevation */}
+      <div className="max-w-7xl mx-auto px-6 sm:px-10 lg:px-14 pt-14">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-10 lg:gap-14">
+          {VENUE_LOGISTICS.map((item) => (
+            <div
+              key={item.label}
+              className="border-t border-[#1A1412]/20 pt-5 space-y-2.5"
+            >
+              <div className="flex items-baseline justify-between gap-2">
+                <span className="text-[10px] uppercase tracking-[0.28em] text-[#3E0B16] font-semibold">
                   {item.label}
-                </button>
-              ))}
-            </div>
-
-            <div className="space-y-3 pt-1">
-              <p className="text-[11px] uppercase tracking-[0.26em] text-[#D4A359]">
-                {current.timing}
-              </p>
-              <h3 className="font-bodoni text-2xl sm:text-3xl text-[#FAF0E1]">
-                {current.headline}
+                </span>
+                <span className="text-[10px] uppercase tracking-[0.2em] text-[#5C5048]">
+                  {item.timing}
+                </span>
+              </div>
+              <h3 className="font-royal text-xl sm:text-2xl text-[#1A1412]">
+                {item.headline}
               </h3>
-              <p className="text-sm sm:text-base leading-relaxed text-[#D4E1E3]">
-                {current.detail}
+              <p className="text-sm leading-relaxed text-[#463B34]">
+                {item.detail}
               </p>
             </div>
-          </div>
+          ))}
         </div>
+        <p className="mt-10 text-center text-[11px] uppercase tracking-[0.3em] text-[#5C5048]">
+          {COUPLE_DETAILS.venueName} · {COUPLE_DETAILS.venueCity}
+        </p>
       </div>
     </section>
   );

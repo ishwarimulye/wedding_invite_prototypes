@@ -1,9 +1,8 @@
 "use client";
 
 import React, { useState } from "react";
-import Image from "next/image";
 import { COUPLE_DETAILS } from "@/data/kashiData";
-import { DeepamVesselSvg, KashiMonogramCrest } from "./KashiArtworks";
+import { RoyalMonogramCrest } from "./KashiArtworks";
 
 interface DeepamOpeningOverlayProps {
   opened: boolean;
@@ -14,100 +13,70 @@ export default function DeepamOpeningOverlay({
   opened,
   onOpen,
 }: DeepamOpeningOverlayProps) {
-  const [launching, setLaunching] = useState(false);
+  const [parting, setParting] = useState(false);
 
-  function handleLaunchDeepam() {
-    if (launching || opened) return;
-    setLaunching(true);
+  function handleEnter() {
+    if (parting || opened) return;
+    setParting(true);
     setTimeout(() => {
       onOpen();
-    }, 950);
+    }, 850);
   }
 
   return (
     <div
-      className={`fixed inset-0 z-50 flex flex-col items-center justify-between overflow-hidden bg-[#061A20] text-[#FAF0E1] transition-all duration-1000 ${
-        opened
-          ? "pointer-events-none opacity-0 scale-105"
-          : "opacity-100 scale-100"
+      className={`fixed inset-0 z-50 overflow-hidden transition-opacity duration-700 ${
+        opened ? "pointer-events-none opacity-0" : "opacity-100"
       }`}
       aria-hidden={opened}
     >
-      {/* Dimly lit twilight Kashi backdrop */}
-      <div className="absolute inset-0">
-        <Image
-          src="/images/hero-kashi-ghat.webp"
-          alt="Twilight Kashi Ganga Ghats"
-          fill
-          priority
-          className={`object-cover transition-all duration-1000 ${
-            launching ? "opacity-45 scale-105" : "opacity-25 scale-100"
-          }`}
-        />
-        <div className="absolute inset-0 bg-gradient-to-b from-[#061A20]/90 via-[#071E24]/78 to-[#041216]/95" />
-      </div>
+      {/* Left Velvet Gate Panel */}
+      <div
+        className={`absolute inset-y-0 left-0 w-1/2 bg-[#080D16] border-r border-[#C59B4E]/20 transition-transform duration-1000 ease-[cubic-bezier(0.77,0,0.175,1)] ${
+          parting ? "-translate-x-full" : "translate-x-0"
+        }`}
+      />
+      {/* Right Velvet Gate Panel */}
+      <div
+        className={`absolute inset-y-0 right-0 w-1/2 bg-[#080D16] border-l border-[#C59B4E]/20 transition-transform duration-1000 ease-[cubic-bezier(0.77,0,0.175,1)] ${
+          parting ? "translate-x-full" : "translate-x-0"
+        }`}
+      />
 
-      {/* Banarasi Zari Border Top */}
-      <div className="relative z-10 w-full">
-        <div className="zari-loom-trim w-full" />
-        <div className="pt-6 text-center px-4">
-          <p className="font-devanagari text-sm sm:text-base tracking-[0.22em] text-[#F0CA86]">
-            ॐ श्री गणेशाय नमः · काशी शुभ विवाह पत्रिका
-          </p>
-        </div>
-      </div>
-
-      {/* Centerpiece Invitation Crest & Couple */}
-      <div className="relative z-10 flex flex-col items-center text-center px-6 max-w-2xl mx-auto">
-        <KashiMonogramCrest light className="w-16 h-16 sm:w-20 sm:h-20 mb-5" />
-
-        <p className="text-[11px] sm:text-xs uppercase tracking-[0.38em] text-[#D4A359] mb-4">
-          {COUPLE_DETAILS.datesDisplay} · {COUPLE_DETAILS.venueCity}
+      {/* Centered Royal Seal & Invitation */}
+      <div
+        className={`relative z-10 h-full flex flex-col items-center justify-center text-center px-6 transition-all duration-700 ${
+          parting ? "opacity-0 scale-95" : "opacity-100 scale-100"
+        }`}
+      >
+        <p className="font-devanagari text-sm sm:text-base tracking-[0.26em] text-[#C59B4E] mb-8">
+          ॐ श्री गणेशाय नमः
         </p>
 
-        <h1 className="font-bodoni text-5xl sm:text-7xl md:text-[5.25rem] leading-[0.95] tracking-tight text-[#FAF0E1]">
+        <RoyalMonogramCrest className="w-20 h-20 sm:w-24 sm:h-24 mb-8" />
+
+        <p className="text-[11px] uppercase tracking-[0.42em] text-[#C59B4E] mb-4">
+          {COUPLE_DETAILS.datesDisplay} · Varanasi
+        </p>
+
+        <h1 className="font-royal text-4xl sm:text-6xl md:text-7xl tracking-[0.06em] text-[#F6F0E4]">
           {COUPLE_DETAILS.bride}
-          <span className="block sm:inline font-instrument italic font-normal text-[#F0CA86] text-4xl sm:text-6xl mx-3">
+          <span className="font-serif-editorial italic font-normal text-[#E5CA8E] mx-3 sm:mx-5 text-4xl sm:text-6xl">
             &amp;
           </span>
           {COUPLE_DETAILS.groom}
         </h1>
 
-        <p className="font-instrument italic text-xl sm:text-2xl text-[#E5D5BE] mt-5 max-w-md leading-relaxed">
-          “Offer a floating deepam onto the twilight Ganga to unroll our sacred wedding scroll.”
+        <p className="font-serif-editorial italic text-xl sm:text-2xl text-[#D8CEBE] mt-5 max-w-md">
+          The Upadhyay &amp; Mishra families request the honour of your presence at BrijRama Palace.
         </p>
-      </div>
-
-      {/* Interactive Deepam River Launch */}
-      <div className="relative z-10 w-full pb-10 sm:pb-14 pt-4 flex flex-col items-center">
-        {/* Shimmering Ganga Water Horizon */}
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-[#031217] via-[#0B2E36]/45 to-transparent" />
-        <div className="pointer-events-none absolute inset-x-8 bottom-12 h-px bg-gradient-to-r from-transparent via-[#F0CA86]/45 to-transparent animate-river-shimmer" />
 
         <button
           type="button"
-          onClick={handleLaunchDeepam}
-          className="group relative flex flex-col items-center focus:outline-none cursor-pointer"
-          aria-label="Offer Deepam and open wedding invitation"
+          onClick={handleEnter}
+          className="mt-12 inline-flex items-center gap-3 px-9 py-3.5 rounded-full border border-[#C59B4E]/70 text-xs uppercase tracking-[0.32em] text-[#F6F0E4] transition duration-300 hover:bg-[#3E0B16] hover:border-[#E5CA8E] cursor-pointer"
         >
-          <div
-            className={`transition-all duration-1000 ease-out ${
-              launching
-                ? "translate-y-16 scale-75 opacity-0"
-                : "animate-float-diya group-hover:scale-105"
-            }`}
-          >
-            <DeepamVesselSvg lit className="w-28 h-28 sm:w-32 sm:h-32" />
-          </div>
-
-          <span
-            className={`mt-2 inline-flex items-center gap-3 px-7 py-3 rounded-full border border-[#D4A359]/60 bg-[#0B2E36]/80 backdrop-blur-sm text-xs sm:text-sm uppercase tracking-[0.26em] text-[#F7E8CF] transition-all duration-300 group-hover:bg-[#9E221B] group-hover:border-[#F0CA86] group-hover:shadow-[0_0_32px_rgba(240,202,134,0.35)] ${
-              launching ? "opacity-0 translate-y-2" : "opacity-100"
-            }`}
-          >
-            <span className="w-1.5 h-1.5 rounded-full bg-[#F0CA86] animate-pulse" />
-            {launching ? "Offering Deepam..." : "Offer Deepam & Enter"}
-          </span>
+          Unseal Invitation
         </button>
       </div>
     </div>

@@ -1,41 +1,43 @@
 import React from "react";
 import { ArrowUp } from "lucide-react";
 import { COUPLE_DETAILS } from "@/data/kashiData";
-import { DeepamVesselSvg } from "./KashiArtworks";
+import { RoyalMonogramCrest } from "./KashiArtworks";
 
 export default function ClosingSection() {
   return (
-    <footer className="relative bg-[#041317] text-[#FAF0E1] pt-20 pb-14 overflow-hidden border-t border-[#D4A359]/30">
-      <div className="max-w-4xl mx-auto px-6 text-center space-y-6">
-        <div className="flex justify-center animate-float-diya">
-          <DeepamVesselSvg lit className="w-20 h-20" />
+    <footer className="relative bg-[#060910] text-[#F6F0E4] py-20 sm:py-24 border-t border-[#C59B4E]/20">
+      <div className="max-w-3xl mx-auto px-6 text-center space-y-6">
+        <div className="flex justify-center">
+          <RoyalMonogramCrest className="w-16 h-16" />
         </div>
 
-        <p className="font-devanagari text-2xl sm:text-3xl text-[#F0CA86]">
+        <p className="font-devanagari text-2xl sm:text-3xl text-[#E5CA8E]">
           सौभाग्यवती भव · शुभमस्तु
         </p>
 
-        <h2 className="font-bodoni text-3xl sm:text-5xl text-[#FAF0E1]">
+        <h2 className="font-royal text-3xl sm:text-5xl tracking-[0.06em] text-[#F6F0E4]">
           {COUPLE_DETAILS.bride}{" "}
-          <span className="font-instrument italic text-[#F0CA86]">&amp;</span>{" "}
+          <span className="font-serif-editorial italic font-normal text-[#E5CA8E]">
+            &amp;
+          </span>{" "}
           {COUPLE_DETAILS.groom}
         </h2>
 
-        <p className="font-instrument italic text-xl text-[#D4E1E3] max-w-lg mx-auto">
-          With love &amp; anticipation, the Upadhyay &amp; Mishra families await you by the sacred waters of Kashi.
+        <p className="font-serif-editorial italic text-xl text-[#CFC4B2] max-w-lg mx-auto">
+          With warmth and anticipation, the Upadhyay &amp; Mishra families await your presence in Varanasi.
         </p>
 
         <div className="pt-4">
           <a
             href="#hero"
-            className="inline-flex items-center gap-2 rounded-full border border-[#D4A359]/50 px-5 py-2.5 text-[11px] uppercase tracking-[0.24em] text-[#F0CA86] hover:bg-[#9E221B] hover:text-[#FAF0E1] transition"
+            className="inline-flex items-center gap-2 rounded-full border border-[#C59B4E]/45 px-6 py-2.5 text-[10px] uppercase tracking-[0.26em] text-[#E5CA8E] hover:bg-[#3E0B16] hover:text-[#F6F0E4] transition"
           >
             <ArrowUp className="w-3.5 h-3.5" />
-            Return to Ghat Horizon
+            Return to Top
           </a>
         </div>
 
-        <p className="pt-6 text-[10px] uppercase tracking-[0.3em] text-[#6B8B92]">
+        <p className="pt-6 text-[10px] uppercase tracking-[0.3em] text-[#7D7468]">
           {COUPLE_DETAILS.datesDisplay} · {COUPLE_DETAILS.venueName} · {COUPLE_DETAILS.venueCity}
         </p>
       </div>

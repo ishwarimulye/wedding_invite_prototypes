@@ -2,20 +2,14 @@
 
 import React, { useState } from "react";
 import Image from "next/image";
-import { CalendarPlus, Clock, MapPin, Sparkles } from "lucide-react";
-import {
-  CEREMONIES,
-  CeremonyEvent,
-  COUPLE_DETAILS,
-  PANCHANG_DAYS,
-} from "@/data/kashiData";
-import { VivahMandapArtwork } from "./KashiArtworks";
+import { CalendarPlus, Clock, MapPin } from "lucide-react";
+import { CEREMONIES, CeremonyEvent, COUPLE_DETAILS } from "@/data/kashiData";
 
 function downloadCeremonyIcs(ev: CeremonyEvent) {
   const ics = [
     "BEGIN:VCALENDAR",
     "VERSION:2.0",
-    "PRODID:-//NandiniAndAgastya//KashiPatrika//EN",
+    "PRODID:-//NandiniAndAgastya//KashiRoyalVivah//EN",
     "BEGIN:VEVENT",
     `UID:${ev.id}@nandiniagastya.in`,
     "DTSTAMP:20261204T120000Z",
@@ -40,225 +34,144 @@ function downloadCeremonyIcs(ev: CeremonyEvent) {
 }
 
 export default function CeremoniesCalendarSection() {
-  const [selectedDay, setSelectedDay] = useState<
-    "all" | "day-1" | "day-2" | "day-3"
-  >("all");
-
-  const visibleCeremonies =
-    selectedDay === "all"
-      ? CEREMONIES
-      : CEREMONIES.filter((c) => c.dayKey === selectedDay);
+  const [selectedIdx, setSelectedIdx] = useState(0);
+  const active = CEREMONIES[selectedIdx];
 
   return (
-    <section id="panchang" className="relative overflow-hidden">
-      {/* Illustrated Wedding Panchang Calendar Header Strip */}
-      <div className="kagzi-grain bg-[#F5EAD8] text-[#1D1410] pt-20 pb-14 sm:pt-28 sm:pb-16">
-        <div className="relative z-10 max-w-7xl mx-auto px-6 sm:px-10 lg:px-14">
-          <div className="reveal-up flex flex-col lg:flex-row lg:items-end lg:justify-between gap-8 pb-10 border-b border-[#C9A87C]/60">
-            <div>
-              <p className="text-xs uppercase tracking-[0.32em] text-[#9E221B] font-semibold mb-2">
-                Chapter IV · शुभ मुहूर्त पंचांग
-              </p>
-              <h2 className="font-bodoni text-4xl sm:text-6xl lg:text-[4.25rem] leading-[0.95] text-[#0B2E36]">
-                Three Days of{" "}
-                <span className="font-instrument italic font-normal text-[#9E221B]">
-                  Sacred Celebration
-                </span>
-              </h2>
-            </div>
-
-            <p className="font-instrument italic text-xl sm:text-2xl text-[#46362C] max-w-md">
-              Follow the lunar Panchang from turmeric morning courts to twilight Bajra boats along Darbhanga Ghat.
+    <section
+      id="panchang"
+      className="relative bg-[#3E0B16] text-[#F6F0E4] py-24 sm:py-32 lg:py-36 overflow-hidden"
+    >
+      <div className="max-w-7xl mx-auto px-6 sm:px-10 lg:px-14">
+        <div className="reveal-up flex flex-col md:flex-row md:items-end md:justify-between gap-6 pb-12 border-b border-[#C59B4E]/25">
+          <div>
+            <p className="text-[11px] uppercase tracking-[0.34em] text-[#E5CA8E] mb-3">
+              The Royal Calendar · शुभ उत्सव
             </p>
+            <h2 className="font-royal text-4xl sm:text-6xl leading-[1.02]">
+              Three Days at{" "}
+              <span className="font-serif-editorial italic font-normal text-[#E5CA8E]">
+                the Palace
+              </span>
+            </h2>
           </div>
+          <p className="font-serif-editorial italic text-xl sm:text-2xl text-[#E3D5C3] max-w-md">
+            Select any gathering from the royal itinerary to inspect timings, dress palette, and venue terrace.
+          </p>
+        </div>
 
-          {/* Interactive 3-Day Panchang Bar (Open Editorial Columns, No Cards) */}
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8 pt-8">
-            <button
-              type="button"
-              onClick={() => setSelectedDay("all")}
-              className={`text-left pb-4 border-b-2 transition cursor-pointer ${
-                selectedDay === "all"
-                  ? "border-[#9E221B] text-[#1D1410]"
-                  : "border-[#C9A87C]/35 text-[#6D5647] hover:text-[#1D1410]"
-              }`}
-            >
-              <span className="text-[10px] uppercase tracking-[0.28em] block">
-                Full Scroll
-              </span>
-              <span className="font-bodoni text-2xl sm:text-3xl block mt-1">
-                All Celebrations
-              </span>
-              <span className="font-instrument italic text-base text-[#9E221B] block">
-                21 – 23 Feb · Four Gatherings
-              </span>
-            </button>
-
-            {PANCHANG_DAYS.map((day) => {
-              const active = selectedDay === day.key;
+        {/* Interactive Asymmetric Royal Calendar Ledger (No Repetitive Stacked Bands) */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 pt-12 sm:pt-16 items-start">
+          {/* Left 5 Cols: Interactive Itinerary List */}
+          <div className="lg:col-span-5 divide-y divide-[#C59B4E]/20 border-t border-b border-[#C59B4E]/20">
+            {CEREMONIES.map((ev, idx) => {
+              const isSelected = idx === selectedIdx;
               return (
                 <button
-                  key={day.key}
+                  key={ev.id}
                   type="button"
-                  onClick={() => setSelectedDay(day.key)}
-                  className={`text-left pb-4 border-b-2 transition cursor-pointer ${
-                    active
-                      ? "border-[#9E221B] text-[#1D1410]"
-                      : "border-[#C9A87C]/35 text-[#6D5647] hover:text-[#1D1410]"
+                  onClick={() => setSelectedIdx(idx)}
+                  className={`w-full text-left py-6 transition-all duration-300 cursor-pointer flex items-start gap-5 ${
+                    isSelected ? "opacity-100" : "opacity-55 hover:opacity-85"
                   }`}
                 >
-                  <span className="text-[10px] uppercase tracking-[0.28em] block">
-                    {day.day} · {day.tithi}
+                  <span
+                    className={`font-royal text-2xl sm:text-3xl leading-none pt-1 ${
+                      isSelected ? "text-[#E5CA8E]" : "text-[#C59B4E]/60"
+                    }`}
+                  >
+                    {ev.number}
                   </span>
-                  <span className="font-bodoni text-2xl sm:text-3xl block mt-1">
-                    {day.date}
-                  </span>
-                  <span className="font-instrument italic text-base text-[#0B2E36] block">
-                    {day.mood}
-                  </span>
+                  <div className="space-y-1 flex-1">
+                    <p className="text-[10px] uppercase tracking-[0.26em] text-[#E5CA8E]">
+                      {ev.dayLabel} · {ev.timeRange}
+                    </p>
+                    <h3 className="font-royal text-xl sm:text-2xl text-[#F6F0E4]">
+                      {ev.title}
+                    </h3>
+                    <p className="font-serif-editorial italic text-lg text-[#D8C7B2]">
+                      {ev.venueArea}
+                    </p>
+                  </div>
                 </button>
               );
             })}
           </div>
-        </div>
-      </div>
 
-      {/* Edge-to-Edge Full-Width Tonal Ceremony Spreads (Zero Cards) */}
-      <div>
-        {visibleCeremonies.map((ev, index) => {
-          const isFlipped = index % 2 === 1;
-          const isVivah = ev.id === "baraat-vivah";
+          {/* Right 7 Cols: Active Royal Celebration Showcase */}
+          <div className="lg:col-span-7 space-y-7">
+            <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#29060E]">
+              <Image
+                key={active.image}
+                src={active.image}
+                alt={active.title}
+                fill
+                className="object-cover"
+              />
+            </div>
 
-          return (
-            <article
-              key={ev.id}
-              style={{ backgroundColor: ev.bgHex, color: ev.textHex }}
-              className="relative py-16 sm:py-24 lg:py-28 overflow-hidden"
-            >
-              <div className="max-w-7xl mx-auto px-6 sm:px-10 lg:px-14">
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
-                  {/* Visual Column */}
-                  <div
-                    className={`lg:col-span-6 ${
-                      isFlipped ? "lg:order-2" : "lg:order-1"
-                    }`}
-                  >
-                    <div className="relative aspect-[4/3] jharokha-arch overflow-hidden shadow-[0_24px_60px_rgba(0,0,0,0.32)] ring-1 ring-white/20">
-                      <Image
-                        src={ev.image}
-                        alt={ev.title}
-                        fill
-                        className="object-cover"
-                      />
-                      {isVivah && (
-                        <>
-                          <div className="absolute inset-0 bg-[#4A0D0C]/40" />
-                          <div className="absolute inset-0 flex items-end justify-center p-2 sm:p-4">
-                            <VivahMandapArtwork className="w-full h-full drop-shadow-2xl" />
-                          </div>
-                        </>
-                      )}
-                    </div>
+            <div className="space-y-4">
+              <div className="flex flex-wrap items-center justify-between gap-4">
+                <p className="font-devanagari text-lg text-[#E5CA8E]">
+                  {active.sanskritName}
+                </p>
+                <span className="text-[11px] uppercase tracking-[0.26em] text-[#D8C7B2]">
+                  {active.tithi}
+                </span>
+              </div>
+
+              <h3 className="font-royal text-3xl sm:text-4xl text-[#F6F0E4]">
+                {active.title}
+              </h3>
+
+              <p className="text-base leading-relaxed text-[#E6DAC8]">
+                {active.description}
+              </p>
+
+              <div className="pt-4 border-t border-[#C59B4E]/20 flex flex-wrap items-center justify-between gap-5 text-xs">
+                <div className="space-y-2">
+                  <div className="flex flex-wrap items-center gap-5 text-[#F6F0E4]">
+                    <span className="inline-flex items-center gap-2">
+                      <Clock className="w-3.5 h-3.5 text-[#E5CA8E]" />
+                      {active.timeRange}
+                    </span>
+                    <span className="inline-flex items-center gap-2">
+                      <MapPin className="w-3.5 h-3.5 text-[#E5CA8E]" />
+                      {active.venueArea}
+                    </span>
                   </div>
-
-                  {/* Editorial Typography Column */}
-                  <div
-                    className={`lg:col-span-6 space-y-5 ${
-                      isFlipped ? "lg:order-1" : "lg:order-2"
-                    }`}
-                  >
-                    <div className="flex items-baseline justify-between gap-4 border-b border-current/20 pb-3">
-                      <span
-                        style={{ color: ev.accentHex }}
-                        className="font-bodoni italic text-5xl sm:text-6xl leading-none"
-                      >
-                        {ev.number}
-                      </span>
-                      <div className="text-right">
-                        <p className="text-[11px] uppercase tracking-[0.26em] opacity-85">
-                          {ev.dayLabel}
-                        </p>
-                        <p
-                          style={{ color: ev.mutedHex }}
-                          className="text-xs tracking-[0.18em] uppercase"
-                        >
-                          {ev.tithi}
-                        </p>
-                      </div>
+                  <div className="flex items-center gap-3 pt-1">
+                    <span className="uppercase tracking-[0.2em] text-[#C59B4E]">
+                      Attire:
+                    </span>
+                    <div className="flex items-center gap-1.5">
+                      {active.swatches.map((s) => (
+                        <span
+                          key={s.name}
+                          title={s.name}
+                          style={{ backgroundColor: s.hex }}
+                          className="w-3.5 h-3.5 rounded-full ring-1 ring-white/40"
+                        />
+                      ))}
                     </div>
-
-                    <p
-                      style={{ color: ev.accentHex }}
-                      className="font-devanagari text-lg sm:text-xl"
-                    >
-                      {ev.sanskritName}
-                    </p>
-
-                    <h3 className="font-bodoni text-3xl sm:text-5xl leading-[1.02]">
-                      {ev.title}
-                    </h3>
-
-                    <p
-                      style={{ color: ev.mutedHex }}
-                      className="text-base sm:text-lg leading-relaxed"
-                    >
-                      {ev.description}
-                    </p>
-
-                    {/* Open Typographic Schedule & Attire Lines (No Card Boxes) */}
-                    <div className="pt-2 space-y-3 border-t border-current/20 text-sm">
-                      <div className="flex flex-wrap items-center gap-x-6 gap-y-2 pt-2">
-                        <span className="inline-flex items-center gap-2 font-medium">
-                          <Clock className="w-4 h-4 opacity-80" />
-                          {ev.timeRange}
-                        </span>
-                        <span className="inline-flex items-center gap-2">
-                          <MapPin className="w-4 h-4 opacity-80" />
-                          {ev.venueArea}
-                        </span>
-                      </div>
-
-                      <div className="flex items-center gap-2 text-xs sm:text-sm opacity-90">
-                        <Sparkles className="w-4 h-4 shrink-0" />
-                        <span>{ev.ritualHighlight}</span>
-                      </div>
-
-                      <div className="flex flex-wrap items-center justify-between gap-4 pt-3">
-                        <div className="flex items-center gap-3">
-                          <span className="text-[11px] uppercase tracking-[0.22em] opacity-80">
-                            Attire:
-                          </span>
-                          <div className="flex items-center gap-1.5">
-                            {ev.swatches.map((sw) => (
-                              <span
-                                key={sw.name}
-                                title={sw.name}
-                                style={{ backgroundColor: sw.hex }}
-                                className="w-4 h-4 rounded-full ring-1 ring-white/50 shadow-sm"
-                              />
-                            ))}
-                          </div>
-                          <span className="text-xs sm:text-sm italic font-instrument text-lg">
-                            {ev.attire}
-                          </span>
-                        </div>
-
-                        <button
-                          type="button"
-                          onClick={() => downloadCeremonyIcs(ev)}
-                          className="inline-flex items-center gap-2 rounded-full border border-current/35 px-4 py-2 text-[11px] uppercase tracking-[0.22em] transition hover:bg-black/15 cursor-pointer"
-                        >
-                          <CalendarPlus className="w-3.5 h-3.5" />
-                          Add to Calendar
-                        </button>
-                      </div>
-                    </div>
+                    <span className="font-serif-editorial italic text-lg text-[#E8DFD1]">
+                      {active.attire}
+                    </span>
                   </div>
                 </div>
+
+                <button
+                  type="button"
+                  onClick={() => downloadCeremonyIcs(active)}
+                  className="inline-flex items-center gap-2 rounded-full border border-[#C59B4E]/60 px-5 py-2.5 text-[11px] uppercase tracking-[0.22em] text-[#F6F0E4] hover:bg-[#53101F] transition cursor-pointer"
+                >
+                  <CalendarPlus className="w-3.5 h-3.5 text-[#E5CA8E]" />
+                  Add to Calendar
+                </button>
               </div>
-            </article>
-          );
-        })}
+            </div>
+          </div>
+        </div>
       </div>
     </section>
   );

@@ -121,12 +121,12 @@ export default function BansuriAudioButton({
       type="button"
       onClick={onToggle}
       aria-label={playing ? "Mute ambient Raag Yaman music" : "Play ambient Raag Yaman music"}
-      className="fixed bottom-5 left-5 z-40 inline-flex items-center gap-2.5 rounded-full border border-[#D4A359]/60 bg-[#071E24]/88 backdrop-blur-md px-4 py-2.5 text-xs uppercase tracking-[0.2em] text-[#F5EAD8] shadow-lg transition hover:border-[#F0CA86] hover:bg-[#9E221B] cursor-pointer"
+      className="fixed bottom-5 left-5 z-40 inline-flex items-center gap-2.5 rounded-full border border-[#C59B4E]/50 bg-[#080D16]/88 backdrop-blur-md px-4 py-2.5 text-[10px] uppercase tracking-[0.22em] text-[#F6F0E4] shadow-lg transition hover:border-[#E5CA8E] hover:bg-[#3E0B16] cursor-pointer"
     >
       {playing ? (
-        <Volume2 className="w-3.5 h-3.5 text-[#F0CA86]" />
+        <Volume2 className="w-3.5 h-3.5 text-[#E5CA8E]" />
       ) : (
-        <VolumeX className="w-3.5 h-3.5 text-[#D4A359]" />
+        <VolumeX className="w-3.5 h-3.5 text-[#C59B4E]" />
       )}
       <span className="hidden sm:inline">
         {playing ? "Raag Yaman · On" : "Bansuri Sound"}
