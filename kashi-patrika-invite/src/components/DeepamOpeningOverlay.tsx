@@ -43,7 +43,7 @@ export default function DeepamOpeningOverlay({
         }`}
       />
 
-      {/* Centered Royal Seal & Invitation */}
+      {/* Centered Romantic Storybook Prologue */}
       <div
         className={`relative z-10 h-full flex flex-col items-center justify-center text-center px-6 transition-all duration-700 ${
           parting ? "opacity-0 scale-95" : "opacity-100 scale-100"
@@ -56,7 +56,7 @@ export default function DeepamOpeningOverlay({
         <RoyalMonogramCrest className="w-20 h-20 sm:w-24 sm:h-24 mb-8" />
 
         <p className="text-[11px] uppercase tracking-[0.42em] text-[#C59B4E] mb-4">
-          {COUPLE_DETAILS.datesDisplay} · Varanasi
+          A Kashi Love Story · {COUPLE_DETAILS.datesDisplay}
         </p>
 
         <h1 className="font-royal text-4xl sm:text-6xl md:text-7xl tracking-[0.06em] text-[#F6F0E4]">
@@ -67,8 +67,8 @@ export default function DeepamOpeningOverlay({
           {COUPLE_DETAILS.groom}
         </h1>
 
-        <p className="font-serif-editorial italic text-xl sm:text-2xl text-[#D8CEBE] mt-5 max-w-md">
-          The Upadhyay &amp; Mishra families request the honour of your presence at BrijRama Palace.
+        <p className="font-serif-editorial italic text-xl sm:text-2xl text-[#D8CEBE] mt-5 max-w-lg leading-relaxed">
+          “It began with monsoon rain at Assi Ghat, and now unfolds beside a thousand floating lamps.”
         </p>
 
         <button
@@ -76,7 +76,7 @@ export default function DeepamOpeningOverlay({
           onClick={handleEnter}
           className="mt-12 inline-flex items-center gap-3 px-9 py-3.5 rounded-full border border-[#C59B4E]/70 text-xs uppercase tracking-[0.32em] text-[#F6F0E4] transition duration-300 hover:bg-[#3E0B16] hover:border-[#E5CA8E] cursor-pointer"
         >
-          Unseal Invitation
+          Open Their Story
         </button>
       </div>
     </div>

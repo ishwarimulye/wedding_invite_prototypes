@@ -24,7 +24,7 @@ export default function ClosingSection() {
         </h2>
 
         <p className="font-serif-editorial italic text-xl text-[#CFC4B2] max-w-lg mx-auto">
-          With warmth and anticipation, the Upadhyay &amp; Mishra families await your presence in Varanasi.
+          “And so, beneath the twilight stars of Kashi, their next chapter begins—with you beside them.”
         </p>
 
         <div className="pt-4">
@@ -33,7 +33,7 @@ export default function ClosingSection() {
             className="inline-flex items-center gap-2 rounded-full border border-[#C59B4E]/45 px-6 py-2.5 text-[10px] uppercase tracking-[0.26em] text-[#E5CA8E] hover:bg-[#3E0B16] hover:text-[#F6F0E4] transition"
           >
             <ArrowUp className="w-3.5 h-3.5" />
-            Return to Top
+            Return to Prologue
           </a>
         </div>
 

@@ -15,18 +15,18 @@ export default function SacredRitualsWheel() {
     >
       <div className="max-w-7xl mx-auto px-6 sm:px-10 lg:px-14">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-          {/* Left 5 Cols: Authentic Close-Up Photography of Mauli Ritual */}
+          {/* Left 5 Cols: Hand-painted Gouache Ritual Offerings Plate (No real people) */}
           <div className="lg:col-span-5 space-y-5">
             <div className="relative aspect-[4/5] w-full overflow-hidden bg-[#061813]">
               <Image
-                src="/images/ritual-mauli-hands.webp"
-                alt="Bride tying the sacred crimson mauli thread onto the groom's wrist over antique gold silk"
+                src="/images/story-turmeric-offerings.webp"
+                alt="Hand-painted gouache illustration of hammered brass urlis filled with marigold and rose petals beside golden turmeric ubtan"
                 fill
                 className="object-cover"
               />
             </div>
             <p className="font-serif-editorial italic text-lg text-[#C9D8D1]">
-              Kautuka Bandhanam — tying the sacred crimson thread before the Vedic fire.
+              Brass vessels, rose petals, mango leaves, and golden turmeric — the offerings of a sacred Vedic union.
             </p>
           </div>
 
@@ -34,7 +34,7 @@ export default function SacredRitualsWheel() {
           <div className="lg:col-span-7 space-y-8">
             <div className="space-y-3">
               <p className="text-[11px] uppercase tracking-[0.34em] text-[#E5CA8E]">
-                Sacred Traditions · वैदिक संस्कार
+                Chapter V · Seven Sacred Promises
               </p>
               <h2 className="font-royal text-4xl sm:text-5xl lg:text-6xl leading-[1.02]">
                 Seven Steps{" "}
@@ -44,7 +44,6 @@ export default function SacredRitualsWheel() {
               </h2>
             </div>
 
-            {/* Minimal Numbered Vow Selector */}
             <div className="flex flex-wrap gap-3 border-b border-[#C59B4E]/20 pb-5">
               {VEDIC_RITUALS.map((r, idx) => {
                 const isActive = idx === activeStep;
@@ -65,7 +64,6 @@ export default function SacredRitualsWheel() {
               })}
             </div>
 
-            {/* Active Vow Mantra & Meaning */}
             <div className="space-y-5 pt-2">
               <p className="font-devanagari text-2xl sm:text-3xl text-[#E5CA8E]">
                 {current.sanskrit}

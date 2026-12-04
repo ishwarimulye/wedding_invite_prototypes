@@ -61,14 +61,16 @@ export interface KashiBlessing {
 export const COUPLE_DETAILS = {
   bride: "Nandini",
   brideFull: "Nandini Upadhyay",
+  brideRole: "The Architect of Quiet Courtyards",
   brideParents: "Daughter of Smt. Vasundhara & Pt. Raghavendra Upadhyay",
   brideNote:
-    "Raised amidst Benares classical music mornings and heritage architecture in Kabir Chaura, Nandini restores historic sandstone stepwells across India.",
+    "Raised amidst Benares morning ragas and Chunar stone colonnades in Kabir Chaura, Nandini spends her days restoring ancient stepwells and sunlit palace pavilions.",
   groom: "Agastya",
   groomFull: "Agastya Mishra",
+  groomRole: "The Keeper of Classical Ragas",
   groomParents: "Son of Smt. Sunita & Shri Suryaprakash Mishra",
   groomNote:
-    "Born in Lucknow and drawn to the timeless riverfront acoustics of Varanasi, Agastya designs symphony halls and classical performance spaces.",
+    "Born in Lucknow and forever drawn to the riverfront acoustics of Kashi, Agastya designs symphony spaces where timber, stone, and melody breathe as one.",
   datesDisplay: "21 – 23 February 2027",
   muhurthamDisplay: "Tuesday, 23 February 2027 · Godhuli Bela · 6:18 PM",
   muhurthamIso: "2027-02-23T18:18:00+05:30",
@@ -79,64 +81,64 @@ export const COUPLE_DETAILS = {
 };
 
 export const CHAPTER_RAIL = [
-  { id: "hero", num: "01", label: "Invitation" },
-  { id: "couple", num: "02", label: "The Couple" },
-  { id: "story", num: "03", label: "Chronicle" },
-  { id: "panchang", num: "04", label: "Royal Calendar" },
-  { id: "rituals", num: "05", label: "Sacred Vows" },
-  { id: "venue", num: "06", label: "The Palace" },
-  { id: "gallery", num: "07", label: "Lookbook" },
-  { id: "rsvp", num: "08", label: "RSVP" },
+  { id: "hero", num: "I", label: "Prologue" },
+  { id: "couple", num: "II", label: "Two Souls" },
+  { id: "story", num: "III", label: "Love Story" },
+  { id: "panchang", num: "IV", label: "Celebrations" },
+  { id: "rituals", num: "V", label: "Seven Vows" },
+  { id: "venue", num: "VI", label: "The Palace" },
+  { id: "gallery", num: "VII", label: "Painted Folio" },
+  { id: "rsvp", num: "VIII", label: "Epilogue · RSVP" },
 ];
 
 export const STORY_CHAPTERS: StoryChapter[] = [
   {
     id: "assi-monsoon",
     num: "01",
-    sanskritTag: "प्रथम मिलन",
-    title: "Monsoon Dawn at Assi Ghat",
-    place: "Assi Ghat Steps · Varanasi",
-    season: "Shravan, 2023",
-    quote: "Two earthen kulhads, one shared veranda, and the river awakening in gold.",
+    sanskritTag: "प्रथम मिलन · The First Chapter",
+    title: "Rain Beneath the Sandstone Portico",
+    place: "Assi Ghat Steps · Dawn",
+    season: "Shravan Monsoon, 2023",
+    quote: "Two earthen kulhads, one sudden monsoon shower, and the quiet river awakening in gold.",
     narrative:
-      "Nandini was sketching the weathered Chunar sandstone steps after an early rain while Agastya waited for a morning bajra boat carrying acoustic instruments. A sudden downpour drew them beneath the same carved portico—where spiced cardamom chai stretched ten minutes into three unhurried hours.",
-    image: "/images/hero-kashi-ghat.webp",
+      "She was sketching carved sandstone steps still glistening from dawn rain; he was waiting for a wooden bajra boat carrying sitars for a sunrise recital. When the skies opened above Assi Ghat, both stepped under the same scalloped portico—and three hours of conversation passed before either noticed the rain had stopped.",
+    image: "/images/story-sandstone-boats.webp",
   },
   {
     id: "banaras-letters",
     num: "02",
-    sanskritTag: "पत्र संवाद",
-    title: "Handloom Swatches & Blueprints",
-    place: "Madanpura & Lucknow",
-    season: "Sharad, 2024",
-    quote: "Pressed jasmine tucked between architectural elevations and midnight ragas.",
+    sanskritTag: "पत्र संवाद · Letters Across Cities",
+    title: "Pressed Jasmine & Midnight Ragas",
+    place: "Kabir Chaura & Lucknow",
+    season: "Sharad Autumn, 2024",
+    quote: "Handwritten letters tucked between architectural drawings and Banarasi silk swatches.",
     narrative:
-      "Across cities and seasons of restoration projects, they sent handwritten notes—silk zari cuttings beside acoustic sketches, and playlists of Raag Yaman to keep each other company after dusk.",
-    image: "/images/couple-hands-zardozi.webp",
+      "For a year of long-distance projects, their love lived in envelopes—dried mogra blossoms from evening aarti folded inside architectural blueprints, answered by cassette recordings of Raag Yaman played on quiet verandas.",
+    image: "/images/sangeet-raga-veranda.webp",
   },
   {
     id: "ganga-proposal",
     num: "03",
-    sanskritTag: "संकल्प",
-    title: "Lanterns Across Dashashwamedh",
-    place: "Darbhanga Ghat Pier",
+    sanskritTag: "संकल्प · The River Promise",
+    title: "A Thousand Lanterns at Dashashwamedh",
+    place: "Darbhanga Ghat Pier · Twilight",
     season: "Kartik Purnima, 2025",
-    quote: "Under a thousand drifting deepams, he asked for seven lifetimes.",
+    quote: "When brass deepams turned the dark Ganga into a river of stars, he asked for forever.",
     narrative:
-      "As earthen lamps turned the Ganga into a mirror of stars on Kartik Purnima, Agastya placed an heirloom Kashi gold ring in her palm—anchoring their future to the palace steps where their story first began.",
+      "On the luminous evening of Kartik Purnima, as thousands of earthen lamps drifted downstream past ancient temple spires, Agastya placed an heirloom gold ring in Nandini’s palm and promised a lifetime anchored to the shore where their story began.",
     image: "/images/ganga-diyas-twilight.webp",
   },
   {
     id: "sacred-union",
     num: "04",
-    sanskritTag: "शुभ विवाह",
+    sanskritTag: "शुभ विवाह · Returning Home",
     title: "The Royal Union at BrijRama",
-    place: "BrijRama Palace, Varanasi",
+    place: "BrijRama Palace Courtyard",
     season: "February, 2027",
-    quote: "Two heritage families uniting beneath marble arches and temple bells.",
+    quote: "Now the river that brought them together welcomes every heart they love.",
     narrative:
-      "Now we welcome our dearest friends and elders to the 1812 palace terraces above the Ganga for three days of royal hospitality, classical music, and Vedic marriage vows.",
-    image: "/images/ritual-mauli-hands.webp",
+      "Four years after that monsoon morning, Nandini and Agastya invite you back to the 1812 sandstone terraces of Darbhanga Ghat to turn the next page—three days of turmeric, jasmine, music, and seven sacred vows.",
+    image: "/images/ceremony-mehendi.webp",
   },
 ];
 
@@ -148,10 +150,10 @@ export const CEREMONIES: CeremonyEvent[] = [
     dayLabel: "Sunday, 21 February",
     tithi: "Shukla Dwitiya · Morning",
     sanskritName: "हरिद्रा लेपन एवं पुष्प होली",
-    title: "Kadamba Haldi & Floral Courtyard",
+    title: "The Sunlit Courtyard — Kadamba Haldi",
     dateDisplay: "21 Feb 2027",
     timeRange: "10:15 AM – 1:45 PM",
-    venueArea: "Sunlit Chunar Courtyard · BrijRama Palace",
+    venueArea: "Chunar Sandstone Courtyard · BrijRama Palace",
     attire: "Ivory Chanderi, Marigold Gold & Raw Silk",
     swatches: [
       { name: "Turmeric Gold", hex: "#D69A32" },
@@ -159,7 +161,7 @@ export const CEREMONIES: CeremonyEvent[] = [
       { name: "Saffron", hex: "#C86420" },
     ],
     description:
-      "A sunlit morning of sandalwood ubtan, mango-leaf blessings, and cascades of fresh marigold and rose petals set to live folk shehnai.",
+      "Our story opens in morning sunlight: hammered brass urlis filled with rose petals, fragrant sandalwood and turmeric paste, mango-leaf torans swaying in the breeze, and gentle folk melodies.",
     ritualHighlight: "Saffron thandai, marigold showers & royal Banarasi brunch",
     image: "/images/ceremony-haldi.webp",
     startIso: "20270221T044500Z",
@@ -172,7 +174,7 @@ export const CEREMONIES: CeremonyEvent[] = [
     dayLabel: "Monday, 22 February",
     tithi: "Shukla Tritiya · Afternoon",
     sanskritName: "मेहंदी एवं कजरी उत्सव",
-    title: "Emerald Garden Mehendi & Kajri",
+    title: "The Emerald Veranda — Mehendi & Kajri",
     dateDisplay: "22 Feb 2027",
     timeRange: "1:30 PM – 4:45 PM",
     venueArea: "Tulsi Veranda Overlooking the River",
@@ -183,7 +185,7 @@ export const CEREMONIES: CeremonyEvent[] = [
       { name: "Rose", hex: "#A84452" },
     ],
     description:
-      "Artisanal henna amidst hanging mogra garlands, peacock brass lanterns, classical thumri recitals, and Kashmiri saffron kahwa.",
+      "As afternoon light softens across the river, henna artists trace paisley motifs amidst hanging mogra jasmine, peacock brass lanterns, and timeless Benares kajri songs.",
     ritualHighlight: "Attar perfumery bar, lac bangles & live sitar recital",
     image: "/images/ceremony-mehendi.webp",
     startIso: "20270222T080000Z",
@@ -196,7 +198,7 @@ export const CEREMONIES: CeremonyEvent[] = [
     dayLabel: "Monday, 22 February",
     tithi: "Shukla Tritiya · Evening",
     sanskritName: "गंगा संध्या एवं संगीत महफ़िल",
-    title: "Midnight Sangeet & Royal Mehfil",
+    title: "The Moonlit Terrace — Sangeet Mehfil",
     dateDisplay: "22 Feb 2027",
     timeRange: "7:30 PM – 11:30 PM",
     venueArea: "Udayana Rooftop Terrace · Darbhanga Ghat",
@@ -207,7 +209,7 @@ export const CEREMONIES: CeremonyEvent[] = [
       { name: "Royal Wine", hex: "#4E0D1B" },
     ],
     description:
-      "Under warm crystal lanterns above the dark shimmering river, family choreographies meet tabla-sarangi jugalbandi and royal Awadhi-Banarasi dining.",
+      "When dusk settles over the ghats, sitar and tabla awaken beneath glowing lanterns—two families celebrating with song, storytelling dances, and candlelit supper.",
     ritualHighlight: "Classical-contemporary performances & candlelit terrace supper",
     image: "/images/sangeet-raga-veranda.webp",
     startIso: "20270222T140000Z",
@@ -220,7 +222,7 @@ export const CEREMONIES: CeremonyEvent[] = [
     dayLabel: "Tuesday, 23 February",
     tithi: "Shukla Chaturthi · Godhuli Muhurat",
     sanskritName: "नौका बारात, जयमाला एवं शुभ विवाह",
-    title: "Bajra Baraat, Varmala & Shubh Vivah",
+    title: "The Riverfront Vows — Bajra Baraat & Vivah",
     dateDisplay: "23 Feb 2027",
     timeRange: "4:45 PM – 10:30 PM",
     venueArea: "Darbhanga Ghat Pier & Palace Mandap",
@@ -231,7 +233,7 @@ export const CEREMONIES: CeremonyEvent[] = [
       { name: "Warm Ivory", hex: "#F6F0E4" },
     ],
     description:
-      "The groom’s Baraat arrives across the Ganga on illuminated royal bajra boats, leading to twilight Varmala on the sandstone steps and Vedic Saptapadi beneath the stars.",
+      "Illuminated wooden bajra boats glide across the Ganga bearing the Baraat to Darbhanga Pier, followed by twilight Varmala on the steps and seven Vedic promises beside the sacred fire.",
     ritualHighlight: "Royal Bajra boat procession, Varmala & Grand Royal Feast",
     image: "/images/ganga-diyas-twilight.webp",
     startIso: "20270223T111500Z",
@@ -246,9 +248,9 @@ export const VEDIC_RITUALS: VedicRitualStep[] = [
     title: "Kashi Yatra",
     mantra: "विद्या ददाति विनयं, गृहस्थो धर्ममाचरेत्",
     translation:
-      "Playfully setting forth for Kashi before embracing the path of shared Grihastha life.",
+      "Before stepping onto life’s shared path, honoring learning, humility, and grace.",
     meaning:
-      "At the palace threshold, the bride’s father welcomes the scholar-groom with a carved hand-fan and parasol, inviting him into lifelong partnership.",
+      "At the palace threshold, the bride’s father greets the scholar-groom with a carved hand-fan and parasol, inviting him into lifelong companionship.",
   },
   {
     step: 2,
@@ -257,7 +259,7 @@ export const VEDIC_RITUALS: VedicRitualStep[] = [
     mantra: "मम व्रते ते हृदयं दधामि",
     translation: "I place my heart in harmony with your sacred vow.",
     meaning:
-      "Beneath floating river lanterns and temple conches, Nandini and Agastya exchange fragrant mogra and damask rose garlands.",
+      "As evening temple conches echo across the water, two fragrant garlands of jasmine and damask roses unite their destinies.",
   },
   {
     step: 3,
@@ -266,7 +268,7 @@ export const VEDIC_RITUALS: VedicRitualStep[] = [
     mantra: "धर्मे च अर्थे च कामे च नातिचरामि",
     translation: "In righteousness, abundance, and joy, we walk without faltering.",
     meaning:
-      "Over sacred Ganga jal, betel leaf, and gold, two distinguished lineages unite in mutual respect and blessing.",
+      "Over sacred Ganga jal, betel leaf, and gold, two families entrust their deepest love and heritage to one another.",
   },
   {
     step: 4,
@@ -275,7 +277,7 @@ export const VEDIC_RITUALS: VedicRitualStep[] = [
     mantra: "समञ्जन्तु विश्वे देवाः समापो हृदयानि नौ",
     translation: "May the sacred waters bind our two hearts as one.",
     meaning:
-      "The gold-zari edge of Nandini’s crimson pallu is knotted to Agastya’s ivory angavastram with sacred mauli, betel nut, and dub grass.",
+      "Crimson Banarasi silk is knotted to ivory gold-zari with sacred thread, betel nut, and dub grass—an unbreakable emblem of shared life.",
   },
   {
     step: 5,
@@ -284,7 +286,7 @@ export const VEDIC_RITUALS: VedicRitualStep[] = [
     mantra: "इमां लाजामावपामि समृद्धिकरणं तव",
     translation: "I offer puffed rice into the fire for your boundless prosperity.",
     meaning:
-      "Together they offer puffed paddy into the Vedic havan kund, honoring family warmth and abundance.",
+      "Together they offer puffed paddy into the glowing havan kund, honoring family warmth and gratitude.",
   },
   {
     step: 6,
@@ -293,7 +295,7 @@ export const VEDIC_RITUALS: VedicRitualStep[] = [
     mantra: "सखा सप्तपदा भव, सखायौ सप्तपदा बभूव",
     translation: "With seven steps around the sacred fire, we become eternal companions.",
     meaning:
-      "Seven measured steps invoking nourishment, strength, prosperity, harmony, progeny, health, and lifelong friendship.",
+      "Seven measured steps invoking nourishment, strength, prosperity, harmony, family, health, and lifelong friendship.",
   },
   {
     step: 7,
@@ -302,7 +304,7 @@ export const VEDIC_RITUALS: VedicRitualStep[] = [
     mantra: "सौभाग्यवती भव · आयुष्मान भव",
     translation: "May grace, longevity, and auspicious joy abide with you both.",
     meaning:
-      "Crowned with vermilion and blessed with showers of akshata rice from elders beside the quiet river.",
+      "Crowned with vermilion and showered with akshata rice blessings from elders beneath the Kashi night sky.",
   },
 ];
 
@@ -312,66 +314,66 @@ export const VENUE_LOGISTICS = [
     headline: "Lal Bahadur Shastri International Airport",
     timing: "24 km · ~45 mins",
     detail:
-      "Wedding concierge teams greet every guest at Arrival Gate 2 with marigold welcomes and private transfers to Assi Ghat Pier.",
+      "Our hospitality team greets every arrival at Gate 2 with marigold garlands and private transfers to Assi Ghat Pier.",
   },
   {
     label: "By Royal Bajra",
-    headline: "Private Boat Transfer from Assi Pier",
+    headline: "Twilight Boat Transfer from Assi Pier",
     timing: "12-Minute Scenic Glide",
     detail:
-      "Because BrijRama Palace sits directly above historic Darbhanga Ghat, our illuminated wooden bajra boats ferry guests serenely across the water.",
+      "Rising directly above Darbhanga Ghat’s historic stone steps, BrijRama Palace is reached most magically by illuminated wooden bajra boats.",
   },
   {
-    label: "Heritage Residences",
+    label: "Palace Suites",
     headline: "BrijRama Palace & Taj Nadesar",
     timing: "Check-in 21 Feb · 12:00 PM",
     detail:
-      "Private royal suites are reserved across BrijRama Palace and Taj Nadesar Palace Gardens. Share your flight details in your RSVP for smooth arrivals.",
+      "Suites are reserved across both heritage sanctuaries. Kindly note your flight itinerary in your RSVP for seamless pier transfers.",
   },
 ];
 
 export const GALLERY_FRAMES: GalleryFrame[] = [
   {
     id: "gal-1",
-    title: "Royal Chiaroscuro Portrait",
-    caption: "Nandini & Agastya in crimson Banarasi silk and ivory brocade sherwani.",
-    location: "Palace Portrait Studio",
-    image: "/images/couple-embrace.webp",
+    title: "Twilight Along Darbhanga Ghat",
+    caption: "Scalloped sandstone pavilions glowing above floating river deepams.",
+    location: "Darbhanga Ghat · Dusk",
+    image: "/images/hero-kashi-ghat.webp",
   },
   {
     id: "gal-2",
-    title: "Threads of Zardozi",
-    caption: "Hand-woven Banarasi gold brocade and raw silk.",
-    location: "Varanasi Atelier",
-    image: "/images/couple-hands-zardozi.webp",
+    title: "The Garlanded Jharokha",
+    caption: "Carved Chunar sandstone arches draped in mogra and marigold.",
+    location: "Palace Pavilion",
+    image: "/images/jharokha-garlands.webp",
   },
   {
     id: "gal-3",
-    title: "The Sacred Mauli",
-    caption: "Henna-adorned hands tying the auspicious crimson thread.",
-    location: "Sanctum Courtyard",
-    image: "/images/ritual-mauli-hands.webp",
-  },
-  {
-    id: "gal-4",
-    title: "Kundan & Polki Heirloom",
-    caption: "Emerald, ruby, and uncut diamond bridal adornment.",
-    location: "Bridal Trousseau",
-    image: "/images/bridal-kundan-detail.webp",
-  },
-  {
-    id: "gal-5",
-    title: "Kadamba Courtyard",
-    caption: "Brass urlis, fresh marigold petals, and sandstone colonnades.",
-    location: "BrijRama Central Court",
+    title: "Kadamba Courtyard Offerings",
+    caption: "Hammered brass urlis, rose petals, and golden turmeric ubtan.",
+    location: "Central Sandstone Court",
     image: "/images/ceremony-haldi.webp",
   },
   {
+    id: "gal-4",
+    title: "The Emerald Veranda",
+    caption: "Peacock brass lanterns, jasmine garlands, and afternoon ragas.",
+    location: "Tulsi Veranda",
+    image: "/images/ceremony-mehendi.webp",
+  },
+  {
+    id: "gal-5",
+    title: "Sitar & Sandhya Lanterns",
+    caption: "Evening melody overlooking wooden boats along the Ganga.",
+    location: "Udayana Terrace",
+    image: "/images/sangeet-raga-veranda.webp",
+  },
+  {
     id: "gal-6",
-    title: "Twilight on the River",
-    caption: "Scalloped sandstone pavilions glowing above floating deepams.",
-    location: "Darbhanga Ghat",
-    image: "/images/hero-kashi-ghat.webp",
+    title: "A Thousand River Deepams",
+    caption: "Floating brass lamps mirroring the crescent moon above Kashi.",
+    location: "Sacred Riverfront",
+    image: "/images/ganga-diyas-twilight.webp",
   },
 ];
 
@@ -383,8 +385,8 @@ export const INITIAL_BLESSINGS: KashiBlessing[] = [
     attending: "yes",
     guests: 3,
     ceremonies: [
-      "Kadamba Haldi & Floral Courtyard",
-      "Bajra Baraat, Varmala & Shubh Vivah",
+      "The Sunlit Courtyard — Kadamba Haldi",
+      "The Riverfront Vows — Bajra Baraat & Vivah",
     ],
     blessing:
       "May Maa Ganga and Baba Vishwanath bless Nandini and Agastya with timeless harmony and grace.",
@@ -397,12 +399,12 @@ export const INITIAL_BLESSINGS: KashiBlessing[] = [
     attending: "yes",
     guests: 2,
     ceremonies: [
-      "Emerald Garden Mehendi & Kajri",
-      "Midnight Sangeet & Royal Mehfil",
-      "Bajra Baraat, Varmala & Shubh Vivah",
+      "The Emerald Veranda — Mehendi & Kajri",
+      "The Moonlit Terrace — Sangeet Mehfil",
+      "The Riverfront Vows — Bajra Baraat & Vivah",
     ],
     blessing:
-      "Looking forward to gliding across the river on the Bajra Baraat and celebrating your royal union in Varanasi.",
+      "Counting down to gliding along the river on the Bajra Baraat and celebrating your story in Varanasi.",
     createdAt: "2026-12-02T14:40:00Z",
   },
   {
@@ -412,12 +414,12 @@ export const INITIAL_BLESSINGS: KashiBlessing[] = [
     attending: "yes",
     guests: 2,
     ceremonies: [
-      "Kadamba Haldi & Floral Courtyard",
-      "Midnight Sangeet & Royal Mehfil",
-      "Bajra Baraat, Varmala & Shubh Vivah",
+      "The Sunlit Courtyard — Kadamba Haldi",
+      "The Moonlit Terrace — Sangeet Mehfil",
+      "The Riverfront Vows — Bajra Baraat & Vivah",
     ],
     blessing:
-      "From morning chai at Assi Ghat to seven Vedic steps at BrijRama Palace—cannot wait to celebrate with you both!",
+      "From morning chai at Assi Ghat to seven Vedic steps at BrijRama Palace—cannot wait to witness your forever!",
     createdAt: "2026-12-03T18:20:00Z",
   },
 ];
